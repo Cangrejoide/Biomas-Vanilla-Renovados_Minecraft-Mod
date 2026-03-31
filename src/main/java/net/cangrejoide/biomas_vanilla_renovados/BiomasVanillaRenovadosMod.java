@@ -1,5 +1,6 @@
 package net.cangrejoide.biomas_vanilla_renovados;
 
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.ModFeatures;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -48,6 +49,8 @@ public class BiomasVanillaRenovadosMod {
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
+
+        ModFeatures.FEATURES.register(modEventBus);
 
         // Register the item to a creative tab a
         modEventBus.addListener(this::addCreative);
