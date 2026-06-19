@@ -4,6 +4,7 @@ package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -30,26 +31,58 @@ public class OakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
         BlockPos pos = context.origin();
         RandomSource random = context.random();
 
-        // --- FILTRO DE SUELO ---
-        // Chequeamos el bloque que está justo DEBAJO de donde se quiere poner el árbol
         BlockState suelo = level.getBlockState(pos.below());
-
-        // Opción A: Solo si es bloque de césped (Grass Block)
-        if (!suelo.is(Blocks.GRASS_BLOCK)) {
-            return false; // Si no hay césped, cancelamos la generación aquí
-        }
-
-        /* // Opción B (Más flexible): Si es cualquier tipo de tierra/pasto
         if (!suelo.is(BlockTags.DIRT)) {
             return false;
         }
-        */
 
-        // 1. Cargamos el administrador de estructuras
+        BlockPos posicionObjetivo = pos.offset(0, 0, 0);
+
+        BlockState bloqueEncontrado = level.getBlockState(posicionObjetivo);
+
+        int ejeX=0;
+        int ejeZ=0;
+
+        for (ejeX = -2; ejeX <= 2; ejeX = ejeX + 2){
+            for (ejeZ = -2; ejeZ <= 2; ejeZ = ejeZ + 2){
+                posicionObjetivo = pos.offset(ejeX, 4, ejeZ);
+                bloqueEncontrado = level.getBlockState(posicionObjetivo);
+                if (!bloqueEncontrado.isAir()) {
+                    return false;
+                }
+            }
+        }
+
+        for (ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
+            for (ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
+                posicionObjetivo = pos.offset(ejeX, 8, ejeZ);
+                bloqueEncontrado = level.getBlockState(posicionObjetivo);
+                if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
+                    if (!bloqueEncontrado.isAir() && !bloqueEncontrado.is(Blocks.OAK_LEAVES)) {
+                        return false;
+                    }
+                }else {
+                    if (!bloqueEncontrado.isAir()) {
+                        return false;
+                    }
+                }
+
+            }
+        }
+
+
+        String[] rotacion = {"roble_a1", "roble_a1_r1", "roble_a1_r2", "roble_a1_r3"};
+        int variante = random.nextInt(3);
+        if(variante == 1){
+            rotacion = new String[]{"roble_a2", "roble_a2_r1", "roble_a2_r2", "roble_a2_r3"};
+        } else if (variante == 2) {
+            rotacion = new String[]{"roble_a3", "roble_a3_r1", "roble_a3_r2", "roble_a3_r3"};
+        }
+
+        String nbtElegido = rotacion[random.nextInt(rotacion.length)];
+
         StructureTemplateManager manager = level.getLevel().getStructureManager();
-
-        // 2. Ruta de tu archivo NBT (en resources/data/modid/structure/mi_arbol.nbt)
-        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", "arbol");
+        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
         Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
 
         if (templateOpt.isEmpty()) {
@@ -58,17 +91,13 @@ public class OakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
 
         StructureTemplate template = templateOpt.get();
 
-        // 3. Configuración de placement (rotación aleatoria para que no todos se vean iguales)
         StructurePlaceSettings settings = new StructurePlaceSettings()
-                .setRotation(Rotation.getRandom(random))
+                .setRotation(Rotation.NONE)
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(false);
 
-        // Opcional: Ajustar la posición para que el árbol no quede flotando
-        // (depende de cómo guardaste el NBT, a veces hay que bajarlo 1 bloque)
-        BlockPos placementPos = pos.offset(-4, 0, -4);
+        BlockPos placementPos = pos.offset(-4, -1, -4);
 
-        // 4. ¡Poner el árbol en el mundo!
         return template.placeInWorld(level, placementPos, placementPos, settings, random, 2);
     }
 
