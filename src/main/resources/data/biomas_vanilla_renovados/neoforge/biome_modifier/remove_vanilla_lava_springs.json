@@ -1,0 +1,8 @@
+{
+  "type": "biomas_vanilla_renovados:remove_vanilla_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "minecraft:spring_lava"
+  ],
+  "step": "fluid_springs"
+}
