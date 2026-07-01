@@ -1,4 +1,3 @@
-// /home/cangrejoide/proyectosIDEA/Biomas-Vanilla-Renovados_Minecraft-Mod/src/main/java/net/cangrejoide/biomas_vanilla_renovados/worldgen/OakTreesA1Feature.java
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
