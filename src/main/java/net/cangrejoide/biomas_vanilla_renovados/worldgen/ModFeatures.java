@@ -23,5 +23,11 @@ public class ModFeatures {
             FEATURES.register("extra_temperate_grass",
                     () -> new ExtraTemperateGrassFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_TREES_B1 =
+            FEATURES.register("oak_trees_b1",
+                    () -> new OakTreesB1Feature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_TREES_C1 =
+            FEATURES.register("oak_trees_c1",
+                    () -> new OakTreesC1Feature(NoneFeatureConfiguration.CODEC));
 }

@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_forest",
-  "features": "biomas_vanilla_renovados:oak_trees_a1",
-  "step": "vegetal_decoration"
-}

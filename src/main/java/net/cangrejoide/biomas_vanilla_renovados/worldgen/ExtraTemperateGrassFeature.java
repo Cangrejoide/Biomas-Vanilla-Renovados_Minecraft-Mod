@@ -18,7 +18,7 @@ public class ExtraTemperateGrassFeature extends Feature<NoneFeatureConfiguration
     private static final WeightedStateProvider PROVEEDOR_BLOQUES = new WeightedStateProvider(
             SimpleWeightedRandomList.<BlockState>builder()
                     .add(Blocks.SHORT_GRASS.defaultBlockState(), 5)
-                    .add(Blocks.TALL_GRASS.defaultBlockState(), 3)
+                    .add(Blocks.TALL_GRASS.defaultBlockState(), 1)
                     .build()
     );
 
