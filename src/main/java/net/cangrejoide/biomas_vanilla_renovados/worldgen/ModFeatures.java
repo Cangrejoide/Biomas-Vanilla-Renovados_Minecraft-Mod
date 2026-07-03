@@ -30,4 +30,16 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_TREES_C1 =
             FEATURES.register("oak_trees_c1",
                     () -> new OakTreesC1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_OAK_TREES_A1 =
+            FEATURES.register("young_oak_trees_a1",
+                    () -> new YoungOakTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_BUSHES_A1 =
+            FEATURES.register("oak_bushes_a1",
+                    () -> new OakBushesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_BUSHES_B1 =
+            FEATURES.register("oak_bushes_b1",
+                    () -> new OakBushesB1Feature(NoneFeatureConfiguration.CODEC));
 }

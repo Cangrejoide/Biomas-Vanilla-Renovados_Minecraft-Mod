@@ -1,0 +1,80 @@
+package net.cangrejoide.biomas_vanilla_renovados.worldgen;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
+import java.util.Optional;
+
+public class OakBushesA1Feature extends Feature<NoneFeatureConfiguration> {
+
+    public OakBushesA1Feature(Codec<NoneFeatureConfiguration> codec) { super(codec); }
+
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel mundo = context.level();
+        BlockPos posicionOrigen = context.origin();
+        RandomSource randomizador = context.random();
+
+        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)
+            && !mundo.getBlockState(posicionOrigen.offset(0, -1, 1)).is(BlockTags.DIRT)
+            && !mundo.getBlockState(posicionOrigen.offset(1, -1, 0)).is(BlockTags.DIRT)
+            && !mundo.getBlockState(posicionOrigen.offset(1, -1, 1)).is(BlockTags.DIRT)) {
+            return false;
+        }
+
+        for (int ejeX = -1; ejeX <= 2; ejeX++){
+            for (int ejeZ = -1; ejeZ <= 2; ejeZ++){
+                if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).isAir()
+                        && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(BlockTags.LEAVES)
+                        && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(Blocks.SHORT_GRASS)
+                        && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(Blocks.TALL_GRASS)
+                        && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(Blocks.FERN)
+                        && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(Blocks.LARGE_FERN)
+                        && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(Blocks.PINK_PETALS)){
+                    return false;
+                }
+            }
+        }
+
+        String[] rotacion = {"roble_arbusto_a1", "roble_arbusto_a1_r1", "roble_arbusto_a1_r2", "roble_arbusto_a1_r3"};
+        int variante = randomizador.nextInt(3);
+        if(variante == 1){
+            rotacion = new String[]{"roble_arbusto_a2", "roble_arbusto_a2_r1", "roble_arbusto_a2_r2", "roble_arbusto_a2_r3"};
+        } else if (variante == 2) {
+            rotacion = new String[]{"roble_arbusto_a3", "roble_arbusto_a3_r1", "roble_arbusto_a3_r2", "roble_arbusto_a3_r3"};
+        }
+
+        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
+
+        StructureTemplateManager manager = mundo.getLevel().getStructureManager();
+        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
+        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
+
+        if (templateOpt.isEmpty()) {
+            return false;
+        }
+
+        StructureTemplate template = templateOpt.get();
+
+        StructurePlaceSettings settings = new StructurePlaceSettings()
+                .setRotation(Rotation.NONE)
+                .setMirror(Mirror.NONE)
+                .setIgnoreEntities(false);
+
+        BlockPos placementPos = posicionOrigen.offset(-1, -1, -1);
+
+        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
+    }
+}

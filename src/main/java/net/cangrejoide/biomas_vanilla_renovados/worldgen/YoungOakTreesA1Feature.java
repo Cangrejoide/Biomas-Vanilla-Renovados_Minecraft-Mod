@@ -1,0 +1,79 @@
+package net.cangrejoide.biomas_vanilla_renovados.worldgen;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
+import java.util.Optional;
+
+public class YoungOakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
+
+    public YoungOakTreesA1Feature(Codec<NoneFeatureConfiguration> codec) { super(codec); }
+
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel mundo = context.level();
+        BlockPos posicionOrigen = context.origin();
+        RandomSource randomizador = context.random();
+
+        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
+            return false;
+        } else if (!mundo.getBlockState(posicionOrigen.offset(0, 7, 0)).isAir()
+                && !mundo.getBlockState(posicionOrigen.offset(0, 7, 0)).is(Blocks.OAK_LEAVES)) {
+            return false;
+        }
+        for (int ejeX = -2; ejeX <= 2; ejeX++){
+            for (int ejeZ = -2; ejeZ <= 2; ejeZ++){
+                if (ejeX < -1 || ejeX > 1 || ejeZ < -1 || ejeZ > 1){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).is(Blocks.OAK_LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).isAir()){
+                    return false;
+                }
+            }
+        }
+
+        String[] rotacion = {"roble_latizo_a1", "roble_latizo_a1_r1", "roble_latizo_a1_r2", "roble_latizo_a1_r3"};
+        int variante = randomizador.nextInt(3);
+        if(variante == 1){
+            rotacion = new String[]{"roble_latizo_a2", "roble_latizo_a2_r1", "roble_latizo_a2_r2", "roble_latizo_a2_r3"};
+        } else if (variante == 2) {
+            rotacion = new String[]{"roble_latizo_a3", "roble_latizo_a3_r1", "roble_latizo_a3_r2", "roble_latizo_a3_r3"};
+        }
+
+        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
+
+        StructureTemplateManager manager = mundo.getLevel().getStructureManager();
+        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
+        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
+
+        if (templateOpt.isEmpty()) {
+            return false;
+        }
+
+        StructureTemplate template = templateOpt.get();
+
+        StructurePlaceSettings settings = new StructurePlaceSettings()
+                .setRotation(Rotation.NONE)
+                .setMirror(Mirror.NONE)
+                .setIgnoreEntities(false);
+
+        BlockPos placementPos = posicionOrigen.offset(-2, -1, -2);
+
+        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
+    }
+}
