@@ -21,11 +21,9 @@ public class BiomasVanillaRenovadosConfig {
         generationTrees = builder
                 .comment("Si es true, se generan los árboles del mod. Si es false, se desactivan.")
                 .define("generationTrees", true);
-        builder.pop();
         generationYoungTrees = builder
                 .comment("Si es true, se generan los árboles jóvenes o latizos del mod. Si es false, se desactivan.")
                 .define("generationYoungTrees", true);
-        builder.pop();
         generationBushes = builder
                 .comment("Si es true, se generan los arbustos del mod. Si es false, se desactivan.")
                 .define("generation", true);

@@ -42,4 +42,20 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_BUSHES_B1 =
             FEATURES.register("oak_bushes_b1",
                     () -> new OakBushesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> EXTRA_WET_GRASS =
+            FEATURES.register("extra_wet_grass",
+                    () -> new ExtraWetGrassFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> EXTRA_TEMPERATE_FERN =
+            FEATURES.register("extra_temperate_fern",
+                    () -> new ExtraTemperateFernFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> EXTRA_WET_FERN =
+            FEATURES.register("extra_wet_fern",
+                    () -> new ExtraWetFernFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_TREES_A1 =
+            FEATURES.register("birch_trees_a1",
+                    () -> new BirchTreesA1Feature(NoneFeatureConfiguration.CODEC));
 }

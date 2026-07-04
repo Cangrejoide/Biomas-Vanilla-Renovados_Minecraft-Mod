@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "jungle",
+    "mangrove_swamp",
+    "sparse_jungle",
+    "swamp"
+  ],
+  "features": "biomas_vanilla_renovados:extra_wet_fern",
+  "step": "vegetal_decoration"
+}

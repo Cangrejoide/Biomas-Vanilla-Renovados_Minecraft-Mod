@@ -27,8 +27,7 @@ public class OakTreesB1Feature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        BlockState suelo = mundo.getBlockState(posicionOrigen.below());
-        if (!suelo.is(BlockTags.DIRT)) {
+        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
             return false;
         }
 

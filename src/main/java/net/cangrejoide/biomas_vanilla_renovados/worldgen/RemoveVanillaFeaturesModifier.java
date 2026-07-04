@@ -19,19 +19,17 @@ public record RemoveVanillaFeaturesModifier(
         GenerationStep.Decoration step
 ) implements BiomeModifier {
 
-    // Este es el motor que le permite a NeoForge reconocer nuestro modificador por código
     public static final MapCodec<RemoveVanillaFeaturesModifier> CODEC = RecordCodecBuilder.mapCodec(builder ->
             builder.group(
                     RegistryCodecs.homogeneousList(Registries.BIOME).fieldOf("biomes").forGetter(RemoveVanillaFeaturesModifier::biomes),
                     RegistryCodecs.homogeneousList(Registries.PLACED_FEATURE).fieldOf("features").forGetter(RemoveVanillaFeaturesModifier::features),
-                    // ¡Le enseñamos a leer el "step" del JSON!
+
                     GenerationStep.Decoration.CODEC.fieldOf("step").forGetter(RemoveVanillaFeaturesModifier::step)
             ).apply(builder, RemoveVanillaFeaturesModifier::new)
     );
 
     @Override
     public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
-        boolean deshabilitarVanilla = true; // Simulación: vinculalo a tu TOML/Config
         if (BiomasVanillaRenovadosConfig.CONFIG.generationVanillaFeatures.get()) {
             return;
         }

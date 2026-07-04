@@ -1,6 +1,7 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -26,42 +27,34 @@ public class OakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos pos = context.origin();
-        RandomSource random = context.random();
-
-        BlockState suelo = level.getBlockState(pos.below());
-        if (!suelo.is(BlockTags.DIRT)) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationTrees.get()) {
             return false;
         }
 
-        BlockPos posicionObjetivo = pos.offset(0, 0, 0);
+        WorldGenLevel mundo = context.level();
+        BlockPos posicionOrigen = context.origin();
+        RandomSource randomizador = context.random();
 
-        BlockState bloqueEncontrado = level.getBlockState(posicionObjetivo);
+        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
+            return false;
+        }
 
-        int ejeX=0;
-        int ejeZ=0;
-
-        for (ejeX = -2; ejeX <= 2; ejeX = ejeX + 2){
-            for (ejeZ = -2; ejeZ <= 2; ejeZ = ejeZ + 2){
-                posicionObjetivo = pos.offset(ejeX, 4, ejeZ);
-                bloqueEncontrado = level.getBlockState(posicionObjetivo);
-                if (!bloqueEncontrado.isAir()) {
+        for (int ejeX = -2; ejeX <= 2; ejeX = ejeX + 2){
+            for (int ejeZ = -2; ejeZ <= 2; ejeZ = ejeZ + 2){
+                if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).isAir()) {
                     return false;
                 }
             }
         }
-
-        for (ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
-            for (ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
-                posicionObjetivo = pos.offset(ejeX, 8, ejeZ);
-                bloqueEncontrado = level.getBlockState(posicionObjetivo);
+        for (int ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
+            for (int ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
                 if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
-                    if (!bloqueEncontrado.isAir() && !bloqueEncontrado.is(Blocks.OAK_LEAVES)) {
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).is(Blocks.OAK_LEAVES)) {
                         return false;
                     }
                 }else {
-                    if (!bloqueEncontrado.isAir()) {
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).isAir()) {
                         return false;
                     }
                 }
@@ -69,18 +62,17 @@ public class OakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-
         String[] rotacion = {"roble_a1", "roble_a1_r1", "roble_a1_r2", "roble_a1_r3"};
-        int variante = random.nextInt(3);
+        int variante = randomizador.nextInt(3);
         if(variante == 1){
             rotacion = new String[]{"roble_a2", "roble_a2_r1", "roble_a2_r2", "roble_a2_r3"};
         } else if (variante == 2) {
             rotacion = new String[]{"roble_a3", "roble_a3_r1", "roble_a3_r2", "roble_a3_r3"};
         }
 
-        String nbtElegido = rotacion[random.nextInt(rotacion.length)];
+        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
 
-        StructureTemplateManager manager = level.getLevel().getStructureManager();
+        StructureTemplateManager manager = mundo.getLevel().getStructureManager();
         ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
         Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
 
@@ -95,9 +87,9 @@ public class OakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(false);
 
-        BlockPos placementPos = pos.offset(-4, -1, -4);
+        BlockPos placementPos = posicionOrigen.offset(-4, -1, -4);
 
-        return template.placeInWorld(level, placementPos, placementPos, settings, random, 2);
+        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
     }
 
 }
