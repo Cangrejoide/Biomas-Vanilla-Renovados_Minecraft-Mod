@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_montes_ventosos_1",
+  "step": "fluid_springs"
+}

@@ -1,0 +1,1231 @@
+{
+  "feature": "biomas_vanilla_renovados:cascada_b_1",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 4
+    },
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "uniform",
+        "value": {
+          "min_inclusive": 4,
+          "max_inclusive": 12
+        }
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:grass_block",
+              "minecraft:dirt",
+              "minecraft:coarse_dirt",
+              "minecraft:podzol",
+              "minecraft:packed_mud",
+              "minecraft:stone",
+              "minecraft:granite",
+              "minecraft:diorite",
+              "minecraft:andesite",
+              "minecraft:tuff",
+              "minecraft:cobblestone",
+              "minecraft:mossy_cobblestone",
+              "minecraft:gravel",
+              "minecraft:sand"
+            ],
+            "offset": [
+              5,
+              0,
+              5
+            ]
+          },
+          {
+            "type": "minecraft:any_of",
+            "predicates": [
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          2,
+                          0,
+                          11
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          3,
+                          0,
+                          11
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          4,
+                          0,
+                          11
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          5,
+                          0,
+                          11
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          6,
+                          0,
+                          11
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          7,
+                          0,
+                          11
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          8,
+                          0,
+                          11
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          2,
+                          -2,
+                          12
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          3,
+                          -2,
+                          12
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          4,
+                          -2,
+                          12
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          5,
+                          -2,
+                          12
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          6,
+                          -2,
+                          12
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          7,
+                          -2,
+                          12
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          8,
+                          -2,
+                          12
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          2,
+                          -8,
+                          13
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          3,
+                          -8,
+                          13
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          4,
+                          -8,
+                          13
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          5,
+                          -8,
+                          13
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          6,
+                          -8,
+                          13
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          7,
+                          -8,
+                          13
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          8,
+                          -8,
+                          13
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          11,
+                          0,
+                          2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          11,
+                          0,
+                          3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          11,
+                          0,
+                          4
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          11,
+                          0,
+                          5
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          11,
+                          0,
+                          6
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          11,
+                          0,
+                          7
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          11,
+                          0,
+                          8
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          12,
+                          -2,
+                          2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          12,
+                          -2,
+                          3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          12,
+                          -2,
+                          4
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          12,
+                          -2,
+                          5
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          12,
+                          -2,
+                          6
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          12,
+                          -2,
+                          7
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          12,
+                          -2,
+                          8
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          13,
+                          -8,
+                          2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          13,
+                          -8,
+                          3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          13,
+                          -8,
+                          4
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          13,
+                          -8,
+                          5
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          13,
+                          -8,
+                          6
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          13,
+                          -8,
+                          7
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          13,
+                          -8,
+                          8
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          2,
+                          0,
+                          -1
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          3,
+                          0,
+                          -1
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          4,
+                          0,
+                          -1
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          5,
+                          0,
+                          -1
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          6,
+                          0,
+                          -1
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          7,
+                          0,
+                          -1
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          8,
+                          0,
+                          -1
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          2,
+                          -2,
+                          -2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          3,
+                          -2,
+                          -2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          4,
+                          -2,
+                          -2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          5,
+                          -2,
+                          -2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          6,
+                          -2,
+                          -2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          7,
+                          -2,
+                          -2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          8,
+                          -2,
+                          -2
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          2,
+                          -8,
+                          -3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          3,
+                          -8,
+                          -3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          4,
+                          -8,
+                          -3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          5,
+                          -8,
+                          -3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          6,
+                          -8,
+                          -3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          7,
+                          -8,
+                          -3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          8,
+                          -8,
+                          -3
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -1,
+                          0,
+                          2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -1,
+                          0,
+                          3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -1,
+                          0,
+                          4
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -1,
+                          0,
+                          5
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -1,
+                          0,
+                          6
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -1,
+                          0,
+                          7
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -1,
+                          0,
+                          8
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -2,
+                          -2,
+                          2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -2,
+                          -2,
+                          3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -2,
+                          -2,
+                          4
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -2,
+                          -2,
+                          5
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -2,
+                          -2,
+                          6
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -2,
+                          -2,
+                          7
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -2,
+                          -2,
+                          8
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:all_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -3,
+                          -8,
+                          2
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -3,
+                          -8,
+                          3
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -3,
+                          -8,
+                          4
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -3,
+                          -8,
+                          5
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -3,
+                          -8,
+                          6
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -3,
+                          -8,
+                          7
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:air",
+                        "offset": [
+                          -3,
+                          -8,
+                          8
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  1,
+                  -9,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  9,
+                  -9,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  1,
+                  -9,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  1,
+                  -9,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  1,
+                  -9,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  1,
+                  -9,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  2,
+                  -9,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  4,
+                  -9,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  6,
+                  -9,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  2,
+                  -9,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  2,
+                  -9,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  2,
+                  -9,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  2,
+                  -9,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  4,
+                  -9,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  6,
+                  -9,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  3,
+                  -9,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  3,
+                  -9,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  3,
+                  -9,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  3,
+                  -9,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  4,
+                  -9,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  6,
+                  -9,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  4,
+                  -9,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  4,
+                  -9,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  4,
+                  -9,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  6,
+                  -9,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  5,
+                  -9,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  5,
+                  -9,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  6,
+                  -9,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  6,
+                  -9,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  6,
+                  -9,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  7,
+                  -9,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  7,
+                  -9,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:solid",
+                "offset": [
+                  8,
+                  -9,
+                  8
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

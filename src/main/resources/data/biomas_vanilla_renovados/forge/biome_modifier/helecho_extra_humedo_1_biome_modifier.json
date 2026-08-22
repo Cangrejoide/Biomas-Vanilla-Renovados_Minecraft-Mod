@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "jungle",
+    "mangrove_swamp",
+    "sparse_jungle",
+    "swamp"
+  ],
+  "features": "biomas_vanilla_renovados:helecho_extra_humedo_1",
+  "step": "vegetal_decoration"
+}

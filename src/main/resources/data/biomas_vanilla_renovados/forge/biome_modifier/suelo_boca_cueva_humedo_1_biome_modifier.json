@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "jungle",
+    "mangrove_swamp",
+    "sparse_jungle",
+    "swamp",
+    "dripstone_caves"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_boca_cueva_humedo_1",
+  "step": "underground_decoration"
+}

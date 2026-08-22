@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "swamp",
+  "features": "biomas_vanilla_renovados:suelo_alfombra_musgo_pantano_1",
+  "step": "fluid_springs"
+}

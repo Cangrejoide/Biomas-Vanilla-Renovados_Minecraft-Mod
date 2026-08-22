@@ -1,0 +1,287 @@
+{
+  "type": "biomas_vanilla_renovados:cascada_b_1",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b1_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b1_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b1_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b2_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b2_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b2_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b3_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b3_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b3_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b4",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b4_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b4_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:cascada_b4_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

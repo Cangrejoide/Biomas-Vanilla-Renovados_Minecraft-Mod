@@ -1,0 +1,1091 @@
+{
+  "feature": "biomas_vanilla_renovados:arbol_cerezo_4",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "uniform",
+        "value": {
+          "min_inclusive": 2,
+          "max_inclusive": 4
+        }
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": {
+          "Name": "minecraft:cherry_sapling"
+        },
+        "offset": [
+          5,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:any_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:fern",
+                  "minecraft:large_fern",
+                  "minecraft:pink_petals"
+                ],
+                "offset": [
+                  4,
+                  0,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:fern",
+                  "minecraft:large_fern",
+                  "minecraft:pink_petals"
+                ],
+                "offset": [
+                  5,
+                  0,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:fern",
+                  "minecraft:large_fern",
+                  "minecraft:pink_petals"
+                ],
+                "offset": [
+                  6,
+                  0,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:fern",
+                  "minecraft:large_fern",
+                  "minecraft:pink_petals"
+                ],
+                "offset": [
+                  5,
+                  0,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  8,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  8,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  8,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  8,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  8,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  8,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  8,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  4,
+                  8,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  6,
+                  8,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  8,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  8,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  8,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  8,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  4,
+                  8,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  6,
+                  8,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  8,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  8,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  8,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  3,
+                  8,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  8,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  6,
+                  8,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  8,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  8,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  4,
+                  8,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  6,
+                  8,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  5,
+                  8,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  5,
+                  8,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  5,
+                  8,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  6,
+                  3,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  6,
+                  8,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  6,
+                  8,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  7,
+                  8,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  7,
+                  8,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  8,
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  10,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  10,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  10,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  10,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  1,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  3,
+                  10,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  5,
+                  10,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  7,
+                  10,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  10,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  10,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  10,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  10,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  2,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  3,
+                  10,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  5,
+                  10,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  7,
+                  10,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  10,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  10,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  10,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  3,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  5,
+                  10,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  7,
+                  10,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  10,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  10,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  10,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  4,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  5,
+                  10,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  7,
+                  10,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  5,
+                  10,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  5,
+                  10,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  5,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  7,
+                  10,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  6,
+                  10,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  6,
+                  10,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  6,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  7,
+                  10,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  10,
+                  8
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  8,
+                  10,
+                  9
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:cherry_leaves"
+                ],
+                "offset": [
+                  9,
+                  10,
+                  8
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

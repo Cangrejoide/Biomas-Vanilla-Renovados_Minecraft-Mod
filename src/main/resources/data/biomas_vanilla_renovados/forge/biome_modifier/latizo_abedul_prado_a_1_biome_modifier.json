@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "meadow",
+  "features": "biomas_vanilla_renovados:latizo_abedul_prado_a_1",
+  "step": "vegetal_decoration"
+}

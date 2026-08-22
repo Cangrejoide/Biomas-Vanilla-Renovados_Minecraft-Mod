@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GNU General Public License version 3 (GPLv3)"
+
+[[mods]]
+modId="biomas_vanilla_renovados"
+version="2.0.0"
+displayName="Biomas Vanilla Renovados"
+displayURL="https://mcreator.net"
+logoFile="logo.png"
+credits="Created using mod maker MCreator - https://mcreator.net/about"
+authors="Cangrejoide"
+description="Mejora los dise\u00F1os de los \u00E1rboles y aumenta la vegetaci\u00F3n"
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[dependencies.biomas_vanilla_renovados]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+
+
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration

@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "sparse_jungle"
+  ],
+  "features": "biomas_vanilla_renovados:arbusto_jungla_jungla_esparcida_a_1",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "deep_ocean",
+    "ocean"
+  ],
+  "features": "biomas_vanilla_renovados:roca_farallon_oceano_c_1",
+  "step": "fluid_springs"
+}

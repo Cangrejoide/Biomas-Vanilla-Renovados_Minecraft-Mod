@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "deep_ocean",
+    "ocean"
+  ],
+  "features": "biomas_vanilla_renovados:latizo_abedul_oceano_a_1",
+  "step": "vegetal_decoration"
+}

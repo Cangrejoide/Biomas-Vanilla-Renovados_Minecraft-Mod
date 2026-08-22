@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "cold_ocean",
+    "deep_cold_ocean",
+    "deep_ocean",
+    "ocean"
+  ],
+  "features": "biomas_vanilla_renovados:pasto_extra_templado_oceano_1",
+  "step": "vegetal_decoration"
+}

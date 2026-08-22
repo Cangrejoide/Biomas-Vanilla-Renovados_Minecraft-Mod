@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "badlands",
+    "desert",
+    "eroded_badlands",
+    "savanna",
+    "savanna_plateau",
+    "windswept_savanna",
+    "wooded_badlands"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_boca_cueva_seco_1",
+  "step": "underground_decoration"
+}

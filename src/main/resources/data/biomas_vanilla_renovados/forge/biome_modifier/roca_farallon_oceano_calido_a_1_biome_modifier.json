@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "deep_lukewarm_ocean",
+    "lukewarm_ocean",
+    "warm_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:roca_farallon_oceano_calido_a_1",
+  "step": "fluid_springs"
+}

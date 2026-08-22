@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "snowy_plains",
+    "sunflower_plains",
+    "savanna",
+    "meadow",
+    "sparse_jungle",
+    "flower_forest"
+  ],
+  "features": "biomas_vanilla_renovados:roca_inselberg_planicies_a_1",
+  "step": "fluid_springs"
+}

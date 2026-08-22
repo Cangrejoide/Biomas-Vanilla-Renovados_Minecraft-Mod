@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "windswept_forest",
+  "features": "biomas_vanilla_renovados:latizo_abeto_bosque_ventoso_a_1",
+  "step": "vegetal_decoration"
+}

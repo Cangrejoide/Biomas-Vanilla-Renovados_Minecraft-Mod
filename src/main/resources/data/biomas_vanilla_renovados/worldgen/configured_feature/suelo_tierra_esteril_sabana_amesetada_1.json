@@ -1,0 +1,292 @@
+{
+  "type": "biomas_vanilla_renovados:suelo_tierra_esteril_sabana_amesetada_1",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "minecraft:random_selector",
+        "config": {
+          "default": {
+            "feature": {
+              "type": "minecraft:random_patch",
+              "config": {
+                "xz_spread": 5,
+                "feature": {
+                  "feature": {
+                    "type": "minecraft:simple_block",
+                    "config": {
+                      "to_place": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                          "Name": "minecraft:coarse_dirt"
+                        }
+                      }
+                    }
+                  },
+                  "placement": [
+                    {
+                      "type": "minecraft:block_predicate_filter",
+                      "predicate": {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": "minecraft:grass_block"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "placement": []
+          },
+          "features": [
+            {
+              "chance": 0.5,
+              "feature": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "xz_spread": 5,
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:coarse_dirt"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:matching_blocks",
+                            "blocks": "minecraft:grass_block"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              }
+            },
+            {
+              "chance": 0.5,
+              "feature": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "xz_spread": 5,
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:packed_mud"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:matching_blocks",
+                            "blocks": "minecraft:grass_block"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              }
+            }
+          ]
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": {
+            "type": "minecraft:random_selector",
+            "config": {
+              "default": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "xz_spread": 5,
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:coarse_dirt"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:matching_blocks",
+                            "blocks": "minecraft:grass_block"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              },
+              "features": [
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "xz_spread": 5,
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:coarse_dirt"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:grass_block"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                },
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "xz_spread": 5,
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:packed_mud"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:grass_block"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                }
+              ]
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": {
+            "type": "minecraft:random_selector",
+            "config": {
+              "default": {
+                "feature": {
+                  "type": "minecraft:netherrack_replace_blobs",
+                  "config": {
+                    "target": {
+                      "Name": "minecraft:grass_block"
+                    },
+                    "state": {
+                      "Name": "minecraft:coarse_dirt"
+                    },
+                    "radius": 5
+                  }
+                },
+                "placement": []
+              },
+              "features": [
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:netherrack_replace_blobs",
+                      "config": {
+                        "target": {
+                          "Name": "minecraft:grass_block"
+                        },
+                        "state": {
+                          "Name": "minecraft:coarse_dirt"
+                        },
+                        "radius": 5
+                      }
+                    },
+                    "placement": []
+                  }
+                },
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:netherrack_replace_blobs",
+                      "config": {
+                        "target": {
+                          "Name": "minecraft:grass_block"
+                        },
+                        "state": {
+                          "Name": "minecraft:packed_mud"
+                        },
+                        "radius": 5
+                      }
+                    },
+                    "placement": []
+                  }
+                }
+              ]
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}

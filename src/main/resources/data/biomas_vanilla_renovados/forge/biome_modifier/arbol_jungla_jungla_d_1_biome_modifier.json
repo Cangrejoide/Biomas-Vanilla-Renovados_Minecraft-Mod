@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "jungle",
+  "features": "biomas_vanilla_renovados:arbol_jungla_jungla_d_1",
+  "step": "vegetal_decoration"
+}

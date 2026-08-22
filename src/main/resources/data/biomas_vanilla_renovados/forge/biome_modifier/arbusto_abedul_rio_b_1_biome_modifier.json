@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "river",
+  "features": "biomas_vanilla_renovados:arbusto_abedul_rio_b_1",
+  "step": "vegetal_decoration"
+}

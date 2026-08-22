@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "sunflower_plains",
+    "snowy_plains"
+  ],
+  "features": "biomas_vanilla_renovados:roca_tor_baja_a_1",
+  "step": "fluid_springs"
+}

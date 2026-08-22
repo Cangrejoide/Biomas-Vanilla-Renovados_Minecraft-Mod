@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "frozen_river",
+    "river"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_rio_1",
+  "step": "fluid_springs"
+}

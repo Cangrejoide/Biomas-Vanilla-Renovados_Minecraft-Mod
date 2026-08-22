@@ -1,0 +1,193 @@
+{
+  "type": "biomas_vanilla_renovados:arbusto_abedul_taiga_b_1",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b1",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b1_r1",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b1_r2",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b1_r3",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b2",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b2_r1",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b2_r2",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b2_r3",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b3",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b3_r1",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b3_r2",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:abedul_arbusto_b3_r3",
+                    "ignored_blocks": [
+                      "minecraft:structure_block",
+                      "minecraft:air"
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

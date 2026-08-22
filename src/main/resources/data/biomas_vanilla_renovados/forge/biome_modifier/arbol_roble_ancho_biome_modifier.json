@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "savanna"
+  ],
+  "features": "biomas_vanilla_renovados:arbol_roble_ancho",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,756 @@
+{
+  "type": "biomas_vanilla_renovados:suelo_boca_cueva_humedo_1",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "minecraft:random_selector",
+        "config": {
+          "default": {
+            "feature": {
+              "type": "minecraft:random_patch",
+              "config": {
+                "feature": {
+                  "feature": {
+                    "type": "minecraft:simple_block",
+                    "config": {
+                      "to_place": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                          "Name": "minecraft:gravel"
+                        }
+                      }
+                    }
+                  },
+                  "placement": [
+                    {
+                      "type": "minecraft:block_predicate_filter",
+                      "predicate": {
+                        "type": "minecraft:all_of",
+                        "predicates": [
+                          {
+                            "type": "minecraft:matching_blocks",
+                            "blocks": [
+                              "minecraft:stone",
+                              "minecraft:granite",
+                              "minecraft:diorite",
+                              "minecraft:andesite"
+                            ]
+                          },
+                          {
+                            "type": "minecraft:matching_blocks",
+                            "blocks": "minecraft:air",
+                            "offset": [
+                              0,
+                              1,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "placement": []
+          },
+          "features": [
+            {
+              "chance": 0.7,
+              "feature": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:gravel"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:all_of",
+                            "predicates": [
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": [
+                                  "minecraft:stone",
+                                  "minecraft:granite",
+                                  "minecraft:diorite",
+                                  "minecraft:andesite"
+                                ]
+                              },
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:air",
+                                "offset": [
+                                  0,
+                                  1,
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              }
+            },
+            {
+              "chance": 0.5,
+              "feature": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:all_of",
+                            "predicates": [
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": [
+                                  "minecraft:stone",
+                                  "minecraft:granite",
+                                  "minecraft:diorite",
+                                  "minecraft:andesite"
+                                ]
+                              },
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:air",
+                                "offset": [
+                                  0,
+                                  1,
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              }
+            },
+            {
+              "chance": 0.5,
+              "feature": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:mossy_cobblestone"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:all_of",
+                            "predicates": [
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": [
+                                  "minecraft:stone",
+                                  "minecraft:granite",
+                                  "minecraft:diorite",
+                                  "minecraft:andesite"
+                                ]
+                              },
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:air",
+                                "offset": [
+                                  0,
+                                  1,
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              }
+            }
+          ]
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.7,
+        "feature": {
+          "feature": {
+            "type": "minecraft:random_selector",
+            "config": {
+              "default": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:grass_block"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:all_of",
+                            "predicates": [
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": [
+                                  "minecraft:stone",
+                                  "minecraft:granite",
+                                  "minecraft:diorite",
+                                  "minecraft:andesite",
+                                  "minecraft:dripstone_block"
+                                ]
+                              },
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:air",
+                                "offset": [
+                                  0,
+                                  1,
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              },
+              "features": [
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:grass_block"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:all_of",
+                                "predicates": [
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": [
+                                      "minecraft:stone",
+                                      "minecraft:granite",
+                                      "minecraft:diorite",
+                                      "minecraft:andesite",
+                                      "minecraft:dripstone_block"
+                                    ]
+                                  },
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": "minecraft:air",
+                                    "offset": [
+                                      0,
+                                      1,
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                },
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:moss_block"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:all_of",
+                                "predicates": [
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": [
+                                      "minecraft:stone",
+                                      "minecraft:granite",
+                                      "minecraft:diorite",
+                                      "minecraft:andesite",
+                                      "minecraft:dripstone_block"
+                                    ]
+                                  },
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": "minecraft:air",
+                                    "offset": [
+                                      0,
+                                      1,
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                },
+                {
+                  "chance": 0.3,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:moss_carpet"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:all_of",
+                                "predicates": [
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": [
+                                      "minecraft:stone",
+                                      "minecraft:granite",
+                                      "minecraft:diorite",
+                                      "minecraft:andesite",
+                                      "minecraft:dripstone_block"
+                                    ],
+                                    "offset": [
+                                      0,
+                                      -1,
+                                      0
+                                    ]
+                                  },
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": "minecraft:air"
+                                  },
+                                  {
+                                    "type": "minecraft:any_of",
+                                    "predicates": [
+                                      {
+                                        "type": "minecraft:matching_blocks",
+                                        "blocks": "minecraft:air",
+                                        "offset": [
+                                          0,
+                                          0,
+                                          1
+                                        ]
+                                      },
+                                      {
+                                        "type": "minecraft:matching_blocks",
+                                        "blocks": "minecraft:air",
+                                        "offset": [
+                                          1,
+                                          0,
+                                          0
+                                        ]
+                                      },
+                                      {
+                                        "type": "minecraft:matching_blocks",
+                                        "blocks": "minecraft:air",
+                                        "offset": [
+                                          0,
+                                          0,
+                                          -1
+                                        ]
+                                      },
+                                      {
+                                        "type": "minecraft:matching_blocks",
+                                        "blocks": "minecraft:air",
+                                        "offset": [
+                                          -1,
+                                          0,
+                                          0
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                },
+                {
+                  "chance": 0.3,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:coarse_dirt"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:all_of",
+                                "predicates": [
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": [
+                                      "minecraft:stone",
+                                      "minecraft:granite",
+                                      "minecraft:diorite",
+                                      "minecraft:andesite",
+                                      "minecraft:dripstone_block"
+                                    ]
+                                  },
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": "minecraft:air",
+                                    "offset": [
+                                      0,
+                                      1,
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                }
+              ]
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": {
+            "type": "minecraft:random_selector",
+            "config": {
+              "default": {
+                "feature": {
+                  "type": "minecraft:random_patch",
+                  "config": {
+                    "feature": {
+                      "feature": {
+                        "type": "minecraft:simple_block",
+                        "config": {
+                          "to_place": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                              "Name": "minecraft:gravel"
+                            }
+                          }
+                        }
+                      },
+                      "placement": [
+                        {
+                          "type": "minecraft:block_predicate_filter",
+                          "predicate": {
+                            "type": "minecraft:all_of",
+                            "predicates": [
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": [
+                                  "minecraft:stone",
+                                  "minecraft:granite",
+                                  "minecraft:diorite",
+                                  "minecraft:andesite"
+                                ]
+                              },
+                              {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:air",
+                                "offset": [
+                                  0,
+                                  1,
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "placement": []
+              },
+              "features": [
+                {
+                  "chance": 0.7,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:gravel"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:all_of",
+                                "predicates": [
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": [
+                                      "minecraft:stone",
+                                      "minecraft:granite",
+                                      "minecraft:diorite",
+                                      "minecraft:andesite"
+                                    ]
+                                  },
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": "minecraft:air",
+                                    "offset": [
+                                      0,
+                                      1,
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                },
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:cobblestone"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:all_of",
+                                "predicates": [
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": [
+                                      "minecraft:stone",
+                                      "minecraft:granite",
+                                      "minecraft:diorite",
+                                      "minecraft:andesite"
+                                    ]
+                                  },
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": "minecraft:air",
+                                    "offset": [
+                                      0,
+                                      1,
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                },
+                {
+                  "chance": 0.5,
+                  "feature": {
+                    "feature": {
+                      "type": "minecraft:random_patch",
+                      "config": {
+                        "feature": {
+                          "feature": {
+                            "type": "minecraft:simple_block",
+                            "config": {
+                              "to_place": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                  "Name": "minecraft:mossy_cobblestone"
+                                }
+                              }
+                            }
+                          },
+                          "placement": [
+                            {
+                              "type": "minecraft:block_predicate_filter",
+                              "predicate": {
+                                "type": "minecraft:all_of",
+                                "predicates": [
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": [
+                                      "minecraft:stone",
+                                      "minecraft:granite",
+                                      "minecraft:diorite",
+                                      "minecraft:andesite"
+                                    ]
+                                  },
+                                  {
+                                    "type": "minecraft:matching_blocks",
+                                    "blocks": "minecraft:air",
+                                    "offset": [
+                                      0,
+                                      1,
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "placement": []
+                  }
+                }
+              ]
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}

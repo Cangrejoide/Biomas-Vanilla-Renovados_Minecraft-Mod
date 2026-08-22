@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "sparse_jungle"
+  ],
+  "features": "biomas_vanilla_renovados:charcos_barrosos_jungla_esparcida_b_1",
+  "step": "fluid_springs"
+}

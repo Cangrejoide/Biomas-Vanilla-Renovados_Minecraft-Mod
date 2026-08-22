@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "sunflower_plains",
+    "flower_forest",
+    "windswept_forest"
+  ],
+  "features": "biomas_vanilla_renovados:arbusto_abedul_planicies_b_1",
+  "step": "vegetal_decoration"
+}

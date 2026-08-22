@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "cherry_grove",
+  "features": "biomas_vanilla_renovados:afloramiento_rocoso_alto_a_2",
+  "step": "fluid_springs"
+}

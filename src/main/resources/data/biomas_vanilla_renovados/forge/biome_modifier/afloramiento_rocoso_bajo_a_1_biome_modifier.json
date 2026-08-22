@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "sunflower_plains",
+    "savanna",
+    "snowy_plains"
+  ],
+  "features": "biomas_vanilla_renovados:afloramiento_rocoso_bajo_a_1",
+  "step": "fluid_springs"
+}

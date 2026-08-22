@@ -1,0 +1,425 @@
+{
+  "feature": "biomas_vanilla_renovados:latizo_abedul_rio_a_1",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "uniform",
+        "value": {
+          "min_inclusive": 2,
+          "max_inclusive": 8
+        }
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": {
+          "Name": "minecraft:birch_sapling"
+        },
+        "offset": [
+          2,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:any_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  2,
+                  0,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  1,
+                  0,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  2,
+                  0,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  3,
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  3,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  3,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  3,
+                  2,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  3,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:birch_leaves"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

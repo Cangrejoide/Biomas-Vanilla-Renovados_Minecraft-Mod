@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "flower_forest",
+    "wooded_badlands"
+  ],
+  "features": "biomas_vanilla_renovados:arbol_roble_bosque_floral_b_1",
+  "step": "vegetal_decoration"
+}

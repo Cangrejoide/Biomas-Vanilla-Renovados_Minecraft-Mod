@@ -1,0 +1,25 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "birch_forest",
+    "cherry_grove",
+    "dark_forest",
+    "flower_forest",
+    "meadow",
+    "old_growth_birch_forest",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "plains",
+    "river",
+    "snowy_plains",
+    "snowy_taiga",
+    "taiga",
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills",
+    "forest",
+    "sunflower_plains"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_boca_cueva_templado_1",
+  "step": "underground_decoration"
+}

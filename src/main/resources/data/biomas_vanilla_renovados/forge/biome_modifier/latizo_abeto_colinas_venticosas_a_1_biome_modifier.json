@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:latizo_abeto_colinas_venticosas_a_1",
+  "step": "vegetal_decoration"
+}

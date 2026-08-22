@@ -1,0 +1,17 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "cherry_grove",
+    "frozen_peaks",
+    "jagged_peaks",
+    "meadow",
+    "savanna_plateau",
+    "stony_peaks",
+    "stony_shore",
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:cascada_b_1",
+  "step": "underground_decoration"
+}

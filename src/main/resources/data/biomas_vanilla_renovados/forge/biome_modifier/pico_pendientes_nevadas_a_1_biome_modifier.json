@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "snowy_slopes",
+  "features": "biomas_vanilla_renovados:pico_pendientes_nevadas_a_1",
+  "step": "fluid_springs"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "cherry_grove",
+  "features": "biomas_vanilla_renovados:roca_tor_musgosa_alta_a_1",
+  "step": "fluid_springs"
+}

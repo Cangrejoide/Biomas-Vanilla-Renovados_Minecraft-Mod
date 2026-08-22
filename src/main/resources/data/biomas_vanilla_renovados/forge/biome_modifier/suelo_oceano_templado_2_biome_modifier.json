@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "ocean",
+    "deep_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_oceano_templado_2",
+  "step": "fluid_springs"
+}

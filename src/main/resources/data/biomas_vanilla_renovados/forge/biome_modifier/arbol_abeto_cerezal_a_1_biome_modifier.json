@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "cherry_grove",
+  "features": "biomas_vanilla_renovados:arbol_abeto_cerezal_a_1",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,478 @@
+{
+  "feature": "biomas_vanilla_renovados:arbusto_roble_oceano_a_1",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 1
+    },
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "uniform",
+        "value": {
+          "min_inclusive": 8,
+          "max_inclusive": 16
+        }
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:any_of",
+            "predicates": [
+              {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling"
+                },
+                "offset": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling"
+                },
+                "offset": [
+                  1,
+                  0,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling"
+                },
+                "offset": [
+                  2,
+                  0,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling"
+                },
+                "offset": [
+                  2,
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:not",
+                "predicate": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": [
+                    "minecraft:air",
+                    "minecraft:water"
+                  ],
+                  "offset": [
+                    1,
+                    -1,
+                    1
+                  ]
+                }
+              },
+              {
+                "type": "minecraft:not",
+                "predicate": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": [
+                    "minecraft:air",
+                    "minecraft:water"
+                  ],
+                  "offset": [
+                    1,
+                    -1,
+                    2
+                  ]
+                }
+              },
+              {
+                "type": "minecraft:not",
+                "predicate": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": [
+                    "minecraft:air",
+                    "minecraft:water"
+                  ],
+                  "offset": [
+                    2,
+                    -1,
+                    1
+                  ]
+                }
+              },
+              {
+                "type": "minecraft:not",
+                "predicate": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": [
+                    "minecraft:air",
+                    "minecraft:water"
+                  ],
+                  "offset": [
+                    2,
+                    -1,
+                    2
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              3,
+              0,
+              3
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              0,
+              0,
+              3
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              3,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              1,
+              0,
+              3
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              3,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:grass",
+              "minecraft:tall_grass",
+              "minecraft:large_fern",
+              "minecraft:fern",
+              "minecraft:oak_leaves",
+              "minecraft:spruce_leaves",
+              "minecraft:birch_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:flowering_azalea_leaves"
+            ],
+            "offset": [
+              3,
+              0,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "workspacePanelIconSize": "LIST",
+  "workspacePanelSortType": "NAME",
+  "workspacePanelSortAscending": true,
+  "projectBrowserSplitPos": 332,
+  "projectBrowserState": {
+    "expandedPaths": [
+      "[, Biomas Vanilla Renovados]",
+      "[, Biomas Vanilla Renovados, Resources (Gradle)]",
+      "[, Biomas Vanilla Renovados, Resources (Gradle), /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data]",
+      "[, Biomas Vanilla Renovados, Resources (Gradle), /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data, /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data/minecraft]",
+      "[, Biomas Vanilla Renovados, Resources (Gradle), /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data, /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data/minecraft, /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data/minecraft/worldgen]",
+      "[, Biomas Vanilla Renovados, Resources (Gradle), /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data, /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data/minecraft, /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data/minecraft/worldgen, /home/cangrejoide/Minecraft-Java/misMods/BiomasVanillaRenovados/2024_4/biomas_vanilla_renovados/src/main/resources/data/minecraft/worldgen/biome]"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "swamp",
+  "features": "biomas_vanilla_renovados:arbusto_azalea_pantano_a_1",
+  "step": "vegetal_decoration"
+}

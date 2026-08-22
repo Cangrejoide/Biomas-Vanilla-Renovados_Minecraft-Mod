@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "birch_forest",
+    "old_growth_birch_forest"
+  ],
+  "features": "biomas_vanilla_renovados:arbusto_abedul_abedular_b_1",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "beach",
+    "birch_forest",
+    "cherry_grove",
+    "dark_forest",
+    "dripstone_caves",
+    "flower_forest",
+    "forest",
+    "meadow",
+    "old_growth_birch_forest",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "plains",
+    "river",
+    "sunflower_plains",
+    "taiga",
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:pasto_extra_templado_1",
+  "step": "vegetal_decoration"
+}

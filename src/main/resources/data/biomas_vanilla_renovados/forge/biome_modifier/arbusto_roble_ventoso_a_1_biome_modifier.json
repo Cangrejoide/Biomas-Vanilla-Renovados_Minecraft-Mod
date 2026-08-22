@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "windswept_gravelly_hills",
+    "windswept_hills",
+    "savanna",
+    "meadow"
+  ],
+  "features": "biomas_vanilla_renovados:arbusto_roble_ventoso_a_1",
+  "step": "vegetal_decoration"
+}

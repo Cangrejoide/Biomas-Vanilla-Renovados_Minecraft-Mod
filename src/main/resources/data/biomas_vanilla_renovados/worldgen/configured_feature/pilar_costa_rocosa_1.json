@@ -1,0 +1,69 @@
+{
+  "type": "biomas_vanilla_renovados:pilar_costa_rocosa_1",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:block_column",
+          "config": {
+            "allowed_placement": {
+              "type": "minecraft:matching_blocks",
+              "blocks": "minecraft:air"
+            },
+            "direction": "up",
+            "layers": [
+              {
+                "height": {
+                  "type": "uniform",
+                  "value": {
+                    "min_inclusive": 2,
+                    "max_inclusive": 3
+                  }
+                },
+                "provider": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:tuff"
+                  }
+                }
+              }
+            ],
+            "prioritize_tip": false
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:block_column",
+          "config": {
+            "allowed_placement": {
+              "type": "minecraft:matching_blocks",
+              "blocks": "minecraft:air"
+            },
+            "direction": "up",
+            "layers": [
+              {
+                "height": {
+                  "type": "uniform",
+                  "value": {
+                    "min_inclusive": 2,
+                    "max_inclusive": 4
+                  }
+                },
+                "provider": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:stone"
+                  }
+                }
+              }
+            ],
+            "prioritize_tip": false
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

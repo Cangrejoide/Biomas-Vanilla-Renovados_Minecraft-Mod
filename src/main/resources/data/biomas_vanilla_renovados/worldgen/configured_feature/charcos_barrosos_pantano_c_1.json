@@ -1,0 +1,217 @@
+{
+  "type": "biomas_vanilla_renovados:charcos_barrosos_pantano_c_1",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c1_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c1_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c1_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c2_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c2_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c2_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c3_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c3_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:charco_barroso_c3_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -2,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

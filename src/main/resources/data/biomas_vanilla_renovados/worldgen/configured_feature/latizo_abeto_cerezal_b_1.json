@@ -1,0 +1,59 @@
+{
+  "type": "biomas_vanilla_renovados:latizo_abeto_cerezal_b_1",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:abeto_latizo_b1",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:abeto_latizo_b1_r1",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:abeto_latizo_b1_r2",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:abeto_latizo_b1_r3",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

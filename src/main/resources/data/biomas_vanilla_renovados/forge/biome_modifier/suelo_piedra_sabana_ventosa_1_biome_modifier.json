@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "windswept_savanna",
+  "features": "biomas_vanilla_renovados:suelo_piedra_sabana_ventosa_1",
+  "step": "fluid_springs"
+}

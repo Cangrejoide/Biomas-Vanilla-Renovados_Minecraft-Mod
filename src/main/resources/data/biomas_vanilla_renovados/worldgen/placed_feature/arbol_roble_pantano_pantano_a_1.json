@@ -1,0 +1,823 @@
+{
+  "feature": "biomas_vanilla_renovados:arbol_roble_pantano_pantano_a_1",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "uniform",
+        "value": {
+          "min_inclusive": 4,
+          "max_inclusive": 20
+        }
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": {
+          "Name": "minecraft:oak_sapling"
+        },
+        "offset": [
+          3,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:any_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  2,
+                  0,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  3,
+                  0,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  3,
+                  0,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:grass",
+                  "minecraft:tall_grass",
+                  "minecraft:large_fern",
+                  "minecraft:fern"
+                ],
+                "offset": [
+                  4,
+                  0,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  2,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  2,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  2,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  2,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  2,
+                  2,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  2,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  3,
+                  2,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  2,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  4,
+                  2,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  2,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  2,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  2,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  4,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  6,
+                  4,
+                  6
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  4,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  4,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  0,
+                  4,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  4,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  3,
+                  4,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  4,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  4,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  4,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  1,
+                  4,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  3,
+                  4,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  4,
+                  1
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  2,
+                  4,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  2,
+                  4,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  2,
+                  4,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  4,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  4,
+                  2
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  3,
+                  4,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  4,
+                  3
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air",
+                "offset": [
+                  4,
+                  4,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  4,
+                  4,
+                  5
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  4,
+                  4
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:oak_leaves",
+                  "minecraft:vine"
+                ],
+                "offset": [
+                  5,
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

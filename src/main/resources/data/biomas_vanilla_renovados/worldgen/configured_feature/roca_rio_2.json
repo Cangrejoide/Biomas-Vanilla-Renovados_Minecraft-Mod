@@ -1,0 +1,1011 @@
+{
+  "type": "biomas_vanilla_renovados:roca_rio_2",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -1,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b1_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b2_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b3_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b4_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b5_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "minecraft:simple_random_selector",
+                  "config": {
+                    "features": [
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6_r1",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6_r2",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      },
+                      {
+                        "feature": {
+                          "type": "biomas_vanilla_renovados:structure_feature",
+                          "config": {
+                            "structure": "biomas_vanilla_renovados:roca_rio_b6_r3",
+                            "ignored_blocks": [
+                              "minecraft:structure_block",
+                              "minecraft:air"
+                            ],
+                            "offset": [
+                              0,
+                              -2,
+                              0
+                            ]
+                          }
+                        },
+                        "placement": []
+                      }
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

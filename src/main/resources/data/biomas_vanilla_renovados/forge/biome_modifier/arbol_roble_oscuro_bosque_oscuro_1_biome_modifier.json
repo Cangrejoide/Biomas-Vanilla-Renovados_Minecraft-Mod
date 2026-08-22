@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "dark_forest",
+  "features": "biomas_vanilla_renovados:arbol_roble_oscuro_bosque_oscuro_1",
+  "step": "vegetal_decoration"
+}

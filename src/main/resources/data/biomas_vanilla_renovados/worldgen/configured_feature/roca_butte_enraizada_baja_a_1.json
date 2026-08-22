@@ -1,0 +1,287 @@
+{
+  "type": "biomas_vanilla_renovados:roca_butte_enraizada_baja_a_1",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a1_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a1_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a1_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a2_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a2_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a2_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a3_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a3_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a3_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:simple_random_selector",
+          "config": {
+            "features": [
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a4",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a4_r1",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a4_r2",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              },
+              {
+                "feature": {
+                  "type": "biomas_vanilla_renovados:structure_feature",
+                  "config": {
+                    "structure": "biomas_vanilla_renovados:roca_butte_enraizada_a4_r3",
+                    "ignored_blocks": "minecraft:air",
+                    "offset": [
+                      0,
+                      -14,
+                      0
+                    ]
+                  }
+                },
+                "placement": []
+              }
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

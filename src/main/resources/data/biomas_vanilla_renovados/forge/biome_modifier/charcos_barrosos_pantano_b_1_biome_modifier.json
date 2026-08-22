@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "swamp",
+  "features": "biomas_vanilla_renovados:charcos_barrosos_pantano_b_1",
+  "step": "fluid_springs"
+}

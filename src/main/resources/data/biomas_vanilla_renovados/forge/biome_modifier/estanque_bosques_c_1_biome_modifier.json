@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "forest",
+    "taiga",
+    "birch_forest",
+    "old_growth_birch_forest",
+    "cherry_grove"
+  ],
+  "features": "biomas_vanilla_renovados:estanque_bosques_c_1",
+  "step": "fluid_springs"
+}

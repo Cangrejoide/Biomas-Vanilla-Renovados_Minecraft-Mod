@@ -1,0 +1,59 @@
+{
+  "type": "biomas_vanilla_renovados:arbol_cerezo_4",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:cerezo_5",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:cerezo_5_r1",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:cerezo_5_r2",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "biomas_vanilla_renovados:structure_feature",
+          "config": {
+            "structure": "biomas_vanilla_renovados:cerezo_5_r3",
+            "ignored_blocks": [
+              "minecraft:structure_block",
+              "minecraft:air"
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

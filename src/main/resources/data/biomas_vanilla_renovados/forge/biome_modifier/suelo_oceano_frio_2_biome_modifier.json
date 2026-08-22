@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "cold_ocean",
+    "deep_cold_ocean",
+    "deep_frozen_ocean",
+    "frozen_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_oceano_frio_2",
+  "step": "fluid_springs"
+}

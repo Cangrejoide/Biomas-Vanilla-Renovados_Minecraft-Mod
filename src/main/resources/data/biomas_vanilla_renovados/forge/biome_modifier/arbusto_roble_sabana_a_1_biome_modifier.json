@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "savanna",
+    "savanna_plateau",
+    "windswept_savanna"
+  ],
+  "features": "biomas_vanilla_renovados:arbusto_roble_sabana_a_1",
+  "step": "vegetal_decoration"
+}

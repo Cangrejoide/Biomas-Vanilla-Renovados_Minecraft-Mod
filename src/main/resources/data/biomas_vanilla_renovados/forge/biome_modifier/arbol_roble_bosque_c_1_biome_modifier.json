@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "forest",
+  "features": "biomas_vanilla_renovados:arbol_roble_bosque_c_1",
+  "step": "vegetal_decoration"
+}

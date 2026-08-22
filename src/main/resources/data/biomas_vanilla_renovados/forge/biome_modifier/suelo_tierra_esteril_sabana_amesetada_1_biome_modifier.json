@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "savanna_plateau",
+  "features": "biomas_vanilla_renovados:suelo_tierra_esteril_sabana_amesetada_1",
+  "step": "fluid_springs"
+}

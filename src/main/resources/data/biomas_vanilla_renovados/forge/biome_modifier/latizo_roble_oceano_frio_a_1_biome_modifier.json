@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "cold_ocean",
+    "deep_cold_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:latizo_roble_oceano_frio_a_1",
+  "step": "vegetal_decoration"
+}

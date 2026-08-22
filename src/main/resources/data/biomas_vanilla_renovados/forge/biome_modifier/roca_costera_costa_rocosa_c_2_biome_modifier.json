@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "stony_shore",
+  "features": "biomas_vanilla_renovados:roca_costera_costa_rocosa_c_2",
+  "step": "fluid_springs"
+}

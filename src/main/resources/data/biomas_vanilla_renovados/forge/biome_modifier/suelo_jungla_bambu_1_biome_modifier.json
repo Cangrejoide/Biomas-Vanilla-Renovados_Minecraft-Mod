@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "bamboo_jungle",
+  "features": "biomas_vanilla_renovados:suelo_jungla_bambu_1",
+  "step": "fluid_springs"
+}

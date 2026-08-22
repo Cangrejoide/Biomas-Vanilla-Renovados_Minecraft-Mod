@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "mangrove_swamp",
+  "features": "biomas_vanilla_renovados:suelo_alfombra_musgo_manglar_1",
+  "step": "fluid_springs"
+}

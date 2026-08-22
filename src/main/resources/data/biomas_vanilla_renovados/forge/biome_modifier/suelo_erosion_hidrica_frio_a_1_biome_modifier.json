@@ -1,0 +1,27 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "cherry_grove",
+    "cold_ocean",
+    "deep_cold_ocean",
+    "deep_frozen_ocean",
+    "frozen_ocean",
+    "frozen_peaks",
+    "frozen_river",
+    "grove",
+    "ice_spikes",
+    "jagged_peaks",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "snowy_slopes",
+    "snowy_beach",
+    "snowy_plains",
+    "snowy_taiga",
+    "taiga",
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:suelo_erosion_hidrica_frio_a_1",
+  "step": "fluid_springs"
+}

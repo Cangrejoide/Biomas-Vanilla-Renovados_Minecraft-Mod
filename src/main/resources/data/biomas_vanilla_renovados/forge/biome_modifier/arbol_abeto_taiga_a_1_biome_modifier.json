@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "taiga",
+    "snowy_taiga"
+  ],
+  "features": "biomas_vanilla_renovados:arbol_abeto_taiga_a_1",
+  "step": "vegetal_decoration"
+}

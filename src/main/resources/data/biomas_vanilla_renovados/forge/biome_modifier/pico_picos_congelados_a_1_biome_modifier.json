@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "frozen_peaks",
+  "features": "biomas_vanilla_renovados:pico_picos_congelados_a_1",
+  "step": "fluid_springs"
+}
