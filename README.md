@@ -1,5 +1,5 @@
-# Biomas-Vanilla-Renovados_Minecraft-Mod
-Biomas Vanilla Renovados es un mod que cambia las formas de los árboles y agrega nueva características para mejorar el aspecto de los biomas, dándole un aspecto más natural al juego
+# Biomas Vanilla Renovados - Minecraft-Mod
+Biomas Vanilla Renovados es un mod que cambia las formas de los árboles y agrega nueva características para mejorar el aspecto de los biomas, dándole una visual más natural al juego
 
 > ⚠️ **Estado del proyecto:** El mod se encuentra actualmente en desarrollo activo.
 
