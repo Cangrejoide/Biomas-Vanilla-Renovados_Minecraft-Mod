@@ -1,13 +1,10 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.awt.*;
 
 public class ModFeatures {
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, "biomas_vanilla_renovados");
@@ -35,13 +32,13 @@ public class ModFeatures {
             FEATURES.register("young_oak_trees_a1",
                     () -> new YoungOakTreesA1Feature(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_BUSHES_A1 =
-            FEATURES.register("oak_bushes_a1",
-                    () -> new OakBushesA1Feature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_SHRUBS_A1 =
+            FEATURES.register("oak_shrubs_a1",
+                    () -> new OakShrubsA1Feature(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_BUSHES_B1 =
-            FEATURES.register("oak_bushes_b1",
-                    () -> new OakBushesB1Feature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_SHRUBS_B1 =
+            FEATURES.register("oak_shrubs_b1",
+                    () -> new OakShrubsB1Feature(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> EXTRA_WET_GRASS =
             FEATURES.register("extra_wet_grass",
@@ -58,4 +55,24 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_TREES_A1 =
             FEATURES.register("birch_trees_a1",
                     () -> new BirchTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_TREES_B1 =
+            FEATURES.register("birch_trees_b1",
+                    () -> new BirchTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_TREES_C1 =
+            FEATURES.register("birch_trees_c1",
+                    () -> new BirchTreesC1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_BIRCH_TREES_A1 =
+            FEATURES.register("young_birch_trees_a1",
+                    () -> new YoungBirchTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_SHRUBS_A1 =
+            FEATURES.register("birch_shrubs_a1",
+                    () -> new BirchShrubsA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_SHRUBS_B1 =
+            FEATURES.register("birch_shrubs_b1",
+                    () -> new BirchShrubsB1Feature(NoneFeatureConfiguration.CODEC));
 }

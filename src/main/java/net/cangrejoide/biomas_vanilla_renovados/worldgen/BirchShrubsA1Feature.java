@@ -18,20 +18,23 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 import java.util.Optional;
 
-public class OakBushesB1Feature extends Feature<NoneFeatureConfiguration> {
-    public OakBushesB1Feature(Codec<NoneFeatureConfiguration> codec) { super(codec); }
-
+public class BirchShrubsA1Feature extends Feature<NoneFeatureConfiguration> {
+    public BirchShrubsA1Feature(Codec<NoneFeatureConfiguration> codec) { super(codec); }
+    
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel mundo = context.level();
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
+        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)
+                && !mundo.getBlockState(posicionOrigen.offset(0, -1, 1)).is(BlockTags.DIRT)
+                && !mundo.getBlockState(posicionOrigen.offset(1, -1, 0)).is(BlockTags.DIRT)
+                && !mundo.getBlockState(posicionOrigen.offset(1, -1, 1)).is(BlockTags.DIRT)) {
             return false;
         }
 
-        for (int ejeX = -2; ejeX <= 2; ejeX++){
-            for (int ejeZ = -2; ejeZ <= 2; ejeZ++){
+        for (int ejeX = -1; ejeX <= 2; ejeX++){
+            for (int ejeZ = -1; ejeZ <= 2; ejeZ++){
                 if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).isAir()
                         && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(BlockTags.LEAVES)
                         && !mundo.getBlockState(posicionOrigen.offset(ejeX, 0, ejeZ)).is(Blocks.SHORT_GRASS)
@@ -44,12 +47,12 @@ public class OakBushesB1Feature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        String[] rotacion = {"roble_arbusto_b1", "roble_arbusto_b1_r1", "roble_arbusto_b1_r2", "roble_arbusto_b1_r3"};
+        String[] rotacion = {"abedul_arbusto_a1", "abedul_arbusto_a1_r1", "abedul_arbusto_a1_r2", "abedul_arbusto_a1_r3"};
         int variante = randomizador.nextInt(3);
         if(variante == 1){
-            rotacion = new String[]{"roble_arbusto_b2", "roble_arbusto_b2_r1", "roble_arbusto_b2_r2", "roble_arbusto_b2_r3"};
+            rotacion = new String[]{"abedul_arbusto_a2", "abedul_arbusto_a2_r1", "abedul_arbusto_a2_r2", "abedul_arbusto_a2_r3"};
         } else if (variante == 2) {
-            rotacion = new String[]{"roble_arbusto_b3", "roble_arbusto_b3_r1", "roble_arbusto_b3_r2", "roble_arbusto_b3_r3"};
+            rotacion = new String[]{"abedul_arbusto_a3", "abedul_arbusto_a3_r1", "abedul_arbusto_a3_r2", "abedul_arbusto_a3_r3"};
         }
 
         String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
@@ -69,7 +72,7 @@ public class OakBushesB1Feature extends Feature<NoneFeatureConfiguration> {
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(false);
 
-        BlockPos placementPos = posicionOrigen.offset(-2, -1, -2);
+        BlockPos placementPos = posicionOrigen.offset(-1, -1, -1);
 
         return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
     }

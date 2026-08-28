@@ -1,6 +1,7 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -23,6 +24,10 @@ public class BirchTreesA1Feature extends Feature<NoneFeatureConfiguration> {
     public BirchTreesA1Feature(Codec<NoneFeatureConfiguration> codec){ super(codec);}
 
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationTrees.get()) {
+            return false;
+        }
+
         WorldGenLevel mundo = context.level();
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
@@ -31,22 +36,40 @@ public class BirchTreesA1Feature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        for (int ejeX = -2; ejeX <= 2; ejeX = ejeX + 2){
-            for (int ejeZ = -2; ejeZ <= 2; ejeZ = ejeZ + 2){
+        for (int ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
+            for (int ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
                 if (ejeX < -1 || ejeX > 1 || ejeZ < -1 || ejeZ > 1){
-                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).isAir()
-                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).is(Blocks.OAK_LEAVES)) {
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).is(BlockTags.LEAVES)) {
                         return false;
                     }
-                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).isAir()){
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).isAir()){
                     return false;
                 }
             }
         }
 
-        for (int ejeX = -1; ejeX <= 1; ejeX++){
-            for (int ejeZ = -1; ejeZ <= 1; ejeZ++){
-                if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).isAir()){
+        for (int ejeX = -2; ejeX <= 2; ejeX = ejeX + 2){
+            for (int ejeZ = -2; ejeZ <= 2; ejeZ = ejeZ + 2){
+                if (ejeX < -1 || ejeX > 1 || ejeZ < -1 || ejeZ > 1){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).isAir()){
+                    return false;
+                }
+            }
+        }
+
+        for (int ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
+            for (int ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
+                if (ejeX < -1 || ejeX > 1 || ejeZ < -1 || ejeZ > 1){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 10, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 10, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 10, ejeZ)).isAir()){
                     return false;
                 }
             }

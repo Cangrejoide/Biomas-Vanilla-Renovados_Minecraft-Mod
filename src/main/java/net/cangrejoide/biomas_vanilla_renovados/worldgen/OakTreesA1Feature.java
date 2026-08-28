@@ -39,18 +39,43 @@ public class OakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        for (int ejeX = -2; ejeX <= 2; ejeX = ejeX + 2){
-            for (int ejeZ = -2; ejeZ <= 2; ejeZ = ejeZ + 2){
-                if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).isAir()) {
-                    return false;
+        for (int ejeX = -4; ejeX <= 4; ejeX = ejeX + 2){
+            for (int ejeZ = -4; ejeZ <= 4; ejeZ = ejeZ + 2){
+                if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                }else {
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 4, ejeZ)).isAir()) {
+                        return false;
+                    }
                 }
+
             }
+
         }
+
         for (int ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
             for (int ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
                 if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                }else {
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).isAir()) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        for (int ejeX = -4; ejeX <= 4; ejeX = ejeX + 2){
+            for (int ejeZ = -4; ejeZ <= 4; ejeZ = ejeZ + 2){
+                if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
                     if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).isAir()
-                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).is(Blocks.OAK_LEAVES)) {
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 8, ejeZ)).is(BlockTags.LEAVES)) {
                         return false;
                     }
                 }else {

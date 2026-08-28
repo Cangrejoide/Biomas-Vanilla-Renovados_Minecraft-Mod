@@ -1,6 +1,6 @@
 {
   "type": "neoforge:add_features",
   "biomes": "forest",
-  "features": "biomas_vanilla_renovados:forest_oak_bushes_a1",
+  "features": "biomas_vanilla_renovados:forest_oak_shrubs_a1",
   "step": "vegetal_decoration"
 }

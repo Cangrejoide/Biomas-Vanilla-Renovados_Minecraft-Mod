@@ -18,9 +18,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 import java.util.Optional;
 
-public class OakBushesA1Feature extends Feature<NoneFeatureConfiguration> {
+public class OakShrubsA1Feature extends Feature<NoneFeatureConfiguration> {
 
-    public OakBushesA1Feature(Codec<NoneFeatureConfiguration> codec) { super(codec); }
+    public OakShrubsA1Feature(Codec<NoneFeatureConfiguration> codec) { super(codec); }
 
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel mundo = context.level();

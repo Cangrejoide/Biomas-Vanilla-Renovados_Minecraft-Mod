@@ -31,14 +31,14 @@ public class YoungOakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
         if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
             return false;
         } else if (!mundo.getBlockState(posicionOrigen.offset(0, 7, 0)).isAir()
-                && !mundo.getBlockState(posicionOrigen.offset(0, 7, 0)).is(Blocks.OAK_LEAVES)) {
+                && !mundo.getBlockState(posicionOrigen.offset(0, 7, 0)).is(BlockTags.LEAVES)) {
             return false;
         }
         for (int ejeX = -2; ejeX <= 2; ejeX++){
             for (int ejeZ = -2; ejeZ <= 2; ejeZ++){
                 if (ejeX < -1 || ejeX > 1 || ejeZ < -1 || ejeZ > 1){
                     if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).isAir()
-                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).is(Blocks.OAK_LEAVES)) {
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).is(BlockTags.LEAVES)) {
                         return false;
                     }
                 } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).isAir()){
