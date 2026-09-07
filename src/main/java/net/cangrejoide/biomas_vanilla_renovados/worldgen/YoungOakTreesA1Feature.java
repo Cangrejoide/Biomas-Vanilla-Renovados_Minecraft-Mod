@@ -1,6 +1,7 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -24,6 +25,10 @@ public class YoungOakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
     public YoungOakTreesA1Feature(Codec<NoneFeatureConfiguration> codec) { super(codec); }
 
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationYoungTrees.get()) {
+            return false;
+        }
+
         WorldGenLevel mundo = context.level();
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();

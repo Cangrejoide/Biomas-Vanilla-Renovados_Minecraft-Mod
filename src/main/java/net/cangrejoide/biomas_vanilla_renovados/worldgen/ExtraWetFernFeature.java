@@ -1,6 +1,7 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.SimpleWeightedRandomList;
@@ -27,6 +28,10 @@ public class ExtraWetFernFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationExtraFern.get()) {
+            return false;
+        }
+
         WorldGenLevel mundo = context.level();
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
