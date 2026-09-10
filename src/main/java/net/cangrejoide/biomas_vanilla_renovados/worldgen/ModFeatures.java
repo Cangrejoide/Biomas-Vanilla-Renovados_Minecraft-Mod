@@ -75,4 +75,12 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_SHRUBS_B1 =
             FEATURES.register("birch_shrubs_b1",
                     () -> new BirchShrubsB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_TREE_HONEYCOMB =
+            FEATURES.register("oak_tree_honeycomb",
+                    () -> new OakTreeHoneycombFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_TREE_HONEYCOMB =
+            FEATURES.register("birch_tree_honeycomb",
+                    () -> new BirchTreeHoneycombFeature(NoneFeatureConfiguration.CODEC));
 }
