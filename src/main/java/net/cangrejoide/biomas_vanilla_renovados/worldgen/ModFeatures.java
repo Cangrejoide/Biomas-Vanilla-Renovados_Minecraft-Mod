@@ -83,4 +83,20 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIRCH_TREE_HONEYCOMB =
             FEATURES.register("birch_tree_honeycomb",
                     () -> new BirchTreeHoneycombFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SOIL_ERODED_CAVE_TEMPERATE =
+            FEATURES.register("soil_eroded_cave_temperate",
+                    () -> new SoilErodedCaveTemperateFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SOIL_ERODED_CAVE_COLD =
+            FEATURES.register("soil_eroded_cave_cold",
+                    () -> new SoilErodedCaveColdFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SOIL_ERODED_CAVE_ARID =
+            FEATURES.register("soil_eroded_cave_arid",
+                    () -> new SoilErodedCaveAridFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SOIL_ERODED_CAVE_WET =
+            FEATURES.register("soil_eroded_cave_wet",
+                    () -> new SoilErodedCaveWetFeature(NoneFeatureConfiguration.CODEC));
 }
