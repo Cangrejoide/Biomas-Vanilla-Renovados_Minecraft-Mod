@@ -12,9 +12,9 @@ public class ModFeatures {
             FEATURES.register("oak_trees_a1",
                     () -> new OakTreesA1Feature(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WATER_ERODED_SOIL_A1 =
-            FEATURES.register("water_eroded_soil_a1",
-                    () -> new WaterErodedSoilA1Feature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WATER_ERODED_TEMPERATE_SOIL =
+            FEATURES.register("water_eroded_temperate_soil",
+                    () -> new WaterErodedTemperateSoilFeature(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> EXTRA_TEMPERATE_GRASS =
             FEATURES.register("extra_temperate_grass",
@@ -99,4 +99,12 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SOIL_ERODED_CAVE_WET =
             FEATURES.register("soil_eroded_cave_wet",
                     () -> new SoilErodedCaveWetFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WATER_ERODED_COLD_SOIL =
+            FEATURES.register("water_eroded_cold_soil",
+                    () -> new WaterErodedColdSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WATER_ERODED_WARM_SOIL =
+            FEATURES.register("water_eroded_warm_soil",
+                    () -> new WaterErodedWarmSoilFeature(NoneFeatureConfiguration.CODEC));
 }

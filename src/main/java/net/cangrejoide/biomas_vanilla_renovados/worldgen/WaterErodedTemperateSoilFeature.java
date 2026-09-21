@@ -13,17 +13,15 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
-public class WaterErodedSoilA1Feature extends Feature<NoneFeatureConfiguration> {
-
-    // 1. Reutilizamos el proveedor ponderado de Mojang de forma estática y fija
+public class WaterErodedTemperateSoilFeature extends Feature<NoneFeatureConfiguration> {
     private static final WeightedStateProvider PROVEEDOR_BLOQUES = new WeightedStateProvider(
             SimpleWeightedRandomList.<BlockState>builder()
                     .add(Blocks.SAND.defaultBlockState(), 6)
-                    .add(Blocks.GRAVEL.defaultBlockState(), 5)      // Mayor probabilidad: Grava
+                    .add(Blocks.GRAVEL.defaultBlockState(), 5)
                     .build()
     );
 
-    public WaterErodedSoilA1Feature(Codec<NoneFeatureConfiguration> codec) {
+    public WaterErodedTemperateSoilFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
 
@@ -37,7 +35,6 @@ public class WaterErodedSoilA1Feature extends Feature<NoneFeatureConfiguration> 
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // Configuración fija del parche (Reutilizamos los valores típicos de un random_patch)
         int intentos = 128;
         int diferencialXZ = randomizador.nextInt(3, 7);
         int diferencialY = 3;
@@ -53,9 +50,8 @@ public class WaterErodedSoilA1Feature extends Feature<NoneFeatureConfiguration> 
                 int offsetY = randomizador.nextInt(diferencialY) - randomizador.nextInt(diferencialY);
 
                 BlockPos posicionIntento = posicionOrigen.offset(offsetX, offsetY, offsetZ);
-
-
                 BlockState bloqueIntento = mundo.getBlockState(posicionIntento);
+
                 if (bloqueIntento.is(Blocks.GRASS_BLOCK)
                         || bloqueIntento.is(Blocks.DIRT)
                         || bloqueIntento.is(Blocks.PODZOL)
