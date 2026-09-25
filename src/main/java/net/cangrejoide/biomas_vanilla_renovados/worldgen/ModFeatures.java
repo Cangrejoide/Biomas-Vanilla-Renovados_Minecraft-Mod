@@ -107,4 +107,8 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WATER_ERODED_WARM_SOIL =
             FEATURES.register("water_eroded_warm_soil",
                     () -> new WaterErodedWarmSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIG_OAK_TREE =
+            FEATURES.register("big_oak_tree",
+                    () -> new BigOakTreeFeature(NoneFeatureConfiguration.CODEC));
 }
