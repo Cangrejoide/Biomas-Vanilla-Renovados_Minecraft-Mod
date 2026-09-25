@@ -6,6 +6,7 @@ import org.apache.commons.lang3.tuple.Pair;
 
 public class BiomasVanillaRenovadosConfig {
     public final ModConfigSpec.ConfigValue<Boolean> generationVanillaFeatures;
+    public final ModConfigSpec.ConfigValue<Boolean> generationVanillaSaplings;
 
     public final ModConfigSpec.ConfigValue<Boolean> generationWaterErosion;
     public final ModConfigSpec.ConfigValue<Boolean> generationDirtSoils;
@@ -24,12 +25,15 @@ public class BiomasVanillaRenovadosConfig {
         generationVanillaFeatures = builder
                 .comment("Si es true, se generan los árboles, los lagos de lava superficiales y los brotes de lava de los biomas del juego. Si es false, se desactivan.")
                 .define("generationVanillaFeatures", false);
+        generationVanillaSaplings = builder
+                .comment("Si es true, se generan los árboles del juego al crecer un brote. Si es false, se reemplazan por los del mod.")
+                .define("generationVanillaSaplings", false);
         builder.pop();
 
         builder.push("Soils");
         generationWaterErosion = builder
                 .comment("Si es true, se reemplaza el suelo costero con parches de grava y arena. Si es false, se desactivan.")
-                        .define("generationWaterErosion", true);
+                .define("generationWaterErosion", true);
         generationDirtSoils = builder
                 .comment("Si es true, se generan features que reemplazan los suelos de los biomas por bloques de tierra. Si es false, se desactivan.")
                 .define("generationDirtSoils", true);
