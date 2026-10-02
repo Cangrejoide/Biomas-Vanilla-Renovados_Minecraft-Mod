@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
@@ -99,7 +100,9 @@ public class OakTreesB1Feature extends Feature<NoneFeatureConfiguration> {
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setRotation(Rotation.NONE)
                 .setMirror(Mirror.NONE)
-                .setIgnoreEntities(false);
+                .setIgnoreEntities(false)
+                .setKnownShape(true)
+                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 
         BlockPos placementPos = posicionOrigen.offset(-5, -1, -5);
 

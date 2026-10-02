@@ -1,0 +1,24 @@
+{
+  "feature": "biomas_vanilla_renovados:old_growth_spruce_taiga_spruce_trees_e1",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 16,
+        "max_inclusive": 18
+      }
+
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

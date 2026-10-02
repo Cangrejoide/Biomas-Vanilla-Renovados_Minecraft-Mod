@@ -111,4 +111,24 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BIG_OAK_TREE =
             FEATURES.register("big_oak_tree",
                     () -> new BigOakTreeFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_TREES_A1 =
+            FEATURES.register("spruce_trees_a1",
+                    () -> new SpruceTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_TREES_B1 =
+            FEATURES.register("spruce_trees_b1",
+                    () -> new SpruceTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_TREES_C1 =
+            FEATURES.register("spruce_trees_c1",
+                    () -> new SpruceTreesC1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_TREES_D1 =
+            FEATURES.register("spruce_trees_d1",
+                    () -> new SpruceTreesD1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_TREES_E1 =
+            FEATURES.register("spruce_trees_e1",
+                    () -> new SpruceTreesE1Feature(NoneFeatureConfiguration.CODEC));
 }

@@ -9,6 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
@@ -132,7 +133,9 @@ public class SaplingsOakTrees {
             StructurePlaceSettings settings = new StructurePlaceSettings()
                     .setRotation(Rotation.NONE)
                     .setMirror(Mirror.NONE)
-                    .setIgnoreEntities(false);
+                    .setIgnoreEntities(false)
+                    .setKnownShape(true)
+                    .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 
             BlockPos placementPos = posicionOrigen.offset(-6, -1, -6);
 
@@ -224,7 +227,9 @@ public class SaplingsOakTrees {
                         StructurePlaceSettings settings = new StructurePlaceSettings()
                                 .setRotation(Rotation.NONE)
                                 .setMirror(Mirror.NONE)
-                                .setIgnoreEntities(false);
+                                .setIgnoreEntities(false)
+                                .setKnownShape(true)
+                                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 
                         BlockPos placementPos = posicionOrigen.offset(-4, -1, -4);
 
@@ -283,7 +288,9 @@ public class SaplingsOakTrees {
                         StructurePlaceSettings settings = new StructurePlaceSettings()
                                 .setRotation(Rotation.NONE)
                                 .setMirror(Mirror.NONE)
-                                .setIgnoreEntities(false);
+                                .setIgnoreEntities(false)
+                                .setKnownShape(true)
+                                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 
                         BlockPos placementPos = posicionOrigen.offset(-5, -1, -5);
 
