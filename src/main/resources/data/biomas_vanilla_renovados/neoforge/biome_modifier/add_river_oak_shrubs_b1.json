@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "river",
+  "features": "biomas_vanilla_renovados:river_oak_shrubs_b1",
+  "step": "vegetal_decoration"
+}

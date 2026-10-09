@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "jungle",
+  "features": "biomas_vanilla_renovados:jungle_young_jungle_trees_b1",
+  "step": "vegetal_decoration"
+}

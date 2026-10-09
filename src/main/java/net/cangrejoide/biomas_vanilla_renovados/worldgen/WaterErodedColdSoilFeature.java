@@ -16,8 +16,8 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 public class WaterErodedColdSoilFeature extends Feature<NoneFeatureConfiguration> {
     private static final WeightedStateProvider PROVEEDOR_BLOQUES = new WeightedStateProvider(
             SimpleWeightedRandomList.<BlockState>builder()
-                    .add(Blocks.SAND.defaultBlockState(), 4)
-                    .add(Blocks.GRAVEL.defaultBlockState(), 6)
+                    .add(Blocks.SAND.defaultBlockState(), 3)
+                    .add(Blocks.GRAVEL.defaultBlockState(), 9)
                     .build()
     );
 

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "wooded_badlands",
+  "features": "biomas_vanilla_renovados:wooded_badlands_oak_trees_b1",
+  "step": "vegetal_decoration"
+}

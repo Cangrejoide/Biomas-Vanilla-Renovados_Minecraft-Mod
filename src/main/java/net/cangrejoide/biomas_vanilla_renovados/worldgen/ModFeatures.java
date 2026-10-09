@@ -131,4 +131,108 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_TREES_E1 =
             FEATURES.register("spruce_trees_e1",
                     () -> new SpruceTreesE1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_SHRUBS_A1 =
+            FEATURES.register("spruce_shrubs_a1",
+                    () -> new SpruceShrubsA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SPRUCE_SHRUBS_B1 =
+            FEATURES.register("spruce_shrubs_b1",
+                    () -> new SpruceShrubsB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_SPRUCE_TREES_A1 =
+            FEATURES.register("young_spruce_trees_a1",
+                    () -> new YoungSpruceTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_SPRUCE_TREES_B1 =
+            FEATURES.register("young_spruce_trees_b1",
+                    () -> new YoungSpruceTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ACACIA_TREES_A1 =
+            FEATURES.register("acacia_trees_a1",
+                    () -> new AcaciaTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ACACIA_TREES_B1 =
+            FEATURES.register("acacia_trees_b1",
+                    () -> new AcaciaTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_ACACIA_TREES_A1 =
+            FEATURES.register("young_acacia_trees_a1",
+                    () -> new YoungAcaciaTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DARK_OAK_TREES_A1 =
+            FEATURES.register("dark_oak_trees_a1",
+                    () -> new DarkOakTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DARK_OAK_TREES_B1 =
+            FEATURES.register("dark_oak_trees_b1",
+                    () -> new DarkOakTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SWAMP_OAK_TREES_A1 =
+            FEATURES.register("swamp_oak_trees_a1",
+                    () -> new SwampOakTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SWAMP_OAK_TREES_B1 =
+            FEATURES.register("swamp_oak_trees_b1",
+                    () -> new SwampOakTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> JUNGLE_TREES_A1 =
+            FEATURES.register("jungle_trees_a1",
+                    () -> new JungleTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> JUNGLE_TREES_B1 =
+            FEATURES.register("jungle_trees_b1",
+                    () -> new JungleTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> JUNGLE_TREES_C1 =
+            FEATURES.register("jungle_trees_c1",
+                    () -> new JungleTreesC1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> JUNGLE_TREES_D1 =
+            FEATURES.register("jungle_trees_d1",
+                    () -> new JungleTreesD1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> JUNGLE_TREE_CACAO =
+            FEATURES.register("jungle_tree_cacao",
+                    () -> new JungleTreesCacaoFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_JUNGLE_TREES_A1 =
+            FEATURES.register("young_jungle_trees_a1",
+                    () -> new YoungJungleTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_JUNGLE_TREES_B1 =
+            FEATURES.register("young_jungle_trees_b1",
+                    () -> new YoungJungleTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> JUNGLE_SHRUBS_A1 =
+            FEATURES.register("jungle_shrubs_a1",
+                    () -> new JungleShrubsA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> JUNGLE_SHRUBS_B1 =
+            FEATURES.register("jungle_shrubs_b1",
+                    () -> new JungleShrubsB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> AZALEA_SHRUBS_A1 =
+            FEATURES.register("azalea_shrubs_a1",
+                    () -> new AzaleaShrubsA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> AZALEA_SHRUBS_B1 =
+            FEATURES.register("azalea_shrubs_b1",
+                    () -> new AzaleaShrubsB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CHERRY_TREES_A1 =
+            FEATURES.register("cherry_trees_a1",
+                    () -> new CherryTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CHERRY_TREES_B1 =
+            FEATURES.register("cherry_trees_b1",
+                    () -> new CherryTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_CHERRY_TREES_A1 =
+            FEATURES.register("young_cherry_trees_a1",
+                    () -> new YoungCherryTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CHERRY_TREE_HONEYCOMB =
+            FEATURES.register("cherry_tree_honeycomb",
+                    () -> new CherryTreeHoneycombFeature(NoneFeatureConfiguration.CODEC));
 }

@@ -1,25 +1,34 @@
+# Biomas Vanilla Renovados - Minecraft-Mod
+Biomas Vanilla Renovados es un mod que cambia las formas de los árboles y agrega nuevas características para mejorar el aspecto de los biomas, dándole una visual más natural al juego.
 
-Installation information
-=======
+> ⚠️ **Estado del proyecto:** El mod se encuentra actualmente en desarrollo activo.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+---
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Características Principales
+* Nuevos diseños de árboles.
+* Arbustos.
+* Diferentes tipos de rocas.
+* Suelos erosionados.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+---
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+## Información Técnica
+* **Versión de Minecraft:** 1.21.1
+* **Motor:** NeoForge
+* **Entorno de Desarrollo:** IntelliJ IDEA
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+---
+
+## Reporte de Errores y Sugerencias
+Como el mod no cuenta con una wiki o documentación formal, si encontrás un bug, una generación extraña de árboles o querés sugerir alguna idea:
+* Abrí un **Issue** en la pestaña [Issues](https://github.com/Cangrejoide/Biomas-Vanilla-Renovados_Minecraft-Mod/issues) de este repositorio.
+* Tratá de incluir una captura de pantalla y el archivo `latest.log` si se trata de un choque (crash).
+
+---
+
+## 📄 Licencia y Modpacks
+Este proyecto está bajo la licencia **GNU General Public License v3.0 (GPLv3)**.
+
+* **Modpacks:** Tenés total libertad de incluir este mod en cualquier modpack en CurseForge, Modrinth o launchers personalizados.
+* **Forks y Contribuciones:** Las contribuciones y los forks son bienvenidos siempre que se mantenga el código abierto bajo la misma licencia GPLv3 y se respeten los créditos originales.

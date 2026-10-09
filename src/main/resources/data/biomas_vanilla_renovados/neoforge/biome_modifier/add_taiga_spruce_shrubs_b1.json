@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "taiga",
+    "snowy_taiga",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "frozen_river"
+  ],
+  "features": "biomas_vanilla_renovados:taiga_spruce_shrubs_b1",
+  "step": "vegetal_decoration"
+}

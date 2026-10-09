@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "savanna",
+    "savanna_plateau"
+  ],
+  "features": "biomas_vanilla_renovados:savanna_acacia_trees_b1",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,25 @@
+{
+  "biomas_vanilla_renovados.configuration.title": "Biomas Vanilla Renovados",
+  "biomas_vanilla_renovados.configuration.section.biomas_vanilla_renovados.server.toml": "Biomas Vanilla Renovados",
+  "biomas_vanilla_renovados.configuration.section.biomas_vanilla_renovados.server.toml.title": "Biomas Vanilla Renovados",
+
+  "biomas_vanilla_renovados.configuration.General": "General",
+  "biomas_vanilla_renovados.configuration.Vanilla": "Vanilla",
+  "biomas_vanilla_renovados.configuration.Soils": "Suelos",
+  "biomas_vanilla_renovados.configuration.Plants": "Plantas",
+  "biomas_vanilla_renovados.configuration.Water Bodies": "Cuerpos de agua",
+  "biomas_vanilla_renovados.configuration.Rocks": "Rocas",
+  "biomas_vanilla_renovados.configuration.Others": "Otros",
+
+  "biomas_vanilla_renovados.configuration.generationVanillaFeatures": "Generar features vanilla",
+  "biomas_vanilla_renovados.configuration.generationVanillaSaplings": "Generar árboles vanilla al crecer brotes",
+  "biomas_vanilla_renovados.configuration.generationWaterErosion": "Generar erosión hídrica",
+  "biomas_vanilla_renovados.configuration.generationDirtSoils": "Generar suelos de tierra",
+  "biomas_vanilla_renovados.configuration.generationErodedCaveSoils": "Generar suelos erosionados de cuevas",
+  "biomas_vanilla_renovados.configuration.generationStonySoils": "Generar suelos rocosos",
+  "biomas_vanilla_renovados.configuration.generationExtraGrass": "Generar pasto extra",
+  "biomas_vanilla_renovados.configuration.generationExtraFern": "Generar helechos extra",
+  "biomas_vanilla_renovados.configuration.generationShrubs": "Generar arbustos",
+  "biomas_vanilla_renovados.configuration.generationYoungTrees": "Generar árboles jóvenes (latizos)",
+  "biomas_vanilla_renovados.configuration.generationTrees": "Generar árboles"
+}

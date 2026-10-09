@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "cherry_grove",
+  "features": "biomas_vanilla_renovados:cherry_grove_spruce_trees_b1",
+  "step": "vegetal_decoration"
+}

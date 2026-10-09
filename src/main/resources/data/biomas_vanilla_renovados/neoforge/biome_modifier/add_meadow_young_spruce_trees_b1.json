@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "meadow",
+  "features": "biomas_vanilla_renovados:meadow_young_spruce_trees_b1",
+  "step": "vegetal_decoration"
+}

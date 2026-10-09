@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "windswept_gravelly_hills",
+    "windswept_hills",
+    "savanna",
+    "meadow"
+  ],
+  "features": "biomas_vanilla_renovados:windswept_oak_shrubs_a1",
+  "step": "vegetal_decoration"
+}

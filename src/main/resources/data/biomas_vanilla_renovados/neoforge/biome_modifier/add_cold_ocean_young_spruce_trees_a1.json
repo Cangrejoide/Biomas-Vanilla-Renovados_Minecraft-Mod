@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "cold_ocean",
+    "deep_cold_ocean",
+    "deep_frozen_ocean",
+    "frozen_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:cold_ocean_young_spruce_trees_a1",
+  "step": "vegetal_decoration"
+}

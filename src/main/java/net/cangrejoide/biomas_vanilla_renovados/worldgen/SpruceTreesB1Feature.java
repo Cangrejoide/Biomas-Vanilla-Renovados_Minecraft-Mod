@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -31,18 +32,32 @@ public class SpruceTreesB1Feature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
+        // En biomas nevados (grove) el arbol se entierra un bloque mas si hay nieve sobre tierra.
+        int offsetY = -1;
+        boolean sueloNevado = (mundo.getBlockState(posicionOrigen.below()).is(Blocks.SNOW)
+                || mundo.getBlockState(posicionOrigen.below()).is(Blocks.SNOW_BLOCK))
+                && mundo.getBlockState(posicionOrigen.offset(0, -2, 0)).is(BlockTags.DIRT);
+        if (sueloNevado) {
+            offsetY = -2;
+        }
+        int capaBase = offsetY + 1;
+
+        if (sueloNevado) {
+            if (!mundo.getBlockState(posicionOrigen.offset(0, -2, 0)).is(BlockTags.DIRT)) {
+                return false;
+            }
+        } else if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
             return false;
         }
 
         for (int ejeX = -5; ejeX <= 5; ejeX = ejeX + 2){
             for (int ejeZ = -5; ejeZ <= 5; ejeZ = ejeZ + 2){
                 if (ejeX < -3 || ejeX > 3 || ejeZ < -3 || ejeZ > 3){
-                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 2, ejeZ)).isAir()
-                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 2, ejeZ)).is(BlockTags.LEAVES)) {
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, capaBase + 2, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, capaBase + 2, ejeZ)).is(BlockTags.LEAVES)) {
                         return false;
                     }
-                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 2, ejeZ)).isAir()){
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, capaBase + 2, ejeZ)).isAir()){
                     return false;
                 }
             }
@@ -51,11 +66,11 @@ public class SpruceTreesB1Feature extends Feature<NoneFeatureConfiguration> {
         for (int ejeX = -4; ejeX <= 4; ejeX = ejeX + 2){
             for (int ejeZ = -4; ejeZ <= 4; ejeZ = ejeZ + 2){
                 if (ejeX < -3 || ejeX > 3 || ejeZ < -3 || ejeZ > 3){
-                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).isAir()
-                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).is(BlockTags.LEAVES)) {
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, capaBase + 6, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, capaBase + 6, ejeZ)).is(BlockTags.LEAVES)) {
                         return false;
                     }
-                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 6, ejeZ)).isAir()){
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, capaBase + 6, ejeZ)).isAir()){
                     return false;
                 }
             }
@@ -64,7 +79,7 @@ public class SpruceTreesB1Feature extends Feature<NoneFeatureConfiguration> {
         for (int ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
             for (int ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
 
-                if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 10, ejeZ)).isAir()){
+                if (!mundo.getBlockState(posicionOrigen.offset(ejeX, capaBase + 10, ejeZ)).isAir()){
                     return false;
                 }
             }
@@ -98,7 +113,7 @@ public class SpruceTreesB1Feature extends Feature<NoneFeatureConfiguration> {
                 .setKnownShape(true)
                 .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 
-        BlockPos placementPos = posicionOrigen.offset(-5, -1, -5);
+        BlockPos placementPos = posicionOrigen.offset(-5, offsetY, -5);
 
         return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
     }

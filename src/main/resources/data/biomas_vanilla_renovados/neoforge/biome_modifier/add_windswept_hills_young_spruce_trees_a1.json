@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "windswept_hills",
+    "windswept_gravelly_hills"
+  ],
+  "features": "biomas_vanilla_renovados:windswept_hills_young_spruce_trees_a1",
+  "step": "vegetal_decoration"
+}

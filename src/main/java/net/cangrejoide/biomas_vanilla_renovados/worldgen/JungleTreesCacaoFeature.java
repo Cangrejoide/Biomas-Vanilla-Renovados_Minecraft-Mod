@@ -1,0 +1,89 @@
+package net.cangrejoide.biomas_vanilla_renovados.worldgen;
+
+import com.mojang.serialization.Codec;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
+import java.util.Optional;
+
+public class JungleTreesCacaoFeature extends Feature<NoneFeatureConfiguration> {
+    public JungleTreesCacaoFeature(Codec<NoneFeatureConfiguration> codec){ super(codec);}
+
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationTrees.get()) {
+            return false;
+        }
+
+        WorldGenLevel mundo = context.level();
+        BlockPos posicionOrigen = context.origin();
+        RandomSource randomizador = context.random();
+
+        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
+            return false;
+        }
+
+        for (int ejeX = -4; ejeX <= 4; ejeX++){
+            for (int ejeZ = -4; ejeZ <= 4; ejeZ++){
+                if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 11, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 11, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 11, ejeZ)).isAir()){
+                    return false;
+                }
+            }
+        }
+
+        for (int ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
+            for (int ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
+                if (ejeX < -1 || ejeX > 1 || ejeZ < -1 || ejeZ > 1){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 14, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 14, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 14, ejeZ)).isAir()){
+                    return false;
+                }
+            }
+        }
+
+        String[] rotacion = {"jungla_cacao_a1", "jungla_cacao_a1_r1", "jungla_cacao_a1_r2", "jungla_cacao_a1_r3"};
+
+        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
+
+        StructureTemplateManager manager = mundo.getLevel().getStructureManager();
+        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
+        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
+
+        if (templateOpt.isEmpty()) {
+            return false;
+        }
+
+        StructureTemplate template = templateOpt.get();
+
+        StructurePlaceSettings settings = new StructurePlaceSettings()
+                .setRotation(Rotation.NONE)
+                .setMirror(Mirror.NONE)
+                .setIgnoreEntities(false)
+                .setKnownShape(true)
+                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
+
+        BlockPos placementPos = posicionOrigen.offset(-4, -1, -4);
+
+        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
+    }
+}

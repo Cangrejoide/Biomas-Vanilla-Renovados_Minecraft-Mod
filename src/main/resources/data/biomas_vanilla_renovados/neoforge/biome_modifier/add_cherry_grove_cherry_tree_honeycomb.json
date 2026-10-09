@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "cherry_grove",
+  "features": "biomas_vanilla_renovados:cherry_grove_cherry_tree_honeycomb",
+  "step": "vegetal_decoration"
+}

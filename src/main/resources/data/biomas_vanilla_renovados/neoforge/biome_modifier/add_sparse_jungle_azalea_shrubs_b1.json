@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "sparse_jungle"
+  ],
+  "features": "biomas_vanilla_renovados:sparse_jungle_azalea_shrubs_b1",
+  "step": "vegetal_decoration"
+}

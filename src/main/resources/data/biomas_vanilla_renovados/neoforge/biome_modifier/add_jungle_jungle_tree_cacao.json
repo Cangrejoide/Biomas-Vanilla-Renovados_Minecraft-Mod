@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "jungle",
+  "features": "biomas_vanilla_renovados:jungle_jungle_tree_cacao",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "cold_ocean",
+    "deep_cold_ocean",
+    "frozen_ocean",
+    "deep_frozen_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:frozen_ocean_birch_shrubs_b1",
+  "step": "vegetal_decoration"
+}

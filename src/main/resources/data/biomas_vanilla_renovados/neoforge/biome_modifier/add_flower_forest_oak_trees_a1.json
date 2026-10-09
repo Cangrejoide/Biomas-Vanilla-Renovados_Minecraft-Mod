@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "flower_forest",
+  "features": "biomas_vanilla_renovados:flower_forest_oak_trees_a1",
+  "step": "vegetal_decoration"
+}

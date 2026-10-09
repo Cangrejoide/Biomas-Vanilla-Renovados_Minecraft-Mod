@@ -36,7 +36,7 @@ public class ExtraTemperateFernFeature extends Feature<NoneFeatureConfiguration>
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        int intentos = 128;
+        int intentos = 96;
         int diferencialXZ = 7;
         int diferencialY = 3;
         boolean colocoBloque = false;

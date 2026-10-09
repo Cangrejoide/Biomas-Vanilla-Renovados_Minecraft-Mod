@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "windswept_forest",
+  "features": "biomas_vanilla_renovados:windswept_forest_young_spruce_trees_b1",
+  "step": "vegetal_decoration"
+}

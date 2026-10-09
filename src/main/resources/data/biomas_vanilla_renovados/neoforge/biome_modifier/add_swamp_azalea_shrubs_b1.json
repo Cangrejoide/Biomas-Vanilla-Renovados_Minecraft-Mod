@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "swamp",
+  "features": "biomas_vanilla_renovados:swamp_azalea_shrubs_b1",
+  "step": "vegetal_decoration"
+}

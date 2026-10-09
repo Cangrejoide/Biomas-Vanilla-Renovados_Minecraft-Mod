@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "old_growth_birch_forest",
+  "features": "biomas_vanilla_renovados:old_growth_birch_forest_birch_trees_b1",
+  "step": "vegetal_decoration"
+}

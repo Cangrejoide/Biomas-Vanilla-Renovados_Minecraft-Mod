@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "swamp",
+  "features": "biomas_vanilla_renovados:swamp_young_birch_trees_a1",
+  "step": "vegetal_decoration"
+}
