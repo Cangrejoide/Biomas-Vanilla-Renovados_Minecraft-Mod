@@ -1,0 +1,123 @@
+package net.cangrejoide.biomas_vanilla_renovados.worldgen;
+
+import com.mojang.serialization.Codec;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
+import java.util.Optional;
+
+public class MangroveTreesB1Feature extends Feature<NoneFeatureConfiguration> {
+    public MangroveTreesB1Feature(Codec<NoneFeatureConfiguration> codec){ super(codec);}
+
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationTrees.get()) {
+            return false;
+        }
+
+        WorldGenLevel mundo = context.level();
+        BlockPos posicionOrigen = context.origin();
+        RandomSource randomizador = context.random();
+
+        // Comun: hasta 1 bloque de agua.
+        boolean agua1 = mundo.getBlockState(posicionOrigen.offset(0, 1, 0)).isAir();
+        if (!agua1) {
+            return false;
+        }
+
+        if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
+            return false;
+        }
+        // Suelo: cuadrado de ancho - 4 (permite que el fondo este 1 bloque mas abajo).
+        for (int sueloX = -2; sueloX <= 2; sueloX+=2) {
+            for (int sueloZ = -2; sueloZ <= 2; sueloZ+=2) {
+                if (mundo.getBlockState(posicionOrigen.offset(sueloX, -2, sueloZ)).isAir()) {
+                    return false;
+                }
+            }
+        }
+
+        for (int ejeX = -4; ejeX <= 4; ejeX = ejeX + 2){
+            for (int ejeZ = -4; ejeZ <= 4; ejeZ = ejeZ + 2){
+                if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 3, ejeZ)).isAir()){
+                    return false;
+                }
+            }
+        }
+
+        for (int ejeX = -3; ejeX <= 3; ejeX = ejeX + 2){
+            for (int ejeZ = -3; ejeZ <= 3; ejeZ = ejeZ + 2){
+                if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 5, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 5, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 5, ejeZ)).isAir()){
+                    return false;
+                }
+            }
+        }
+
+        for (int ejeX = -4; ejeX <= 4; ejeX = ejeX + 2){
+            for (int ejeZ = -4; ejeZ <= 4; ejeZ = ejeZ + 2){
+                if (ejeX < -2 || ejeX > 2 || ejeZ < -2 || ejeZ > 2){
+                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 7, ejeZ)).isAir()
+                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, 7, ejeZ)).is(BlockTags.LEAVES)) {
+                        return false;
+                    }
+                } else if (!mundo.getBlockState(posicionOrigen.offset(ejeX, 7, ejeZ)).isAir()){
+                    return false;
+                }
+            }
+        }
+
+        String[] rotacion = {"mangle_b1", "mangle_b1_r1", "mangle_b1_r2", "mangle_b1_r3"};
+        int variante = randomizador.nextInt(3);
+        if(variante == 1){
+            rotacion = new String[]{"mangle_b2", "mangle_b2_r1", "mangle_b2_r2", "mangle_b2_r3"};
+        } else if (variante == 2) {
+            rotacion = new String[]{"mangle_b3", "mangle_b3_r1", "mangle_b3_r2", "mangle_b3_r3"};
+        }
+
+        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
+
+        StructureTemplateManager manager = mundo.getLevel().getStructureManager();
+        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
+        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
+
+        if (templateOpt.isEmpty()) {
+            return false;
+        }
+
+        StructureTemplate template = templateOpt.get();
+
+        StructurePlaceSettings settings = new StructurePlaceSettings()
+                .setRotation(Rotation.NONE)
+                .setMirror(Mirror.NONE)
+                .setIgnoreEntities(false)
+                .setKnownShape(true)
+                .setLiquidSettings(LiquidSettings.APPLY_WATERLOGGING);
+
+        BlockPos placementPos = posicionOrigen.offset(-4, -2, -4);
+
+        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
+    }
+}

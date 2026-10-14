@@ -2,54 +2,68 @@ package net.cangrejoide.biomas_vanilla_renovados.event;
 
 import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
 import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosMod;
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsAcaciaTrees;
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsBirchTrees;
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsCherryTrees;
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsDarkOakTrees;
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsJungleTrees;
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsMangroveTrees;
 import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsOakTrees;
+import net.cangrejoide.biomas_vanilla_renovados.worldgen.SaplingsSpruceTrees;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
+/**
+ * Intercepta el crecimiento de brotes cuando generationVanillaSaplings = false
+ * y coloca los arboles del mod en su lugar.
+ */
 @EventBusSubscriber(modid = BiomasVanillaRenovadosMod.MODID)
 public class SaplingGrowthHandler {
+
     @SubscribeEvent
     public static void onBlockGrowFeature(BlockGrowFeatureEvent event) {
-        if(!BiomasVanillaRenovadosConfig.CONFIG.generationVanillaSaplings.get()){
-            LevelAccessor mundo = event.getLevel();
-            BlockPos posicionOrigen = event.getPos();
-
-            // 1. Verificar si es el brote de roble y si estamos en el servidor
-            if(mundo instanceof ServerLevel serverLevel){
-                if (mundo.getBlockState(posicionOrigen).is(Blocks.OAK_SAPLING)) {
-                    event.setCanceled(true);
-                    SaplingsOakTrees.placeOakTree(serverLevel, posicionOrigen, serverLevel.getRandom());
-
-                } else if (mundo.getBlockState(posicionOrigen).is(Blocks.BIRCH_SAPLING)){
-                    event.setCanceled(true);
-
-                } else if (mundo.getBlockState(posicionOrigen).is(Blocks.SPRUCE_SAPLING)){
-                    event.setCanceled(true);
-
-                } else if (mundo.getBlockState(posicionOrigen).is(Blocks.JUNGLE_SAPLING)){
-                    event.setCanceled(true);
-
-                } else if (mundo.getBlockState(posicionOrigen).is(Blocks.ACACIA_SAPLING)) {
-                    event.setCanceled(true);
-
-                } else if (mundo.getBlockState(posicionOrigen).is(Blocks.DARK_OAK_SAPLING)) {
-                    event.setCanceled(true);
-
-                } else if (mundo.getBlockState(posicionOrigen).is(Blocks.MANGROVE_PROPAGULE)){
-                    event.setCanceled(true);
-
-                } else if (mundo.getBlockState(posicionOrigen).is(Blocks.CHERRY_SAPLING)){
-                    event.setCanceled(true);
-
-                }
-            }
+        if (BiomasVanillaRenovadosConfig.CONFIG.generationVanillaSaplings.get()) {
+            return;
         }
 
-    }
+        LevelAccessor mundo = event.getLevel();
+        if (!(mundo instanceof ServerLevel serverLevel)) {
+            return;
+        }
 
+        BlockPos origen = event.getPos();
+        BlockState estado = mundo.getBlockState(origen);
+
+        if (estado.is(Blocks.OAK_SAPLING)) {
+            event.setCanceled(true);
+            SaplingsOakTrees.placeOakTree(serverLevel, origen, serverLevel.getRandom());
+        } else if (estado.is(Blocks.BIRCH_SAPLING)) {
+            event.setCanceled(true);
+            SaplingsBirchTrees.placeBirchTree(serverLevel, origen, serverLevel.getRandom());
+        } else if (estado.is(Blocks.SPRUCE_SAPLING)) {
+            event.setCanceled(true);
+            SaplingsSpruceTrees.placeSpruceTree(serverLevel, origen, serverLevel.getRandom());
+        } else if (estado.is(Blocks.JUNGLE_SAPLING)) {
+            event.setCanceled(true);
+            SaplingsJungleTrees.placeJungleTree(serverLevel, origen, serverLevel.getRandom());
+        } else if (estado.is(Blocks.ACACIA_SAPLING)) {
+            event.setCanceled(true);
+            SaplingsAcaciaTrees.placeAcaciaTree(serverLevel, origen, serverLevel.getRandom());
+        } else if (estado.is(Blocks.DARK_OAK_SAPLING)) {
+            event.setCanceled(true);
+            SaplingsDarkOakTrees.placeDarkOakTree(serverLevel, origen, serverLevel.getRandom());
+        } else if (estado.is(Blocks.CHERRY_SAPLING)) {
+            event.setCanceled(true);
+            SaplingsCherryTrees.placeCherryTree(serverLevel, origen, serverLevel.getRandom());
+        } else if (estado.is(Blocks.MANGROVE_PROPAGULE)) {
+            event.setCanceled(true);
+            SaplingsMangroveTrees.placeMangroveTree(serverLevel, origen, serverLevel.getRandom());
+        }
+    }
 }

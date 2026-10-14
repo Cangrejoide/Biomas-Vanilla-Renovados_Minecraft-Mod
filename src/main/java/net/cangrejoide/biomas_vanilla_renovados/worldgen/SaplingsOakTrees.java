@@ -9,6 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -16,290 +17,185 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 import java.util.Optional;
 
+/**
+ * Crecimiento de brotes de roble.
+ * Un brote da A o B; un patron 2x2 da la categoria grande C.
+ *
+ * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py:
+ *   A -> suelo 1x1 y=-1 | tallo 0..2 | copa 3..12 r4 | colocacion 4
+ *   B -> suelo 1x1 y=-1 | tallo 0..2 | copa 3..15 r5 | colocacion 5
+ *   C -> suelo cruz y=-1 | base cruz 0..2 | tallo 3..4 | copa 5..18 r6 | colocacion 6
+ */
 public class SaplingsOakTrees {
+
     public static boolean placeOakTree(ServerLevel mundo, BlockPos posicionOrigen, RandomSource randomizador) {
-        int alturaArbol = 0;
 
-        if(mundo.getBlockState(posicionOrigen.offset(0,0,1)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,0)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,1)).is(Blocks.OAK_SAPLING)
-            ||
-                mundo.getBlockState(posicionOrigen.offset(0,0,1)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(-1,0,0)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(-1,0,1)).is(Blocks.OAK_SAPLING)
-            ||
-                mundo.getBlockState(posicionOrigen.offset(0,0,-1)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,0)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,-1)).is(Blocks.OAK_SAPLING)
-            ||
-                mundo.getBlockState(posicionOrigen.offset(0,0,-1)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(-1,0,0)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(-1,0,-1)).is(Blocks.OAK_SAPLING)){
+        // --- Patron 2x2 (categoria grande C) ---
+        boolean esGrande =
+                (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(1, 0, 1)).is(Blocks.OAK_SAPLING))
+                || (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(-1, 0, 0)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(-1, 0, 1)).is(Blocks.OAK_SAPLING))
+                || (mundo.getBlockState(posicionOrigen.offset(0, 0, -1)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(1, 0, -1)).is(Blocks.OAK_SAPLING))
+                || (mundo.getBlockState(posicionOrigen.offset(0, 0, -1)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(-1, 0, 0)).is(Blocks.OAK_SAPLING)
+                        && mundo.getBlockState(posicionOrigen.offset(-1, 0, -1)).is(Blocks.OAK_SAPLING));
 
-            alturaArbol = 18;
+        String baseNbt;
+        int colocacion;
 
-            for (int ejeY1 = 0; ejeY1 <= alturaArbol; ejeY1++){
-                if ( ejeY1 == 0 ){
+        if (esGrande) {
+            // --- Categoria C ---
+            baseNbt = "roble_c";
+            colocacion = 6;
 
-                    if (!mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).isAir()
-                            && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).is(Blocks.OAK_SAPLING)
-                            && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 1)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).is(Blocks.OAK_SAPLING)
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 1)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(1, ejeY1, 0)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).is(Blocks.OAK_SAPLING)
-                                    && !mundo.getBlockState(posicionOrigen.offset(1, ejeY1, 0)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, -1)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).is(Blocks.OAK_SAPLING)
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, -1)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(-1, ejeY1, 0)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).is(Blocks.OAK_SAPLING)
-                                    && !mundo.getBlockState(posicionOrigen.offset(-1, ejeY1, 0)).is(BlockTags.LEAVES)) {
-                        return false;
-                    }
-
-                } else {
-
-                    if (!mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).isAir()
-                            && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 0)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 1)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, 1)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(1, ejeY1, 0)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(1, ejeY1, 0)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, -1)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(0, ejeY1, -1)).is(BlockTags.LEAVES)
-                            ||
-                            !mundo.getBlockState(posicionOrigen.offset(-1, ejeY1, 0)).isAir()
-                                    && !mundo.getBlockState(posicionOrigen.offset(-1, ejeY1, 0)).is(BlockTags.LEAVES)) {
-                        return false;
-                    }
-
-                }
-
-            }
-
-            if(!mundo.getBlockState(posicionOrigen.offset(0,3,0)).isAir()
-                    && !mundo.getBlockState(posicionOrigen.offset(0,3,0)).is(BlockTags.LEAVES)){
-                return false;
-            }
-
-            if(!mundo.getBlockState(posicionOrigen.offset(0,4,0)).isAir()
-                    && !mundo.getBlockState(posicionOrigen.offset(0,4,0)).is(BlockTags.LEAVES)){
-                return false;
-            }
-
-            for (int ejeY2 = 6; ejeY2 <= alturaArbol; ejeY2++){
-                for (int ejeX = -6; ejeX <= 6; ejeX++){
-                    for (int ejeZ = -6; ejeZ <= 6; ejeZ++){
-                        if (!mundo.getBlockState(posicionOrigen.offset(ejeX, ejeY2, ejeZ)).isAir()
-                                && !mundo.getBlockState(posicionOrigen.offset(ejeX, ejeY2, ejeZ)).is(BlockTags.LEAVES)) {
-                            return false;
-                        }
-
-                    }
-
+            // Suelo (cruz) en y=-1
+            int[][] sueloCeldas = {{-1, 0}, {0, -1}, {0, 0}, {0, 1}, {1, 0}};
+            for (int[] celda : sueloCeldas) {
+                BlockState estadoSuelo = mundo.getBlockState(posicionOrigen.offset(celda[0], -1, celda[1]));
+                if (!estadoSuelo.is(BlockTags.DIRT)) {
+                    return false;
                 }
             }
-
-            String[] rotacion = {"roble_c1", "roble_c1_r1", "roble_c1_r2", "roble_c1_r3"};
-            int variante = randomizador.nextInt(3);
-            if(variante == 1){
-                rotacion = new String[]{"roble_c2", "roble_c2_r1", "roble_c2_r2", "roble_c2_r3"};
-            } else if (variante == 2) {
-                rotacion = new String[]{"roble_c3", "roble_c3_r1", "roble_c3_r2", "roble_c3_r3"};
+            // Base (cruz) y=0..2
+            for (int baseY = 0; baseY <= 2; baseY++) {
+                for (int[] celda : sueloCeldas) {
+                    BlockState estadoBase = mundo.getBlockState(posicionOrigen.offset(celda[0], baseY, celda[1]));
+                    if (!estadoBase.isAir() && !estadoBase.is(BlockTags.LEAVES) && !estadoBase.is(Blocks.VINE)
+                            && !estadoBase.is(Blocks.OAK_SAPLING) && !estadoBase.is(Blocks.SHORT_GRASS) && !estadoBase.is(Blocks.TALL_GRASS) && !estadoBase.is(Blocks.FERN) && !estadoBase.is(Blocks.LARGE_FERN)) {
+                        return false;
+                    }
+                }
             }
+            // Tallo y=3..4
+            for (int talloY = 3; talloY <= 4; talloY++) {
+                BlockState estadoTallo = mundo.getBlockState(posicionOrigen.offset(0, talloY, 0));
+                if (!estadoTallo.isAir() && !estadoTallo.is(BlockTags.LEAVES) && !estadoTallo.is(Blocks.VINE) && !estadoTallo.is(Blocks.SHORT_GRASS) && !estadoTallo.is(Blocks.TALL_GRASS) && !estadoTallo.is(Blocks.FERN) && !estadoTallo.is(Blocks.LARGE_FERN)) {
+                    return false;
+                }
+            }
+            // Copa y=5..18 r6
+            for (int copaAltura = 5; copaAltura <= 18; copaAltura++) {
+                for (int copaX = -6; copaX <= 6; copaX++) {
+                    for (int copaZ = -6; copaZ <= 6; copaZ++) {
+                        BlockState estadoCopa = mundo.getBlockState(posicionOrigen.offset(copaX, copaAltura, copaZ));
+                        if (!estadoCopa.isAir() && !estadoCopa.is(BlockTags.LEAVES) && !estadoCopa.is(Blocks.VINE) && !estadoCopa.is(Blocks.SHORT_GRASS) && !estadoCopa.is(Blocks.TALL_GRASS) && !estadoCopa.is(Blocks.FERN) && !estadoCopa.is(Blocks.LARGE_FERN)) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        } else if (randomizador.nextBoolean()) {
+            // --- Categoria A ---
+            baseNbt = "roble_a";
+            colocacion = 4;
 
-            String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
-
-            StructureTemplateManager manager = mundo.getStructureManager();
-            ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
-            Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
-
-            if (templateOpt.isEmpty()) {
-                System.err.println("No se encontró el archivo NBT de árbol: " + nbtLocation);
+            BlockState estadoSuelo = mundo.getBlockState(posicionOrigen.offset(0, -1, 0));
+            if (!estadoSuelo.is(BlockTags.DIRT)) {
                 return false;
             }
-
-            StructureTemplate template = templateOpt.get();
-
-            StructurePlaceSettings settings = new StructurePlaceSettings()
-                    .setRotation(Rotation.NONE)
-                    .setMirror(Mirror.NONE)
-                    .setIgnoreEntities(false)
-                    .setKnownShape(true)
-                    .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
-
-            BlockPos placementPos = posicionOrigen.offset(-6, -1, -6);
-
-            mundo.removeBlock(posicionOrigen, false);
-
-            if(mundo.getBlockState(posicionOrigen.offset(0,0,1)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,0)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,1)).is(Blocks.OAK_SAPLING)){
-
-                mundo.removeBlock(posicionOrigen.offset(0,0,1), false);
-                mundo.removeBlock(posicionOrigen.offset(1,0,0), false);
-                mundo.removeBlock(posicionOrigen.offset(1,0,1), false);
-
-            } else if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(-1, 0, 0)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(-1, 0, 1)).is(Blocks.OAK_SAPLING)) {
-
-                mundo.removeBlock(posicionOrigen.offset(0,0,1), false);
-                mundo.removeBlock(posicionOrigen.offset(-1,0,0), false);
-                mundo.removeBlock(posicionOrigen.offset(-1,0,1), false);
-
-            } else if (mundo.getBlockState(posicionOrigen.offset(0,0,-1)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,0)).is(Blocks.OAK_SAPLING)
-                && mundo.getBlockState(posicionOrigen.offset(1,0,-1)).is(Blocks.OAK_SAPLING)) {
-
-                mundo.removeBlock(posicionOrigen.offset(0,0,-1), false);
-                mundo.removeBlock(posicionOrigen.offset(1,0,0), false);
-                mundo.removeBlock(posicionOrigen.offset(1,0,-1), false);
-
-            } else {
-                mundo.removeBlock(posicionOrigen.offset(0,0,-1), false);
-                mundo.removeBlock(posicionOrigen.offset(-1,0,0), false);
-                mundo.removeBlock(posicionOrigen.offset(-1,0,-1), false);
+            for (int talloY = 0; talloY <= 2; talloY++) {
+                BlockState estadoTallo = mundo.getBlockState(posicionOrigen.offset(0, talloY, 0));
+                if (!estadoTallo.isAir() && !estadoTallo.is(BlockTags.LEAVES) && !estadoTallo.is(Blocks.VINE)
+                        && !estadoTallo.is(Blocks.OAK_SAPLING) && !estadoTallo.is(Blocks.SHORT_GRASS) && !estadoTallo.is(Blocks.TALL_GRASS) && !estadoTallo.is(Blocks.FERN) && !estadoTallo.is(Blocks.LARGE_FERN)) {
+                    return false;
+                }
             }
-
-            return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
-
-        } else{
-                    int randomCategoria = randomizador.nextInt(2);
-
-                    if (randomCategoria == 0){
-
-                        alturaArbol = 12;
-
-                        if(!mundo.getBlockState(posicionOrigen.above()).isAir()
-                                && !mundo.getBlockState(posicionOrigen.above()).is(BlockTags.LEAVES)){
+            for (int copaAltura = 3; copaAltura <= 12; copaAltura++) {
+                for (int copaX = -4; copaX <= 4; copaX++) {
+                    for (int copaZ = -4; copaZ <= 4; copaZ++) {
+                        BlockState estadoCopa = mundo.getBlockState(posicionOrigen.offset(copaX, copaAltura, copaZ));
+                        if (!estadoCopa.isAir() && !estadoCopa.is(BlockTags.LEAVES) && !estadoCopa.is(Blocks.VINE) && !estadoCopa.is(Blocks.SHORT_GRASS) && !estadoCopa.is(Blocks.TALL_GRASS) && !estadoCopa.is(Blocks.FERN) && !estadoCopa.is(Blocks.LARGE_FERN)) {
                             return false;
                         }
-
-                        if(!mundo.getBlockState(posicionOrigen.offset(0,2,0)).isAir()
-                                && !mundo.getBlockState(posicionOrigen.offset(0,2,0)).is(BlockTags.LEAVES)){
-                            return false;
-                        }
-
-                        for (int ejeY = 4; ejeY <= alturaArbol; ejeY++){
-                            for (int ejeX = -4; ejeX <= 4; ejeX++){
-                                for (int ejeZ = -4; ejeZ <= 4; ejeZ++){
-                                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, ejeY, ejeZ)).isAir()
-                                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, ejeY, ejeZ)).is(BlockTags.LEAVES)) {
-                                        return false;
-                                    }
-
-                                }
-
-                            }
-                        }
-
-                        String[] rotacion = {"roble_a1", "roble_a1_r1", "roble_a1_r2", "roble_a1_r3"};
-                        int variante = randomizador.nextInt(3);
-                        if(variante == 1){
-                            rotacion = new String[]{"roble_a2", "roble_a2_r1", "roble_a2_r2", "roble_a2_r3"};
-                        } else if (variante == 2) {
-                            rotacion = new String[]{"roble_a3", "roble_a3_r1", "roble_a3_r2", "roble_a3_r3"};
-                        }
-
-                        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
-
-                        StructureTemplateManager manager = mundo.getStructureManager();
-                        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
-                        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
-
-                        if (templateOpt.isEmpty()) {
-                            System.err.println("No se encontró el archivo NBT de árbol: " + nbtLocation);
-                            return false;
-                        }
-
-                        StructureTemplate template = templateOpt.get();
-
-                        StructurePlaceSettings settings = new StructurePlaceSettings()
-                                .setRotation(Rotation.NONE)
-                                .setMirror(Mirror.NONE)
-                                .setIgnoreEntities(false)
-                                .setKnownShape(true)
-                                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
-
-                        BlockPos placementPos = posicionOrigen.offset(-4, -1, -4);
-
-                        mundo.removeBlock(posicionOrigen, false);
-
-                        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
-
-                    } else {
-
-                        alturaArbol = 15;
-
-                        if(!mundo.getBlockState(posicionOrigen.above()).isAir()
-                                && !mundo.getBlockState(posicionOrigen.above()).is(BlockTags.LEAVES)){
-                            return false;
-                        }
-
-                        if(!mundo.getBlockState(posicionOrigen.offset(0,2,0)).isAir()
-                                && !mundo.getBlockState(posicionOrigen.offset(0,2,0)).is(BlockTags.LEAVES)){
-                            return false;
-                        }
-
-                        for (int ejeY = 4; ejeY <= alturaArbol; ejeY++){
-                            for (int ejeX = -5; ejeX <= 5; ejeX++){
-                                for (int ejeZ = -5; ejeZ <= 5; ejeZ++){
-                                    if (!mundo.getBlockState(posicionOrigen.offset(ejeX, ejeY, ejeZ)).isAir()
-                                            && !mundo.getBlockState(posicionOrigen.offset(ejeX, ejeY, ejeZ)).is(BlockTags.LEAVES)) {
-                                        return false;
-                                    }
-
-                                }
-
-                            }
-                        }
-
-                        String[] rotacion = {"roble_b1", "roble_b1_r1", "roble_b1_r2", "roble_b1_r3"};
-                        int variante = randomizador.nextInt(3);
-                        if(variante == 1){
-                            rotacion = new String[]{"roble_b2", "roble_b2_r1", "roble_b2_r2", "roble_b2_r3"};
-                        } else if (variante == 2) {
-                            rotacion = new String[]{"roble_b3", "roble_b3_r1", "roble_b3_r2", "roble_b3_r3"};
-                        }
-
-                        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
-
-                        StructureTemplateManager manager = mundo.getStructureManager();
-                        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
-                        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
-
-                        if (templateOpt.isEmpty()) {
-                            System.err.println("No se encontró el archivo NBT de árbol: " + nbtLocation);
-                            return false;
-                        }
-
-                        StructureTemplate template = templateOpt.get();
-
-                        StructurePlaceSettings settings = new StructurePlaceSettings()
-                                .setRotation(Rotation.NONE)
-                                .setMirror(Mirror.NONE)
-                                .setIgnoreEntities(false)
-                                .setKnownShape(true)
-                                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
-
-                        BlockPos placementPos = posicionOrigen.offset(-5, -1, -5);
-
-                        mundo.removeBlock(posicionOrigen, false);
-
-                        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
-
                     }
+                }
+            }
+        } else {
+            // --- Categoria B ---
+            baseNbt = "roble_b";
+            colocacion = 5;
+
+            BlockState estadoSuelo = mundo.getBlockState(posicionOrigen.offset(0, -1, 0));
+            if (!estadoSuelo.is(BlockTags.DIRT)) {
+                return false;
+            }
+            for (int talloY = 0; talloY <= 2; talloY++) {
+                BlockState estadoTallo = mundo.getBlockState(posicionOrigen.offset(0, talloY, 0));
+                if (!estadoTallo.isAir() && !estadoTallo.is(BlockTags.LEAVES) && !estadoTallo.is(Blocks.VINE)
+                        && !estadoTallo.is(Blocks.OAK_SAPLING) && !estadoTallo.is(Blocks.SHORT_GRASS) && !estadoTallo.is(Blocks.TALL_GRASS) && !estadoTallo.is(Blocks.FERN) && !estadoTallo.is(Blocks.LARGE_FERN)) {
+                    return false;
+                }
+            }
+            for (int copaAltura = 3; copaAltura <= 15; copaAltura++) {
+                for (int copaX = -5; copaX <= 5; copaX++) {
+                    for (int copaZ = -5; copaZ <= 5; copaZ++) {
+                        BlockState estadoCopa = mundo.getBlockState(posicionOrigen.offset(copaX, copaAltura, copaZ));
+                        if (!estadoCopa.isAir() && !estadoCopa.is(BlockTags.LEAVES) && !estadoCopa.is(Blocks.VINE) && !estadoCopa.is(Blocks.SHORT_GRASS) && !estadoCopa.is(Blocks.TALL_GRASS) && !estadoCopa.is(Blocks.FERN) && !estadoCopa.is(Blocks.LARGE_FERN)) {
+                            return false;
+                        }
+                    }
+                }
+            }
         }
 
+        // --- Remocion de brotes ---
+        mundo.removeBlock(posicionOrigen, false);
+        if (esGrande) {
+            if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.OAK_SAPLING)
+                    && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.OAK_SAPLING)) {
+                mundo.removeBlock(posicionOrigen.offset(0, 0, 1), false);
+                mundo.removeBlock(posicionOrigen.offset(1, 0, 0), false);
+                mundo.removeBlock(posicionOrigen.offset(1, 0, 1), false);
+            } else if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.OAK_SAPLING)
+                    && mundo.getBlockState(posicionOrigen.offset(-1, 0, 0)).is(Blocks.OAK_SAPLING)) {
+                mundo.removeBlock(posicionOrigen.offset(0, 0, 1), false);
+                mundo.removeBlock(posicionOrigen.offset(-1, 0, 0), false);
+                mundo.removeBlock(posicionOrigen.offset(-1, 0, 1), false);
+            } else if (mundo.getBlockState(posicionOrigen.offset(0, 0, -1)).is(Blocks.OAK_SAPLING)
+                    && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.OAK_SAPLING)) {
+                mundo.removeBlock(posicionOrigen.offset(0, 0, -1), false);
+                mundo.removeBlock(posicionOrigen.offset(1, 0, 0), false);
+                mundo.removeBlock(posicionOrigen.offset(1, 0, -1), false);
+            } else {
+                mundo.removeBlock(posicionOrigen.offset(0, 0, -1), false);
+                mundo.removeBlock(posicionOrigen.offset(-1, 0, 0), false);
+                mundo.removeBlock(posicionOrigen.offset(-1, 0, -1), false);
+            }
+        }
+
+        // --- Colocacion del NBT ---
+        String[] rotacion = {baseNbt + "1", baseNbt + "1_r1", baseNbt + "1_r2", baseNbt + "1_r3"};
+        int variante = randomizador.nextInt(3);
+        if (variante == 1) {
+            rotacion = new String[]{baseNbt + "2", baseNbt + "2_r1", baseNbt + "2_r2", baseNbt + "2_r3"};
+        } else if (variante == 2) {
+            rotacion = new String[]{baseNbt + "3", baseNbt + "3_r1", baseNbt + "3_r2", baseNbt + "3_r3"};
+        }
+        String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
+
+        StructureTemplateManager gestor = mundo.getStructureManager();
+        ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
+        Optional<StructureTemplate> plantillaOpt = gestor.get(ubicacionNbt);
+
+        if (plantillaOpt.isEmpty()) {
+            System.err.println("No se encontró el archivo NBT de árbol: " + ubicacionNbt);
+            return false;
+        }
+
+        StructurePlaceSettings ajustes = new StructurePlaceSettings()
+                .setRotation(Rotation.NONE)
+                .setMirror(Mirror.NONE)
+                .setIgnoreEntities(false)
+                .setKnownShape(true)
+                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
+
+        BlockPos posicionColocacion = posicionOrigen.offset(-colocacion, -1, -colocacion);
+
+        return plantillaOpt.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
     }
 }

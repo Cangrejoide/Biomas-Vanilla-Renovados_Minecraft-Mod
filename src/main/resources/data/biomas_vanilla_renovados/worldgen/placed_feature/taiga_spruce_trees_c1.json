@@ -2,13 +2,12 @@
   "feature": "biomas_vanilla_renovados:taiga_spruce_trees_c1",
   "placement": [
     {
+      "type": "minecraft:rarity_filter",
+      "chance": 1
+    },
+    {
       "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:uniform",
-        "min_inclusive": 16,
-        "max_inclusive": 18
-      }
-
+      "count": 26
     },
     {
       "type": "minecraft:in_square"

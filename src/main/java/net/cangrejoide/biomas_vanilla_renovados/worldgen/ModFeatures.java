@@ -235,4 +235,36 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CHERRY_TREE_HONEYCOMB =
             FEATURES.register("cherry_tree_honeycomb",
                     () -> new CherryTreeHoneycombFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MANGROVE_TREES_A1 =
+            FEATURES.register("mangrove_trees_a1",
+                    () -> new MangroveTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MANGROVE_TREES_B1 =
+            FEATURES.register("mangrove_trees_b1",
+                    () -> new MangroveTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MANGROVE_TREES_C1 =
+            FEATURES.register("mangrove_trees_c1",
+                    () -> new MangroveTreesC1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> YOUNG_MANGROVE_TREES_A1 =
+            FEATURES.register("young_mangrove_trees_a1",
+                    () -> new YoungMangroveTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SUBMERGED_MANGROVE_TREES_A1 =
+            FEATURES.register("submerged_mangrove_trees_a1",
+                    () -> new SubmergedMangroveTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SUBMERGED_MANGROVE_TREES_B1 =
+            FEATURES.register("submerged_mangrove_trees_b1",
+                    () -> new SubmergedMangroveTreesB1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SUBMERGED_MANGROVE_TREES_C1 =
+            FEATURES.register("submerged_mangrove_trees_c1",
+                    () -> new SubmergedMangroveTreesC1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SUBMERGED_YOUNG_MANGROVE_TREES_A1 =
+            FEATURES.register("submerged_young_mangrove_trees_a1",
+                    () -> new SubmergedYoungMangroveTreesA1Feature(NoneFeatureConfiguration.CODEC));
 }
