@@ -1,9 +1,9 @@
 {
-  "feature": "biomas_vanilla_renovados:savanna_acacia_trees_b1",
+  "feature": "biomas_vanilla_renovados:acacia_trees_b1",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 6
+      "chance": 10
     },
     {
       "type": "minecraft:count",

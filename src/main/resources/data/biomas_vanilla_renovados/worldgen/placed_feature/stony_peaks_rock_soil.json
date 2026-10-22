@@ -1,0 +1,10 @@
+{
+  "feature": "biomas_vanilla_renovados:rocky_soil",
+  "placement": [
+    { "type": "minecraft:rarity_filter", "chance": 2 },
+    { "type": "minecraft:count", "count": { "type": "minecraft:uniform", "min_inclusive": 15, "max_inclusive": 30 } },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG" },
+    { "type": "minecraft:biome" }
+  ]
+}

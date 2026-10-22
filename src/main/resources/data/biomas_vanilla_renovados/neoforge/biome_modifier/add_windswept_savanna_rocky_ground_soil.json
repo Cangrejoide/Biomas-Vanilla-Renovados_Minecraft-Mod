@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "windswept_savanna",
+  "features": "biomas_vanilla_renovados:windswept_savanna_rocky_ground_soil",
+  "step": "fluid_springs"
+}

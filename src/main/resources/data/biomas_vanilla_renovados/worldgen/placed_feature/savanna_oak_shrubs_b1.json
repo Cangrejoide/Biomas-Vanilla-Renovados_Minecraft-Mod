@@ -1,16 +1,16 @@
 {
-  "feature": "biomas_vanilla_renovados:savanna_oak_shrubs_b1",
+  "feature": "biomas_vanilla_renovados:oak_shrubs_b1",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 4
+      "chance": 10
     },
     {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:uniform",
-        "min_inclusive": 4,
-        "max_inclusive": 8
+        "min_inclusive": 2,
+        "max_inclusive": 4
       }
     },
     {

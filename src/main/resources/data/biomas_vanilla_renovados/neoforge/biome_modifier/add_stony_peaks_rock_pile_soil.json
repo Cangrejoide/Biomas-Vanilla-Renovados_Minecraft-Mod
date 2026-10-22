@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "stony_peaks",
+  "features": "biomas_vanilla_renovados:stony_peaks_rock_pile_soil",
+  "step": "fluid_springs"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "stony_shore",
+  "features": "biomas_vanilla_renovados:stony_shore_cobblestone_exposed_soil",
+  "step": "fluid_springs"
+}

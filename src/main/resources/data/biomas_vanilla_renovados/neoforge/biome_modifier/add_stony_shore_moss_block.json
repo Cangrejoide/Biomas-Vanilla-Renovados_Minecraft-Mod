@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "stony_shore",
+  "features": "biomas_vanilla_renovados:stony_shore_moss_block",
+  "step": "fluid_springs"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "mangrove_swamp",
+  "features": "biomas_vanilla_renovados:mangrove_swamp_moss_block",
+  "step": "fluid_springs"
+}

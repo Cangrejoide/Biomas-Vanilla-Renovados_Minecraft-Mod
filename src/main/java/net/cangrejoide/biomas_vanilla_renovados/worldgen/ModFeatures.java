@@ -267,4 +267,68 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SUBMERGED_YOUNG_MANGROVE_TREES_A1 =
             FEATURES.register("submerged_young_mangrove_trees_a1",
                     () -> new SubmergedYoungMangroveTreesA1Feature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> LILY_PADS =
+            FEATURES.register("lily_pads",
+                    () -> new LilyPadsFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> PODZOL_FOREST_SOIL =
+            FEATURES.register("podzol_forest_soil",
+                    () -> new PodzolForestSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BARREN_SAVANNA_SOIL =
+            FEATURES.register("barren_savanna_soil",
+                    () -> new BarrenSavannaSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BARREN_SAVANNA_PLATEAU_SOIL =
+            FEATURES.register("barren_savanna_plateau_soil",
+                    () -> new BarrenSavannaPlateauSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BARREN_WINDSWEPT_SAVANNA_SOIL =
+            FEATURES.register("barren_windswept_savanna_soil",
+                    () -> new BarrenWindsweptSavannaSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCKY_GROUND_SOIL =
+            FEATURES.register("rocky_ground_soil",
+                    () -> new RockyGroundSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MOSS_BLOCK =
+            FEATURES.register("moss_block",
+                    () -> new MossBlockSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MOSS_CARPET =
+            FEATURES.register("moss_carpet",
+                    () -> new MossCarpetSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ALLUVIAL_SWAMP_SOIL =
+            FEATURES.register("alluvial_swamp_soil",
+                    () -> new AlluvialSwampSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCKY_SOIL =
+            FEATURES.register("rocky_soil",
+                    () -> new RockySoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COBBLESTONE_WATER_SOIL =
+            FEATURES.register("cobblestone_water_soil",
+                    () -> new CobblestoneWaterSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COBBLESTONE_EXPOSED_SOIL =
+            FEATURES.register("cobblestone_exposed_soil",
+                    () -> new CobblestoneExposedSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_PILE_SOIL =
+            FEATURES.register("rock_pile_soil",
+                    () -> new RockPileSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> STONY_SHORE_PUDDLE_SOIL =
+            FEATURES.register("stony_shore_puddle_soil",
+                    () -> new StonyShorePuddleSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DIRT_SOIL =
+            FEATURES.register("dirt_soil",
+                    () -> new DirtSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BARREN_HILLS_SOIL =
+            FEATURES.register("barren_hills_soil",
+                    () -> new BarrenHillsSoilFeature(NoneFeatureConfiguration.CODEC));
 }

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "swamp",
+  "features": "biomas_vanilla_renovados:swamp_moss_carpet",
+  "step": "fluid_springs"
+}

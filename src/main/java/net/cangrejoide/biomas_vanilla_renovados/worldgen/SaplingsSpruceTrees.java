@@ -207,7 +207,7 @@ public class SaplingsSpruceTrees {
 
         // --- Mancha de podzol en la base (solo abetos de cuatro brotes) ---
         if (esGrande) {
-            ManchaPodzolAbeto.colocar(mundo, posicionOrigen.offset(0, -1, 0), randomizador);
+            SprucePodzolPatch.colocar(mundo, posicionOrigen.offset(0, -1, 0), randomizador);
         }
 
         // --- Colocacion del NBT ---
