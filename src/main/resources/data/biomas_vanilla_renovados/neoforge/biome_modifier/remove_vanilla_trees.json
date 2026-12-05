@@ -27,5 +27,6 @@
     "minecraft:trees_windswept_savanna",
     "minecraft:trees_badlands"
   ],
-  "step": "vegetal_decoration"
+  "step": "vegetal_decoration",
+  "trees": true
 }

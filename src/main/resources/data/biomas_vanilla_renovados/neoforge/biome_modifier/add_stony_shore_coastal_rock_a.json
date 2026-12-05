@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "stony_shore",
+  "features": "biomas_vanilla_renovados:stony_shore_coastal_rock_a",
+  "step": "fluid_springs"
+}

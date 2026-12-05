@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "meadow",
+    "savanna_plateau",
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:highland_rock_outcrop",
+  "step": "fluid_springs"
+}

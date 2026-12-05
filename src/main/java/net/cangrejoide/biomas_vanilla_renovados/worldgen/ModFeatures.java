@@ -1,5 +1,6 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -7,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModFeatures {
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, "biomas_vanilla_renovados");
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, BiomasVanillaRenovadosMod.MODID);
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OAK_TREES_A1 =
             FEATURES.register("oak_trees_a1",
                     () -> new OakTreesA1Feature(NoneFeatureConfiguration.CODEC));
@@ -292,13 +293,13 @@ public class ModFeatures {
             FEATURES.register("rocky_ground_soil",
                     () -> new RockyGroundSoilFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MOSS_BLOCK =
-            FEATURES.register("moss_block",
-                    () -> new MossBlockSoilFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MOSS_SOIL =
+            FEATURES.register("moss_soil",
+                    () -> new MossSoilFeature(NoneFeatureConfiguration.CODEC, false));
 
-    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MOSS_CARPET =
-            FEATURES.register("moss_carpet",
-                    () -> new MossCarpetSoilFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MOSS_SOIL_STONY_SHORE =
+            FEATURES.register("moss_soil_stony_shore",
+                    () -> new MossSoilFeature(NoneFeatureConfiguration.CODEC, true));
 
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ALLUVIAL_SWAMP_SOIL =
             FEATURES.register("alluvial_swamp_soil",
@@ -306,7 +307,11 @@ public class ModFeatures {
 
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCKY_SOIL =
             FEATURES.register("rocky_soil",
-                    () -> new RockySoilFeature(NoneFeatureConfiguration.CODEC));
+                    () -> new RockySoilFeature(NoneFeatureConfiguration.CODEC, false));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCKY_SOIL_STONY_SHORE =
+            FEATURES.register("rocky_soil_stony_shore",
+                    () -> new RockySoilFeature(NoneFeatureConfiguration.CODEC, true));
 
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COBBLESTONE_WATER_SOIL =
             FEATURES.register("cobblestone_water_soil",
@@ -318,7 +323,11 @@ public class ModFeatures {
 
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_PILE_SOIL =
             FEATURES.register("rock_pile_soil",
-                    () -> new RockPileSoilFeature(NoneFeatureConfiguration.CODEC));
+                    () -> new RockPileSoilFeature(NoneFeatureConfiguration.CODEC, false));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_PILE_SOIL_STONY_SHORE =
+            FEATURES.register("rock_pile_soil_stony_shore",
+                    () -> new RockPileSoilFeature(NoneFeatureConfiguration.CODEC, true));
 
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> STONY_SHORE_PUDDLE_SOIL =
             FEATURES.register("stony_shore_puddle_soil",
@@ -331,4 +340,124 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BARREN_HILLS_SOIL =
             FEATURES.register("barren_hills_soil",
                     () -> new BarrenHillsSoilFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> TEMPERATE_PONDS =
+            FEATURES.register("temperate_ponds",
+                    () -> new TemperatePondsFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COLD_PONDS =
+            FEATURES.register("cold_ponds",
+                    () -> new ColdPondsFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WET_PONDS =
+            FEATURES.register("wet_ponds",
+                    () -> new WetPondsFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CASCADE =
+            FEATURES.register("cascade",
+                    () -> new CascadeFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COASTAL_ROCK_A =
+            FEATURES.register("coastal_rock_a",
+                    () -> new CoastalRockAFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COASTAL_ROCK_B =
+            FEATURES.register("coastal_rock_b",
+                    () -> new CoastalRockBFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COASTAL_ROCK_OCEAN_A =
+            FEATURES.register("coastal_rock_ocean_a",
+                    () -> new CoastalRockOceanAFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COASTAL_ROCK_OCEAN_B =
+            FEATURES.register("coastal_rock_ocean_b",
+                    () -> new CoastalRockOceanBFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_OUTCROP_TOR_HIGH =
+            FEATURES.register("rock_outcrop_tor_high",
+                    () -> new RockOutcropTorFeature(NoneFeatureConfiguration.CODEC, 42, false));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_OUTCROP_TOR_LOW =
+            FEATURES.register("rock_outcrop_tor_low",
+                    () -> new RockOutcropTorFeature(NoneFeatureConfiguration.CODEC, 14, false));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_OUTCROP =
+            FEATURES.register("rock_outcrop",
+                    () -> new RockOutcropTorFeature(NoneFeatureConfiguration.CODEC, 0, false));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_OUTCROP_MOSSY_TOR_HIGH =
+            FEATURES.register("rock_outcrop_mossy_tor_high",
+                    () -> new RockOutcropTorFeature(NoneFeatureConfiguration.CODEC, 42, true));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_OUTCROP_MOSSY_TOR_LOW =
+            FEATURES.register("rock_outcrop_mossy_tor_low",
+                    () -> new RockOutcropTorFeature(NoneFeatureConfiguration.CODEC, 18, true));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SEA_STACK_A =
+            FEATURES.register("sea_stack_a",
+                    () -> new SeaStackAFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SEA_STACK_B =
+            FEATURES.register("sea_stack_b",
+                    () -> new SeaStackBFeature(NoneFeatureConfiguration.CODEC, 50));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WARM_OCEAN_SEA_STACK_B =
+            FEATURES.register("warm_ocean_sea_stack_b",
+                    () -> new SeaStackBFeature(NoneFeatureConfiguration.CODEC, 70));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COLD_OCEAN_SEA_STACK_B =
+            FEATURES.register("cold_ocean_sea_stack_b",
+                    () -> new SeaStackBFeature(NoneFeatureConfiguration.CODEC, 30));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SEA_STACK_C =
+            FEATURES.register("sea_stack_c",
+                    () -> new SeaStackCFeature(NoneFeatureConfiguration.CODEC, 50));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WARM_OCEAN_SEA_STACK_C =
+            FEATURES.register("warm_ocean_sea_stack_c",
+                    () -> new SeaStackCFeature(NoneFeatureConfiguration.CODEC, 70));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> COLD_OCEAN_SEA_STACK_C =
+            FEATURES.register("cold_ocean_sea_stack_c",
+                    () -> new SeaStackCFeature(NoneFeatureConfiguration.CODEC, 30));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_BUTTE_HIGH =
+            FEATURES.register("rock_butte_high",
+                    () -> new RockButteFeature(NoneFeatureConfiguration.CODEC, true));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_BUTTE_LOW =
+            FEATURES.register("rock_butte_low",
+                    () -> new RockButteFeature(NoneFeatureConfiguration.CODEC, true));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ROCK_BUTTE_MOUNTAIN =
+            FEATURES.register("rock_butte_mountain",
+                    () -> new RockButteFeature(NoneFeatureConfiguration.CODEC, false));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> RIVER_ROCK_A =
+            FEATURES.register("river_rock_a",
+                    () -> new RiverRockFeature(NoneFeatureConfiguration.CODEC, false, true));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> RIVER_ROCK_B =
+            FEATURES.register("river_rock_b",
+                    () -> new RiverRockFeature(NoneFeatureConfiguration.CODEC, true, false));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> PEAK_A =
+            FEATURES.register("peak_a",
+                    () -> new PeakAFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> PEAK_B =
+            FEATURES.register("peak_b",
+                    () -> new PeakBFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> PEAK_C =
+            FEATURES.register("peak_c",
+                    () -> new PeakCFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SNOW_ROCK_PILE =
+            FEATURES.register("snow_rock_pile",
+                    () -> new SnowRockPileFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SNOW_ICE_PILE =
+            FEATURES.register("snow_ice_pile",
+                    () -> new SnowIcePileFeature(NoneFeatureConfiguration.CODEC));
 }

@@ -54,17 +54,27 @@ public class SaplingsOakTrees {
             colocacion = 6;
 
             // Suelo (cruz) en y=-1
-            int[][] sueloCeldas = {{-1, 0}, {0, -1}, {0, 0}, {0, 1}, {1, 0}};
-            for (int[] celda : sueloCeldas) {
-                BlockState estadoSuelo = mundo.getBlockState(posicionOrigen.offset(celda[0], -1, celda[1]));
+            CeldaSuelo[] sueloCeldas = {
+                    new CeldaSuelo(-1, 0),
+                    new CeldaSuelo(0, -1),
+                    new CeldaSuelo(0, 0),
+                    new CeldaSuelo(0, 1),
+                    new CeldaSuelo(1, 0)
+            };
+            for (CeldaSuelo celda : sueloCeldas) {
+                BlockPos posicionSuelo = posicionOrigen.offset(
+                        celda.desplazamientoX(), -1, celda.desplazamientoZ());
+                BlockState estadoSuelo = mundo.getBlockState(posicionSuelo);
                 if (!estadoSuelo.is(BlockTags.DIRT)) {
                     return false;
                 }
             }
             // Base (cruz) y=0..2
             for (int baseY = 0; baseY <= 2; baseY++) {
-                for (int[] celda : sueloCeldas) {
-                    BlockState estadoBase = mundo.getBlockState(posicionOrigen.offset(celda[0], baseY, celda[1]));
+                for (CeldaSuelo celda : sueloCeldas) {
+                    BlockPos posicionBase = posicionOrigen.offset(
+                            celda.desplazamientoX(), baseY, celda.desplazamientoZ());
+                    BlockState estadoBase = mundo.getBlockState(posicionBase);
                     if (!estadoBase.isAir() && !estadoBase.is(BlockTags.LEAVES) && !estadoBase.is(Blocks.VINE)
                             && !estadoBase.is(Blocks.OAK_SAPLING) && !estadoBase.is(Blocks.SHORT_GRASS) && !estadoBase.is(Blocks.TALL_GRASS) && !estadoBase.is(Blocks.FERN) && !estadoBase.is(Blocks.LARGE_FERN)) {
                         return false;
@@ -178,12 +188,11 @@ public class SaplingsOakTrees {
         }
         String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
 
-        StructureTemplateManager gestor = mundo.getStructureManager();
+        StructureTemplateManager administradorPlantillas = mundo.getStructureManager();
         ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
-        Optional<StructureTemplate> plantillaOpt = gestor.get(ubicacionNbt);
+        Optional<StructureTemplate> plantillaOpcional = administradorPlantillas.get(ubicacionNbt);
 
-        if (plantillaOpt.isEmpty()) {
-            System.err.println("No se encontró el archivo NBT de árbol: " + ubicacionNbt);
+        if (plantillaOpcional.isEmpty()) {
             return false;
         }
 
@@ -196,6 +205,6 @@ public class SaplingsOakTrees {
 
         BlockPos posicionColocacion = posicionOrigen.offset(-colocacion, -1, -colocacion);
 
-        return plantillaOpt.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
+        return plantillaOpcional.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
     }
 }

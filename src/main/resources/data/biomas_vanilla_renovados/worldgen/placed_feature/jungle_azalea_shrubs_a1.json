@@ -9,7 +9,7 @@
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:uniform",
-        "min_inclusive": 4,
+        "min_inclusive": 1,
         "max_inclusive": 8
       }
     },

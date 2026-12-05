@@ -33,37 +33,37 @@ public class SaplingGrowthHandler {
         }
 
         LevelAccessor mundo = event.getLevel();
-        if (!(mundo instanceof ServerLevel serverLevel)) {
+        if (!(mundo instanceof ServerLevel nivelServidor)) {
             return;
         }
 
-        BlockPos origen = event.getPos();
-        BlockState estado = mundo.getBlockState(origen);
+        BlockPos posicionOrigen = event.getPos();
+        BlockState estado = mundo.getBlockState(posicionOrigen);
 
         if (estado.is(Blocks.OAK_SAPLING)) {
             event.setCanceled(true);
-            SaplingsOakTrees.placeOakTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsOakTrees.placeOakTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         } else if (estado.is(Blocks.BIRCH_SAPLING)) {
             event.setCanceled(true);
-            SaplingsBirchTrees.placeBirchTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsBirchTrees.placeBirchTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         } else if (estado.is(Blocks.SPRUCE_SAPLING)) {
             event.setCanceled(true);
-            SaplingsSpruceTrees.placeSpruceTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsSpruceTrees.placeSpruceTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         } else if (estado.is(Blocks.JUNGLE_SAPLING)) {
             event.setCanceled(true);
-            SaplingsJungleTrees.placeJungleTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsJungleTrees.placeJungleTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         } else if (estado.is(Blocks.ACACIA_SAPLING)) {
             event.setCanceled(true);
-            SaplingsAcaciaTrees.placeAcaciaTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsAcaciaTrees.placeAcaciaTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         } else if (estado.is(Blocks.DARK_OAK_SAPLING)) {
             event.setCanceled(true);
-            SaplingsDarkOakTrees.placeDarkOakTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsDarkOakTrees.placeDarkOakTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         } else if (estado.is(Blocks.CHERRY_SAPLING)) {
             event.setCanceled(true);
-            SaplingsCherryTrees.placeCherryTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsCherryTrees.placeCherryTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         } else if (estado.is(Blocks.MANGROVE_PROPAGULE)) {
             event.setCanceled(true);
-            SaplingsMangroveTrees.placeMangroveTree(serverLevel, origen, serverLevel.getRandom());
+            SaplingsMangroveTrees.placeMangroveTree(nivelServidor, posicionOrigen, nivelServidor.getRandom());
         }
     }
 }

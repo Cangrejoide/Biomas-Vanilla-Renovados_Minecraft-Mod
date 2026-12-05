@@ -28,7 +28,13 @@ public class SaplingsJungleTrees {
 
     public static boolean placeJungleTree(ServerLevel mundo, BlockPos posicionOrigen, RandomSource randomizador) {
 
-        int[][] celdasCruz = {{-1, 0}, {0, -1}, {0, 0}, {0, 1}, {1, 0}};
+        CeldaSuelo[] celdasCruz = {
+                new CeldaSuelo(-1, 0),
+                new CeldaSuelo(0, -1),
+                new CeldaSuelo(0, 0),
+                new CeldaSuelo(0, 1),
+                new CeldaSuelo(1, 0)
+        };
 
         // --- Patron 2x2 (categoria grande C o D) ---
         boolean esGrande =
@@ -111,8 +117,10 @@ public class SaplingsJungleTrees {
 
         // --- 1. Suelo en y=-1 ---
         if (sueloCruz) {
-            for (int[] celda : celdasCruz) {
-                BlockState estadoSuelo = mundo.getBlockState(posicionOrigen.offset(celda[0], -1, celda[1]));
+            for (CeldaSuelo celda : celdasCruz) {
+                BlockPos posicionSuelo = posicionOrigen.offset(
+                        celda.desplazamientoX(), -1, celda.desplazamientoZ());
+                BlockState estadoSuelo = mundo.getBlockState(posicionSuelo);
                 if (!estadoSuelo.is(BlockTags.DIRT)) {
                     return false;
                 }
@@ -132,8 +140,10 @@ public class SaplingsJungleTrees {
         if (baseYFin >= baseYIni) {
             for (int baseY = baseYIni; baseY <= baseYFin; baseY++) {
                 if (baseCruz) {
-                    for (int[] celda : celdasCruz) {
-                        BlockState estadoBase = mundo.getBlockState(posicionOrigen.offset(celda[0], baseY, celda[1]));
+                    for (CeldaSuelo celda : celdasCruz) {
+                        BlockPos posicionBase = posicionOrigen.offset(
+                                celda.desplazamientoX(), baseY, celda.desplazamientoZ());
+                        BlockState estadoBase = mundo.getBlockState(posicionBase);
                         if (!estadoBase.isAir() && !estadoBase.is(BlockTags.LEAVES) && !estadoBase.is(Blocks.VINE)
                                 && !estadoBase.is(Blocks.JUNGLE_SAPLING) && !estadoBase.is(Blocks.SHORT_GRASS) && !estadoBase.is(Blocks.TALL_GRASS) && !estadoBase.is(Blocks.FERN) && !estadoBase.is(Blocks.LARGE_FERN)) {
                             return false;
@@ -221,12 +231,11 @@ public class SaplingsJungleTrees {
         }
         String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
 
-        StructureTemplateManager gestor = mundo.getStructureManager();
+        StructureTemplateManager administradorPlantillas = mundo.getStructureManager();
         ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
-        Optional<StructureTemplate> plantillaOpt = gestor.get(ubicacionNbt);
+        Optional<StructureTemplate> plantillaOpcional = administradorPlantillas.get(ubicacionNbt);
 
-        if (plantillaOpt.isEmpty()) {
-            System.err.println("No se encontró el archivo NBT de árbol: " + ubicacionNbt);
+        if (plantillaOpcional.isEmpty()) {
             return false;
         }
 
@@ -239,6 +248,6 @@ public class SaplingsJungleTrees {
 
         BlockPos posicionColocacion = posicionOrigen.offset(-colocacion, -1, -colocacion);
 
-        return plantillaOpt.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
+        return plantillaOpcional.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
     }
 }

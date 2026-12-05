@@ -2,6 +2,7 @@ package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
 import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -23,6 +24,7 @@ import java.util.Optional;
 public class SpruceTreesA1Feature extends Feature<NoneFeatureConfiguration> {
     public SpruceTreesA1Feature (Codec<NoneFeatureConfiguration> codec){ super(codec); }
     
+    @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationTrees.get()) {
             return false;
@@ -33,14 +35,14 @@ public class SpruceTreesA1Feature extends Feature<NoneFeatureConfiguration> {
         RandomSource randomizador = context.random();
 
         // En biomas nevados (grove) el arbol se entierra un bloque mas si hay nieve sobre tierra.
-        int offsetY = -1;
+        int desplazamientoY = -1;
         boolean sueloNevado = (mundo.getBlockState(posicionOrigen.below()).is(Blocks.SNOW)
                 || mundo.getBlockState(posicionOrigen.below()).is(Blocks.SNOW_BLOCK))
                 && mundo.getBlockState(posicionOrigen.offset(0, -2, 0)).is(BlockTags.DIRT);
         if (sueloNevado) {
-            offsetY = -2;
+            desplazamientoY = -2;
         }
-        int capaBase = offsetY + 1; // primer Y (relativo) a chequear encima del origen
+        int capaBase = desplazamientoY + 1; // primer Y (relativo) a chequear encima del origen
 
         if (sueloNevado) {
             if (!mundo.getBlockState(posicionOrigen.offset(0, -2, 0)).is(BlockTags.DIRT)) {
@@ -93,25 +95,25 @@ public class SpruceTreesA1Feature extends Feature<NoneFeatureConfiguration> {
 
         String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
 
-        StructureTemplateManager manager = mundo.getLevel().getStructureManager();
-        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
-        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
+        StructureTemplateManager administradorPlantillas = mundo.getLevel().getStructureManager();
+        ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
+        Optional<StructureTemplate> plantillaOpcional = administradorPlantillas.get(ubicacionNbt);
 
-        if (templateOpt.isEmpty()) {
+        if (plantillaOpcional.isEmpty()) {
             return false;
         }
 
-        StructureTemplate template = templateOpt.get();
+        StructureTemplate plantilla = plantillaOpcional.get();
 
-        StructurePlaceSettings settings = new StructurePlaceSettings()
+        StructurePlaceSettings ajustes = new StructurePlaceSettings()
                 .setRotation(Rotation.NONE)
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(false)
                 .setKnownShape(true)
                 .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 
-        BlockPos placementPos = posicionOrigen.offset(-4, offsetY, -4);
+        BlockPos posicionColocacion = posicionOrigen.offset(-4, desplazamientoY, -4);
 
-        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
+        return plantilla.placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
     }
 }

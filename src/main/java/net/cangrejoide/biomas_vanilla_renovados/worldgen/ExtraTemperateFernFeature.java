@@ -36,21 +36,23 @@ public class ExtraTemperateFernFeature extends Feature<NoneFeatureConfiguration>
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        int intentos = 96;
-        int diferencialXZ = 7;
-        int diferencialY = 3;
+        int intentosPorParche = 96;
+        int alcanceHorizontal = 7;
+        int alcanceVertical = 3;
         boolean colocoBloque = false;
-        BlockState bloqueElegido = PROVEEDOR_BLOQUES.getState(randomizador, posicionOrigen);
 
-        for (int i = 0; i < intentos; i++) {
-            int offsetX = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
-            int offsetZ = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
-            int offsetY = randomizador.nextInt(diferencialY) - randomizador.nextInt(diferencialY);
-            BlockPos posicionIntento = posicionOrigen.offset(offsetX, offsetY, offsetZ);
+        for (int intento = 0; intento < intentosPorParche; intento++) {
+            int desplazamientoX = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
+            int desplazamientoZ = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
+            int desplazamientoY = randomizador.nextInt(alcanceVertical) - randomizador.nextInt(alcanceVertical);
+            BlockPos posicionIntento = posicionOrigen.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
 
             if (mundo.getBlockState(posicionIntento).isAir()) {
                 if (Blocks.FERN.defaultBlockState().canSurvive(mundo, posicionIntento)){
                     if (!mundo.getBlockState(posicionIntento.below()).is(Blocks.MYCELIUM)){
+                        // Se elige por intento para que el parche mezcle corto y alto.
+                        BlockState bloqueElegido = PROVEEDOR_BLOQUES.getState(randomizador, posicionIntento);
+
                         if (bloqueElegido.is(Blocks.FERN)){
                             mundo.setBlock(posicionIntento, bloqueElegido, 2);
                             colocoBloque = true;

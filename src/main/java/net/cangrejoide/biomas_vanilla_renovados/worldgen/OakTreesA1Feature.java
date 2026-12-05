@@ -2,6 +2,7 @@ package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
 import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -99,26 +100,26 @@ public class OakTreesA1Feature extends Feature<NoneFeatureConfiguration> {
 
         String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
 
-        StructureTemplateManager manager = mundo.getLevel().getStructureManager();
-        ResourceLocation nbtLocation = ResourceLocation.fromNamespaceAndPath("biomas_vanilla_renovados", nbtElegido);
-        Optional<StructureTemplate> templateOpt = manager.get(nbtLocation);
+        StructureTemplateManager administradorPlantillas = mundo.getLevel().getStructureManager();
+        ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
+        Optional<StructureTemplate> plantillaOpcional = administradorPlantillas.get(ubicacionNbt);
 
-        if (templateOpt.isEmpty()) {
+        if (plantillaOpcional.isEmpty()) {
             return false;
         }
 
-        StructureTemplate template = templateOpt.get();
+        StructureTemplate plantilla = plantillaOpcional.get();
 
-        StructurePlaceSettings settings = new StructurePlaceSettings()
+        StructurePlaceSettings ajustes = new StructurePlaceSettings()
                 .setRotation(Rotation.NONE)
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(false)
                 .setKnownShape(true)
                 .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 
-        BlockPos placementPos = posicionOrigen.offset(-4, -1, -4);
+        BlockPos posicionColocacion = posicionOrigen.offset(-4, -1, -4);
 
-        return template.placeInWorld(mundo, placementPos, placementPos, settings, randomizador, 2);
+        return plantilla.placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
     }
 
 }

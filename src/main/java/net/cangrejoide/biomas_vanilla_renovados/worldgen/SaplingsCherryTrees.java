@@ -85,12 +85,11 @@ public class SaplingsCherryTrees {
         }
         String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
 
-        StructureTemplateManager gestor = mundo.getStructureManager();
+        StructureTemplateManager administradorPlantillas = mundo.getStructureManager();
         ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
-        Optional<StructureTemplate> plantillaOpt = gestor.get(ubicacionNbt);
+        Optional<StructureTemplate> plantillaOpcional = administradorPlantillas.get(ubicacionNbt);
 
-        if (plantillaOpt.isEmpty()) {
-            System.err.println("No se encontró el archivo NBT de árbol: " + ubicacionNbt);
+        if (plantillaOpcional.isEmpty()) {
             return false;
         }
 
@@ -103,6 +102,6 @@ public class SaplingsCherryTrees {
 
         BlockPos posicionColocacion = posicionOrigen.offset(-colocacion, -1, -colocacion);
 
-        return plantillaOpt.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
+        return plantillaOpcional.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
     }
 }

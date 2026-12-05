@@ -10,6 +10,7 @@ Biomas Vanilla Renovados es un mod que cambia las formas de los árboles y agreg
 * Arbustos.
 * Diferentes tipos de rocas.
 * Suelos erosionados.
+* Cascadas talladas en acantilados.
 
 ---
 
@@ -20,8 +21,13 @@ Biomas Vanilla Renovados es un mod que cambia las formas de los árboles y agreg
 
 ---
 
+## Documentación
+- [Cascada](../Documentación-Biomas_Vanilla_Renovados/cascada.md)
+
+---
+
 ## Reporte de Errores y Sugerencias
-Como el mod no cuenta con una wiki o documentación formal, si encontrás un bug, una generación extraña de árboles o querés sugerir alguna idea:
+Como la documentación todavía es limitada, si encontrás un bug, una generación extraña de árboles o querés sugerir alguna idea:
 * Abrí un **Issue** en la pestaña [Issues](https://github.com/Cangrejoide/Biomas-Vanilla-Renovados_Minecraft-Mod/issues) de este repositorio.
 * Tratá de incluir una captura de pantalla y el archivo `latest.log` si se trata de un choque (crash).
 

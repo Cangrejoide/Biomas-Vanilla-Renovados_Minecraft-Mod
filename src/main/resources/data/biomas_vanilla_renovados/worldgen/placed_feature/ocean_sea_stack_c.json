@@ -1,0 +1,11 @@
+{
+  "feature": "biomas_vanilla_renovados:sea_stack_c",
+  "placement": [
+    { "type": "minecraft:rarity_filter", "chance": 3 },
+    { "type": "minecraft:count", "count": { "type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 2 } },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG" },
+    { "type": "minecraft:surface_water_depth_filter", "max_water_depth": 3 },
+    { "type": "minecraft:biome" }
+  ]
+}

@@ -43,17 +43,17 @@ public class DirtSoilFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        int intentos = 128;
-        int diferencialXZ = 5;
-        int diferencialY = 3;
+        int intentosPorParche = 128;
+        int alcanceHorizontal = 5;
+        int alcanceVertical = 3;
         boolean colocoBloque = false;
 
-        for (int i = 0; i < intentos; i++) {
-            int offsetX = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
-            int offsetY = randomizador.nextInt(diferencialY) - randomizador.nextInt(diferencialY);
-            int offsetZ = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
+        for (int intento = 0; intento < intentosPorParche; intento++) {
+            int desplazamientoX = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
+            int desplazamientoY = randomizador.nextInt(alcanceVertical) - randomizador.nextInt(alcanceVertical);
+            int desplazamientoZ = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
 
-            BlockPos posicionIntento = posicionOrigen.offset(offsetX, offsetY, offsetZ);
+            BlockPos posicionIntento = posicionOrigen.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
             BlockState bloqueIntento = mundo.getBlockState(posicionIntento);
 
             int ladosConAire = 0;

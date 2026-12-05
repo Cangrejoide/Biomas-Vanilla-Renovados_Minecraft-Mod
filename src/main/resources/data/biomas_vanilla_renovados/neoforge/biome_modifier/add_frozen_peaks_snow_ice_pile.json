@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "frozen_peaks",
+  "features": "biomas_vanilla_renovados:frozen_peaks_snow_ice_pile",
+  "step": "top_layer_modification"
+}

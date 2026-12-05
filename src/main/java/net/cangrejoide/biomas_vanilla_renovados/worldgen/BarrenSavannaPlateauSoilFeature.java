@@ -44,20 +44,27 @@ public class BarrenSavannaPlateauSoilFeature extends Feature<NoneFeatureConfigur
         boolean colocoBloque = false;
 
         // --- Mancha (blob) con borde difuminado ---
-        for (int x = -radioMancha; x <= radioMancha; x++) {
-            for (int y = -radioMancha; y <= radioMancha; y++) {
-                for (int z = -radioMancha; z <= radioMancha; z++) {
-                    double distancia = Math.sqrt((double) (x * x + y * y + z * z));
-                    double probabilidad = radioMancha + 0.5 - distancia;
+        for (int desplazamientoX = -radioMancha; desplazamientoX <= radioMancha; desplazamientoX++) {
+            for (int desplazamientoY = -radioMancha; desplazamientoY <= radioMancha; desplazamientoY++) {
+                for (int desplazamientoZ = -radioMancha; desplazamientoZ <= radioMancha; desplazamientoZ++) {
+                    double distanciaAlCentro = Math.sqrt(
+                            desplazamientoX * desplazamientoX
+                                    + desplazamientoY * desplazamientoY
+                                    + desplazamientoZ * desplazamientoZ);
+                    double probabilidad = radioMancha + 0.5 - distanciaAlCentro;
+
                     if (probabilidad <= 0.0) {
                         continue;
                     }
                     if (probabilidad < 1.0 && randomizador.nextDouble() >= probabilidad) {
                         continue;
                     }
-                    BlockPos posicion = posicionOrigen.offset(x, y, z);
-                    if (mundo.getBlockState(posicion).is(Blocks.GRASS_BLOCK)) {
-                        mundo.setBlock(posicion, PROVEEDOR_BLOQUES.getState(randomizador, posicion), 2);
+
+                    BlockPos posicionMancha = posicionOrigen.offset(
+                            desplazamientoX, desplazamientoY, desplazamientoZ);
+                    if (mundo.getBlockState(posicionMancha).is(Blocks.GRASS_BLOCK)) {
+                        mundo.setBlock(posicionMancha,
+                                PROVEEDOR_BLOQUES.getState(randomizador, posicionMancha), 2);
                         colocoBloque = true;
                     }
                 }
@@ -67,12 +74,14 @@ public class BarrenSavannaPlateauSoilFeature extends Feature<NoneFeatureConfigur
         // --- Parche disperso en circulo ---
         for (int intento = 0; intento < 16; intento++) {
             double angulo = randomizador.nextDouble() * Math.PI * 2.0;
-            double distancia = Math.sqrt(randomizador.nextDouble()) * 6.0;
-            int offsetX = (int) Math.round(Math.cos(angulo) * distancia);
-            int offsetZ = (int) Math.round(Math.sin(angulo) * distancia);
-            BlockPos posicion = posicionOrigen.offset(offsetX, 0, offsetZ);
-            if (mundo.getBlockState(posicion).is(Blocks.GRASS_BLOCK)) {
-                mundo.setBlock(posicion, PROVEEDOR_BLOQUES.getState(randomizador, posicion), 2);
+            double distanciaDelIntento = Math.sqrt(randomizador.nextDouble()) * 6.0;
+            int desplazamientoX = (int) Math.round(Math.cos(angulo) * distanciaDelIntento);
+            int desplazamientoZ = (int) Math.round(Math.sin(angulo) * distanciaDelIntento);
+            BlockPos posicionIntento = posicionOrigen.offset(desplazamientoX, 0, desplazamientoZ);
+
+            if (mundo.getBlockState(posicionIntento).is(Blocks.GRASS_BLOCK)) {
+                mundo.setBlock(posicionIntento,
+                        PROVEEDOR_BLOQUES.getState(randomizador, posicionIntento), 2);
                 colocoBloque = true;
             }
         }

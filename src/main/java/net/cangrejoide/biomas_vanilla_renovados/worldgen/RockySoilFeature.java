@@ -14,14 +14,15 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 /**
- * Suelo de la costa rocosa (stony_shore).
+ * Suelo rocoso (costa rocosa y picos rocosos).
  *
- * Parche con dos pasadas: reemplaza stone por rocas variadas y, ademas, apila rocas
- * en el aire (solo si abajo hay roca). La grava solo se coloca con aire arriba.
+ * Parche con una sola pasada: reemplaza stone por rocas variadas y agrupa las
+ * colocaciones (despues de los primeros 16 intentosPorParche solo coloca si hay una roca
+ * igual cerca). La grava solo se coloca con aire arriba.
  */
 public class RockySoilFeature extends Feature<NoneFeatureConfiguration> {
 
-    private static final WeightedStateProvider PROVEEDOR_REEMPLAZO = new WeightedStateProvider(
+    private static final WeightedStateProvider PROVEEDOR_BLOQUES = new WeightedStateProvider(
             SimpleWeightedRandomList.<BlockState>builder()
                     .add(Blocks.ANDESITE.defaultBlockState(), 6)
                     .add(Blocks.GRANITE.defaultBlockState(), 6)
@@ -31,8 +32,11 @@ public class RockySoilFeature extends Feature<NoneFeatureConfiguration> {
                     .build()
     );
 
-    public RockySoilFeature(Codec<NoneFeatureConfiguration> codec) {
+    private final boolean costaRocosa;
+
+    public RockySoilFeature(Codec<NoneFeatureConfiguration> codec, boolean costaRocosa) {
         super(codec);
+        this.costaRocosa = costaRocosa;
     }
 
     @Override
@@ -41,29 +45,34 @@ public class RockySoilFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
+        // La instancia de la costa rocosa respeta ademas su flag propio.
+        if (this.costaRocosa && !BiomasVanillaRenovadosConfig.CONFIG.generationStonyShoreStonySoils.get()) {
+            return false;
+        }
+
         WorldGenLevel mundo = context.level();
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        int intentos = 128;
-        int diferencialXZ = 7;
-        int diferencialY = 3;
+        int intentosPorParche = 128;
+        int alcanceHorizontal = 7;
+        int alcanceVertical = 3;
         boolean colocoBloque = false;
 
-        for (int i = 0; i < intentos; i++) {
-            int offsetX = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
-            int offsetY = randomizador.nextInt(diferencialY) - randomizador.nextInt(diferencialY);
-            int offsetZ = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
+        for (int intento = 0; intento < intentosPorParche; intento++) {
+            int desplazamientoX = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
+            int desplazamientoY = randomizador.nextInt(alcanceVertical) - randomizador.nextInt(alcanceVertical);
+            int desplazamientoZ = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
 
-            BlockPos posicionIntento = posicionOrigen.offset(offsetX, offsetY, offsetZ);
+            BlockPos posicionIntento = posicionOrigen.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
             BlockState bloqueIntento = mundo.getBlockState(posicionIntento);
 
             if (bloqueIntento.is(Blocks.STONE)) {
                 // Pasada 1: reemplazo de stone por rocas variadas (la grava solo con aire arriba).
-                BlockState bloqueNuevo = PROVEEDOR_REEMPLAZO.getState(randomizador, posicionIntento);
+                BlockState bloqueNuevo = PROVEEDOR_BLOQUES.getState(randomizador, posicionIntento);
                 if (!bloqueNuevo.is(Blocks.GRAVEL) && !bloqueNuevo.is(Blocks.COBBLESTONE) && !bloqueNuevo.is(Blocks.MOSSY_COBBLESTONE)
                         || mundo.getBlockState(posicionIntento.above()).isAir() || mundo.getBlockState(posicionIntento.above()).is(Blocks.WATER)) {
-                    if (i < 16){
+                    if (intento < 16){
                         mundo.setBlock(posicionIntento, bloqueNuevo, 2);
                         colocoBloque = true;
                     } else {

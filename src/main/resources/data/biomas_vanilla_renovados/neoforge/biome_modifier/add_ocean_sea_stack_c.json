@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "deep_ocean",
+    "ocean"
+  ],
+  "features": "biomas_vanilla_renovados:ocean_sea_stack_c",
+  "step": "fluid_springs"
+}

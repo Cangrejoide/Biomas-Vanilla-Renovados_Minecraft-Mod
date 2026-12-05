@@ -1,5 +1,6 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
@@ -16,7 +17,8 @@ import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
 public record RemoveVanillaFeaturesModifier(
         HolderSet<Biome> biomes,
         HolderSet<PlacedFeature> features,
-        GenerationStep.Decoration step
+        GenerationStep.Decoration step,
+        boolean arboles
 ) implements BiomeModifier {
 
     public static final MapCodec<RemoveVanillaFeaturesModifier> CODEC = RecordCodecBuilder.mapCodec(builder ->
@@ -24,13 +26,21 @@ public record RemoveVanillaFeaturesModifier(
                     RegistryCodecs.homogeneousList(Registries.BIOME).fieldOf("biomes").forGetter(RemoveVanillaFeaturesModifier::biomes),
                     RegistryCodecs.homogeneousList(Registries.PLACED_FEATURE).fieldOf("features").forGetter(RemoveVanillaFeaturesModifier::features),
 
-                    GenerationStep.Decoration.CODEC.fieldOf("step").forGetter(RemoveVanillaFeaturesModifier::step)
+                    GenerationStep.Decoration.CODEC.fieldOf("step").forGetter(RemoveVanillaFeaturesModifier::step),
+                    Codec.BOOL.optionalFieldOf("trees", false).forGetter(RemoveVanillaFeaturesModifier::arboles)
             ).apply(builder, RemoveVanillaFeaturesModifier::new)
     );
 
     @Override
     public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
-        if (BiomasVanillaRenovadosConfig.CONFIG.generationVanillaFeatures.get()) {
+        boolean generacionVanilla;
+        if (this.arboles) {
+            generacionVanilla = BiomasVanillaRenovadosConfig.CONFIG.generationVanillaTrees.get();
+        } else {
+            generacionVanilla = BiomasVanillaRenovadosConfig.CONFIG.generationVanillaOtherFeatures.get();
+        }
+
+        if (generacionVanilla) {
             return;
         }
 

@@ -27,7 +27,13 @@ public class SaplingsDarkOakTrees {
 
     public static boolean placeDarkOakTree(ServerLevel mundo, BlockPos posicionOrigen, RandomSource randomizador) {
 
-        int[][] celdasCruz = {{-1, 0}, {0, -1}, {0, 0}, {0, 1}, {1, 0}};
+        CeldaSuelo[] celdasCruz = {
+                new CeldaSuelo(-1, 0),
+                new CeldaSuelo(0, -1),
+                new CeldaSuelo(0, 0),
+                new CeldaSuelo(0, 1),
+                new CeldaSuelo(1, 0)
+        };
 
         // --- Patron 2x2 (cuatro brotes) ---
         boolean esGrande =
@@ -73,8 +79,10 @@ public class SaplingsDarkOakTrees {
 
         // --- 1. Suelo en y=-1 (A: cruz | B: cuadrado r2) ---
         if (sueloCruz) {
-            for (int[] celda : celdasCruz) {
-                BlockState estadoSuelo = mundo.getBlockState(posicionOrigen.offset(celda[0], -1, celda[1]));
+            for (CeldaSuelo celda : celdasCruz) {
+                BlockPos posicionSuelo = posicionOrigen.offset(
+                        celda.desplazamientoX(), -1, celda.desplazamientoZ());
+                BlockState estadoSuelo = mundo.getBlockState(posicionSuelo);
                 if (!estadoSuelo.is(BlockTags.DIRT)) {
                     return false;
                 }
@@ -155,12 +163,11 @@ public class SaplingsDarkOakTrees {
         }
         String nbtElegido = rotacion[randomizador.nextInt(rotacion.length)];
 
-        StructureTemplateManager gestor = mundo.getStructureManager();
+        StructureTemplateManager administradorPlantillas = mundo.getStructureManager();
         ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);
-        Optional<StructureTemplate> plantillaOpt = gestor.get(ubicacionNbt);
+        Optional<StructureTemplate> plantillaOpcional = administradorPlantillas.get(ubicacionNbt);
 
-        if (plantillaOpt.isEmpty()) {
-            System.err.println("No se encontró el archivo NBT de árbol: " + ubicacionNbt);
+        if (plantillaOpcional.isEmpty()) {
             return false;
         }
 
@@ -173,6 +180,6 @@ public class SaplingsDarkOakTrees {
 
         BlockPos posicionColocacion = posicionOrigen.offset(-colocacion, -1, -colocacion);
 
-        return plantillaOpt.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
+        return plantillaOpcional.get().placeInWorld(mundo, posicionColocacion, posicionColocacion, ajustes, randomizador, 2);
     }
 }

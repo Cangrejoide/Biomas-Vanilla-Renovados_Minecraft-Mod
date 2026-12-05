@@ -2,10 +2,18 @@ package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
 import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosMod;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -14,11 +22,19 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 /**
- * Suelo de piedra de la sabana ventosa.
+ * Suelo rocoso en parche: sabana ventosa, jungla de bamboo y riberas.
  *
- * Parche (como la erosion): reemplaza grass_block / coarse_dirt por rocas.
+ * Parche (como la erosion): reemplaza grass_block / coarse_dirt / dirt por rocas.
+ * En los rios templados solo aparece cerca de biomas frios o de abedulares.
  */
 public class RockyGroundSoilFeature extends Feature<NoneFeatureConfiguration> {
+
+    private static final TagKey<Biome> BIOMAS_FRIOS =
+            TagKey.create(Registries.BIOME,
+                    ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, "cold_biomes"));
+    private static final TagKey<Biome> BOSQUES_DE_ABEDUL =
+            TagKey.create(Registries.BIOME,
+                    ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, "birch_biomes"));
 
     private static final WeightedStateProvider PROVEEDOR_BLOQUES = new WeightedStateProvider(
             SimpleWeightedRandomList.<BlockState>builder()
@@ -44,17 +60,50 @@ public class RockyGroundSoilFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        int intentos = 128;
-        int diferencialXZ = 7;
-        int diferencialY = 3;
+        // En los rios templados el suelo solo aparece cerca de biomas frios o de
+        // abedulares. En frozen_river y en los demas biomas no se aplica el filtro.
+        Holder<Biome> biomaOrigen = mundo.getUncachedNoiseBiome(
+                QuartPos.fromBlock(posicionOrigen.getX()),
+                QuartPos.fromBlock(posicionOrigen.getY()),
+                QuartPos.fromBlock(posicionOrigen.getZ()));
+
+        if (biomaOrigen.is(Biomes.RIVER)) {
+            boolean hayBiomaApto = false;
+
+            for (int desplazamientoX = -16; desplazamientoX <= 16 && !hayBiomaApto; desplazamientoX += 8) {
+                for (int desplazamientoZ = -16; desplazamientoZ <= 16 && !hayBiomaApto; desplazamientoZ += 8) {
+                    if (desplazamientoX == 0 && desplazamientoZ == 0) {
+                        continue;
+                    }
+
+                    BlockPos posicionVecina = posicionOrigen.offset(desplazamientoX, 0, desplazamientoZ);
+                    Holder<Biome> biomaVecino = mundo.getUncachedNoiseBiome(
+                            QuartPos.fromBlock(posicionVecina.getX()),
+                            QuartPos.fromBlock(posicionVecina.getY()),
+                            QuartPos.fromBlock(posicionVecina.getZ()));
+
+                    if (biomaVecino.is(BIOMAS_FRIOS) || biomaVecino.is(BOSQUES_DE_ABEDUL)) {
+                        hayBiomaApto = true;
+                    }
+                }
+            }
+
+            if (!hayBiomaApto) {
+                return false;
+            }
+        }
+
+        int intentosPorParche = 128;
+        int alcanceHorizontal = 7;
+        int alcanceVertical = 3;
         boolean colocoBloque = false;
 
-        for (int i = 0; i < intentos; i++) {
-            int offsetX = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
-            int offsetY = randomizador.nextInt(diferencialY) - randomizador.nextInt(diferencialY);
-            int offsetZ = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
+        for (int intento = 0; intento < intentosPorParche; intento++) {
+            int desplazamientoX = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
+            int desplazamientoY = randomizador.nextInt(alcanceVertical) - randomizador.nextInt(alcanceVertical);
+            int desplazamientoZ = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
 
-            BlockPos posicionIntento = posicionOrigen.offset(offsetX, offsetY, offsetZ);
+            BlockPos posicionIntento = posicionOrigen.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
             BlockState bloqueIntento = mundo.getBlockState(posicionIntento);
 
             if (bloqueIntento.is(Blocks.GRASS_BLOCK)

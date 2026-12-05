@@ -5,7 +5,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class BiomasVanillaRenovadosConfig {
-    public final ModConfigSpec.ConfigValue<Boolean> generationVanillaFeatures;
+    public final ModConfigSpec.ConfigValue<Boolean> generationVanillaTrees;
+    public final ModConfigSpec.ConfigValue<Boolean> generationVanillaOtherFeatures;
     public final ModConfigSpec.ConfigValue<Boolean> generationVanillaSaplings;
 
     public final ModConfigSpec.ConfigValue<Boolean> generationWaterErosion;
@@ -20,32 +21,35 @@ public class BiomasVanillaRenovadosConfig {
     public final ModConfigSpec.ConfigValue<Boolean> generationTrees;
 
     public final ModConfigSpec.ConfigValue<Boolean> generationPuddles;
-    public final ModConfigSpec.ConfigValue<Boolean> generationWetlandPuddles;
     public final ModConfigSpec.ConfigValue<Boolean> generationPonds;
+    public final ModConfigSpec.ConfigValue<Boolean> generationLilyPads;
+    public final ModConfigSpec.ConfigValue<Boolean> generationIcePiles;
     public final ModConfigSpec.ConfigValue<Boolean> generationWaterfalls;
 
-    public final ModConfigSpec.ConfigValue<Boolean> generationPillars;
+    public final ModConfigSpec.ConfigValue<Boolean> generationRockPiles;
     public final ModConfigSpec.ConfigValue<Boolean> generationRockOutcrops;
     public final ModConfigSpec.ConfigValue<Boolean> generationStackRocks;
-    public final ModConfigSpec.ConfigValue<Boolean> generationBeachRocks;
+    public final ModConfigSpec.ConfigValue<Boolean> generationCoastalRocks;
     public final ModConfigSpec.ConfigValue<Boolean> generationRiverRocks;
     public final ModConfigSpec.ConfigValue<Boolean> generationTorRocks;
     public final ModConfigSpec.ConfigValue<Boolean> generationButteRocks;
-    public final ModConfigSpec.ConfigValue<Boolean> generationInselbergRocks;
     public final ModConfigSpec.ConfigValue<Boolean> generationPeaks;
 
     public final ModConfigSpec.ConfigValue<Boolean> generationStonyShorePuddles;
     public final ModConfigSpec.ConfigValue<Boolean> generationStonyShoreDirtSoils;
     public final ModConfigSpec.ConfigValue<Boolean> generationStonyShoreStonySoils;
-    public final ModConfigSpec.ConfigValue<Boolean> generationStonyShorePillars;
-    public final ModConfigSpec.ConfigValue<Boolean> generationStonyShoreBeachRocks;
+    public final ModConfigSpec.ConfigValue<Boolean> generationStonyShoreRockPiles;
+    public final ModConfigSpec.ConfigValue<Boolean> generationStonyShoreCoastalRocks;
 
     BiomasVanillaRenovadosConfig(ModConfigSpec.Builder builder) {
         builder.push("General");
         builder.push("Vanilla");
-        generationVanillaFeatures = builder
-                .comment("Si es true, se generan los árboles, los lagos de lava superficiales y los brotes de lava de los biomas del juego. Si es false, se desactivan.")
-                .define("generationVanillaFeatures", false);
+        generationVanillaTrees = builder
+                .comment("Si es true, se generan los árboles vanilla de los biomas del juego. Si es false, se desactivan.")
+                .define("generationVanillaTrees", false);
+        generationVanillaOtherFeatures = builder
+                .comment("Si es true, se generan los lagos de lava superficiales, los brotes de lava y los lirios vanilla. Si es false, se desactivan.")
+                .define("generationVanillaOtherFeatures", false);
         generationVanillaSaplings = builder
                 .comment("Si es true, se generan los árboles del juego al crecer un brote. Si es false, se reemplazan por los del mod.")
                 .define("generationVanillaSaplings", false);
@@ -88,30 +92,33 @@ public class BiomasVanillaRenovadosConfig {
         generationPuddles = builder
                 .comment("Si es true, se generan charcos. Si es false, se desactivan.")
                 .define("generationPuddles", true);
-        generationWetlandPuddles = builder
-                .comment("Si es true, se generan charcos en los humedales. Si es false, se desactivan.")
-                .define("generationWetlandPuddles", true);
         generationPonds = builder
                 .comment("Si es true, se generan estanques. Si es false, se desactivan.")
                 .define("generationPonds", true);
+        generationLilyPads = builder
+                .comment("Si es true, se generan los lirios de agua del mod. Si es false, se desactivan.")
+                .define("generationLilyPads", true);
+        generationIcePiles = builder
+                .comment("Si es true, se generan las pilas de hielo comprimido en los picos. Si es false, se desactivan.")
+                .define("generationIcePiles", true);
         generationWaterfalls = builder
                 .comment("Si es true, se generan cascadas. Si es false, se desactivan.")
                 .define("generationWaterfalls", true);
         builder.pop();
 
         builder.push("Rocks");
-        generationPillars = builder
-                .comment("Si es true, se generan pilares de roca. Si es false, se desactivan.")
-                .define("generationPillars", true);
+        generationRockPiles = builder
+                .comment("Si es true, se generan apilados de rocas, incluida la nieve a piedra y a hielo comprimido. Si es false, se desactivan.")
+                .define("generationRockPiles", true);
         generationRockOutcrops = builder
                 .comment("Si es true, se generan afloramientos rocosos. Si es false, se desactivan.")
                 .define("generationRockOutcrops", true);
         generationStackRocks = builder
                 .comment("Si es true, se generan rocas apiladas. Si es false, se desactivan.")
                 .define("generationStackRocks", true);
-        generationBeachRocks = builder
-                .comment("Si es true, se generan rocas de playa. Si es false, se desactivan.")
-                .define("generationBeachRocks", true);
+        generationCoastalRocks = builder
+                .comment("Si es true, se generan rocas costeras de océano. Si es false, se desactivan.")
+                .define("generationCoastalRocks", true);
         generationRiverRocks = builder
                 .comment("Si es true, se generan rocas de río. Si es false, se desactivan.")
                 .define("generationRiverRocks", true);
@@ -121,9 +128,6 @@ public class BiomasVanillaRenovadosConfig {
         generationButteRocks = builder
                 .comment("Si es true, se generan buttes (mesetas rocosas). Si es false, se desactivan.")
                 .define("generationButteRocks", true);
-        generationInselbergRocks = builder
-                .comment("Si es true, se generan inselbergs. Si es false, se desactivan.")
-                .define("generationInselbergRocks", true);
         generationPeaks = builder
                 .comment("Si es true, se generan picos. Si es false, se desactivan.")
                 .define("generationPeaks", true);
@@ -143,12 +147,12 @@ public class BiomasVanillaRenovadosConfig {
         generationStonyShoreStonySoils = builder
                 .comment("Si es true, se generan suelos rocosos en la costa rocosa. Si es false, se desactivan.")
                 .define("generationStonyShoreStonySoils", true);
-        generationStonyShorePillars = builder
-                .comment("Si es true, se generan pilares en la costa rocosa. Si es false, se desactivan.")
-                .define("generationStonyShorePillars", true);
-        generationStonyShoreBeachRocks = builder
-                .comment("Si es true, se generan rocas de playa en la costa rocosa. Si es false, se desactivan.")
-                .define("generationStonyShoreBeachRocks", true);
+        generationStonyShoreRockPiles = builder
+                .comment("Si es true, se generan apilados de rocas en la costa rocosa. Si es false, se desactivan.")
+                .define("generationStonyShoreRockPiles", true);
+        generationStonyShoreCoastalRocks = builder
+                .comment("Si es true, se generan rocas costeras en la costa rocosa. Si es false, se desactivan.")
+                .define("generationStonyShoreCoastalRocks", true);
         builder.pop();
 
         builder.pop();

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "cherry_grove",
+    "meadow",
+    "savanna_plateau"
+  ],
+  "features": "biomas_vanilla_renovados:highland_rock_butte",
+  "step": "underground_decoration"
+}

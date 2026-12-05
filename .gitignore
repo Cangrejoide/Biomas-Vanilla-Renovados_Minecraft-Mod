@@ -32,6 +32,11 @@ bin/
 ### Mac OS ###
 .DS_Store
 
+### Instrucciones locales de agentes de IA ###
+AGENTS.md
+CLAUDE.md
+
+
 ### Minecraft Modding ###
 run/
 !**/src/**/run/

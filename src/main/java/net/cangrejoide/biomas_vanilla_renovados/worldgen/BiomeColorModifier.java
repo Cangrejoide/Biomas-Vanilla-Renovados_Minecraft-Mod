@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.common.world.BiomeSpecialEffectsBuilder;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
 
 import java.util.Optional;
@@ -46,7 +47,7 @@ public record BiomeColorModifier(
     @Override
     public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
         if (phase == Phase.MODIFY && this.biomes.contains(biome)) {
-            var effects = builder.getSpecialEffects();
+            BiomeSpecialEffectsBuilder effects = builder.getSpecialEffects();
             this.grassColor.ifPresent(effects::grassColorOverride);
             this.foliageColor.ifPresent(effects::foliageColorOverride);
             this.waterColor.ifPresent(effects::waterColor);

@@ -1,0 +1,33 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "beach",
+    "birch_forest",
+    "cherry_grove",
+    "cold_ocean",
+    "dark_forest",
+    "deep_cold_ocean",
+    "deep_lukewarm_ocean",
+    "deep_ocean",
+    "dripstone_caves",
+    "flower_forest",
+    "forest",
+    "lukewarm_ocean",
+    "meadow",
+    "ocean",
+    "old_growth_birch_forest",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "plains",
+    "river",
+    "stony_peaks",
+    "sunflower_plains",
+    "taiga",
+    "warm_ocean",
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:extra_temperate_grass",
+  "step": "vegetal_decoration"
+}

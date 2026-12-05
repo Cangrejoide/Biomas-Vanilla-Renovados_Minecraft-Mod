@@ -1,6 +1,7 @@
 package net.cangrejoide.biomas_vanilla_renovados.worldgen;
 
 import com.mojang.serialization.Codec;
+import net.cangrejoide.biomas_vanilla_renovados.BiomasVanillaRenovadosConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -26,6 +27,10 @@ public class LilyPadsFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationLilyPads.get()) {
+            return false;
+        }
+
         WorldGenLevel mundo = context.level();
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
@@ -38,29 +43,29 @@ public class LilyPadsFeature extends Feature<NoneFeatureConfiguration> {
             int centroZ = randomizador.nextInt(9) - 4;
 
             // Buscar la superficie del agua en esa columna.
-            BlockPos superficie = null;
+            BlockPos posicionSuperficie = null;
             for (int altura = 0; altura <= 16; altura++) {
-                BlockPos posicion = posicionOrigen.offset(centroX, altura, centroZ);
-                if (mundo.getBlockState(posicion).isAir()
-                        && mundo.getBlockState(posicion.below()).is(Blocks.WATER)) {
-                    superficie = posicion;
+                BlockPos posicionColumna = posicionOrigen.offset(centroX, altura, centroZ);
+                if (mundo.getBlockState(posicionColumna).isAir()
+                        && mundo.getBlockState(posicionColumna.below()).is(Blocks.WATER)) {
+                    posicionSuperficie = posicionColumna;
                     break;
                 }
             }
-            if (superficie == null) {
+            if (posicionSuperficie == null) {
                 continue;
             }
 
             // Grupo chico: unos pocos lirios alrededor del centro.
             int tamano = randomizador.nextInt(2, 4);        // 2 o 3 lirios
             for (int lirio = 0; lirio < tamano; lirio++) {
-                int offsetX = randomizador.nextInt(3) - 1;
-                int offsetZ = randomizador.nextInt(3) - 1;
+                int desplazamientoX = randomizador.nextInt(3) - 1;
+                int desplazamientoZ = randomizador.nextInt(3) - 1;
 
-                BlockPos posicion = superficie.offset(offsetX, 0, offsetZ);
-                if (mundo.getBlockState(posicion).isAir()
-                        && mundo.getBlockState(posicion.below()).is(Blocks.WATER)) {
-                    mundo.setBlock(posicion, Blocks.LILY_PAD.defaultBlockState(), 2);
+                BlockPos posicionLirio = posicionSuperficie.offset(desplazamientoX, 0, desplazamientoZ);
+                if (mundo.getBlockState(posicionLirio).isAir()
+                        && mundo.getBlockState(posicionLirio.below()).is(Blocks.WATER)) {
+                    mundo.setBlock(posicionLirio, Blocks.LILY_PAD.defaultBlockState(), 2);
                     colocoLirio = true;
                 }
             }

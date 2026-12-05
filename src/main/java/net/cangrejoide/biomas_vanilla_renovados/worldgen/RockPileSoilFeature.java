@@ -20,13 +20,21 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  */
 public class RockPileSoilFeature extends Feature<NoneFeatureConfiguration> {
 
-    public RockPileSoilFeature(Codec<NoneFeatureConfiguration> codec) {
+    private final boolean costaRocosa;
+
+    public RockPileSoilFeature(Codec<NoneFeatureConfiguration> codec, boolean costaRocosa) {
         super(codec);
+        this.costaRocosa = costaRocosa;
     }
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        if (!BiomasVanillaRenovadosConfig.CONFIG.generationStonySoils.get()) {
+        if (!BiomasVanillaRenovadosConfig.CONFIG.generationRockPiles.get()) {
+            return false;
+        }
+
+        // La instancia de la costa rocosa respeta ademas su flag propio.
+        if (this.costaRocosa && !BiomasVanillaRenovadosConfig.CONFIG.generationStonyShoreRockPiles.get()) {
             return false;
         }
 
@@ -34,17 +42,17 @@ public class RockPileSoilFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        int intentos = 128;
-        int diferencialXZ = 7;
-        int diferencialY = 3;
+        int intentosPorParche = 128;
+        int alcanceHorizontal = 7;
+        int alcanceVertical = 3;
         boolean colocoBloque = false;
 
-        for (int i = 0; i < intentos; i++) {
-            int offsetX = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
-            int offsetY = randomizador.nextInt(diferencialY) - randomizador.nextInt(diferencialY);
-            int offsetZ = randomizador.nextInt(diferencialXZ) - randomizador.nextInt(diferencialXZ);
+        for (int intento = 0; intento < intentosPorParche; intento++) {
+            int desplazamientoX = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
+            int desplazamientoY = randomizador.nextInt(alcanceVertical) - randomizador.nextInt(alcanceVertical);
+            int desplazamientoZ = randomizador.nextInt(alcanceHorizontal) - randomizador.nextInt(alcanceHorizontal);
 
-            BlockPos posicionIntento = posicionOrigen.offset(offsetX, offsetY, offsetZ);
+            BlockPos posicionIntento = posicionOrigen.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
 
             if (mundo.getBlockState(posicionIntento).isAir() || mundo.getBlockState(posicionIntento).is(Blocks.WATER)) {
                 BlockPos posicionBase = posicionIntento.below();
