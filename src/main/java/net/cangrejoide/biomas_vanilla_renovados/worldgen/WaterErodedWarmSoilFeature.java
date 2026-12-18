@@ -43,7 +43,7 @@ public class WaterErodedWarmSoilFeature extends Feature<NoneFeatureConfiguration
         int alcanceVertical = 3;
         boolean colocoBloque = false;
 
-        // Solo cuenta el agua de rio u oceano, no la de estanques, lagos interiores ni pantanos.
+        // Solo cuenta el agua de río u océano, no la de estanques, lagos interiores ni pantanos.
         int[] direccionesX = {0, 5, 0, -5};
         int[] direccionesZ = {5, 0, -5, 0};
         boolean hayAguaDeRioUOceano = false;

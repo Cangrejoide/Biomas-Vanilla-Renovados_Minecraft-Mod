@@ -24,13 +24,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Roca costera de la categoria A.
+ * Roca costera de la categoría A.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
+ * 1. Gate de configuración.
  * 2. Toda la base (el ancho del NBT) tiene que ser roca.
  * 3. A dos bloques arriba del origen tiene que haber aire o agua.
- * 4. Elegir variante (a1..a4) y rotacion.
+ * 4. Elegir variante (a1..a4) y rotación.
  * 5. Colocar la plantilla centrada y enterrada tres bloques.
  */
 public class CoastalRockAFeature extends Feature<NoneFeatureConfiguration> {
@@ -41,7 +41,7 @@ public class CoastalRockAFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationStonyShoreCoastalRocks.get()) {
             return false;
         }
@@ -50,7 +50,7 @@ public class CoastalRockAFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // 2. Toda la base tiene que ser roca. El NBT mide 3x3, asi que se
+        // 2. Toda la base tiene que ser roca. El NBT mide 3x3, así que se
         //    comprueba el origen y las ocho celdas de alrededor.
         int colocacion = 1;
 
@@ -80,7 +80,7 @@ public class CoastalRockAFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // 4. Variante y rotacion.
+        // 4. Variante y rotación.
         String[] variantes = {
                 "roca_costera_a1",
                 "roca_costera_a2",
@@ -96,7 +96,7 @@ public class CoastalRockAFeature extends Feature<NoneFeatureConfiguration> {
         };
         String nbtElegido = rotaciones[randomizador.nextInt(rotaciones.length)];
 
-        // 5. Colocar la plantilla centrada. Los NBT de la categoria A miden 3x3
+        // 5. Colocar la plantilla centrada. Los NBT de la categoría A miden 3x3
         //    y se entierran tres bloques bajo el origen.
         StructureTemplateManager administradorPlantillas = mundo.getLevel().getStructureManager();
         ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);

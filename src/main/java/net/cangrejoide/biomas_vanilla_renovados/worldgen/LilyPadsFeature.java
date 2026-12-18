@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Parches de lirios de agua en PEQUENAS concentraciones.
+ * Parches de lirios de agua en PEQUEÑAS concentraciones.
  *
  * En vez de una alfombra densa (que corta el paso en barco), coloca unos pocos
  * grupos chicos de lirios sobre la superficie del agua.

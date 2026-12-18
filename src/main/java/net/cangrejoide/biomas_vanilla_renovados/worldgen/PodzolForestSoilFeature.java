@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * Suelo de podzol de los bosques (old-growth y taiga).
  *
  * Mancha + parche, igual que SprucePodzolPatch: una mancha (blob) de radio 2..6
- * mas un parche disperso. Solo reemplaza grass_block.
+ * más un parche disperso. Solo reemplaza grass_block.
  */
 public class PodzolForestSoilFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -34,7 +34,7 @@ public class PodzolForestSoilFeature extends Feature<NoneFeatureConfiguration> {
 
         boolean colocoBloque = false;
 
-        // --- Mancha (blob): radio 2..6 con borde difuminado (mas circular) ---
+        // --- Mancha (blob): radio 2..6 con borde difuminado (más circular) ---
         int radioMancha = randomizador.nextInt(5) + 2;
         for (int desplazamientoX = -radioMancha; desplazamientoX <= radioMancha; desplazamientoX++) {
             for (int desplazamientoY = -radioMancha; desplazamientoY <= radioMancha; desplazamientoY++) {
@@ -62,7 +62,7 @@ public class PodzolForestSoilFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // --- Parche disperso en circulo (no en cuadrado) ---
+        // --- Parche disperso en círculo (no en cuadrado) ---
         for (int intento = 0; intento < 16; intento++) {
             double angulo = randomizador.nextDouble() * Math.PI * 2.0;
             double distanciaDelIntento = Math.sqrt(randomizador.nextDouble()) * 6.0;

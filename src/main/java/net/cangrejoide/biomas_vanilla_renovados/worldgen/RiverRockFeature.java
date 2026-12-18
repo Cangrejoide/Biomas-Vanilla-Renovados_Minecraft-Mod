@@ -27,16 +27,16 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Roca de rio. Tiene dos categorias: la chica (3x3) y la grande (5x5).
+ * Roca de río. Tiene dos categorías: la chica (3x3) y la grande (5x5).
  *
- * Se genera siempre en rios frios. En rios templados solo aparece si hay un bioma
- * frio cerca, y la categoria chica tambien acepta un abedular cerca.
+ * Se genera siempre en ríos fríos. En ríos templados solo aparece si hay un bioma
+ * frío cerca, y la categoría chica también acepta un abedular cerca.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
- * 2. Lecho del rio debajo del origen.
- * 3. Bioma frio (o abedular) en el origen o alrededor.
- * 4. Elegir variante (a1..a6 / b1..b6) y rotacion.
+ * 1. Gate de configuración.
+ * 2. Lecho del río debajo del origen.
+ * 3. Bioma frío (o abedular) en el origen o alrededor.
+ * 4. Elegir variante (a1..a6 / b1..b6) y rotación.
  * 5. Colocar la plantilla centrada y enterrada.
  */
 public class RiverRockFeature extends Feature<NoneFeatureConfiguration> {
@@ -59,7 +59,7 @@ public class RiverRockFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationRiverRocks.get()) {
             return false;
         }
@@ -68,7 +68,7 @@ public class RiverRockFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // 2. Lecho del rio debajo del origen.
+        // 2. Lecho del río debajo del origen.
         BlockPos posicionBase = posicionOrigen.offset(0, -1, 0);
         BlockState estadoBase = mundo.getBlockState(posicionBase);
 
@@ -86,8 +86,8 @@ public class RiverRockFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // 3. frozen_river entra por el tag de frios. En un rio templado se busca un
-        //    bioma frio (o un abedular, si la categoria lo acepta) en un cuadrado de
+        // 3. frozen_river entra por el tag de fríos. En un río templado se busca un
+        //    bioma frío (o un abedular, si la categoría lo acepta) en un cuadrado de
         //    32x32 alrededor del origen.
         Holder<Biome> biomaOrigen = mundo.getUncachedNoiseBiome(
                 QuartPos.fromBlock(posicionOrigen.getX()),
@@ -118,7 +118,7 @@ public class RiverRockFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // 4. Variante y rotacion.
+        // 4. Variante y rotación.
         String prefijo = "roca_rio_a";
         if (this.rocaGrande) {
             prefijo = "roca_rio_b";
@@ -141,7 +141,7 @@ public class RiverRockFeature extends Feature<NoneFeatureConfiguration> {
         };
         String nbtElegido = rotaciones[randomizador.nextInt(rotaciones.length)];
 
-        // 5. Colocar la plantilla centrada. La categoria chica mide 3x3 y la grande
+        // 5. Colocar la plantilla centrada. La categoría chica mide 3x3 y la grande
         //    5x5. El entierro sortea entre los dos valores que usaba MCreator:
         //    la chica entre 0 y 1, la grande entre 1 y 2.
         int colocacion = 1;

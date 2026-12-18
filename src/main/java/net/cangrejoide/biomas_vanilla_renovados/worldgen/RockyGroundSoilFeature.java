@@ -24,8 +24,8 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 /**
  * Suelo rocoso en parche: sabana ventosa, jungla de bamboo y riberas.
  *
- * Parche (como la erosion): reemplaza grass_block / coarse_dirt / dirt por rocas.
- * En los rios templados solo aparece cerca de biomas frios o de abedulares.
+ * Parche (como la erosión): reemplaza grass_block / coarse_dirt / dirt por rocas.
+ * En los ríos templados solo aparece cerca de biomas fríos o de abedulares.
  */
 public class RockyGroundSoilFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -60,8 +60,8 @@ public class RockyGroundSoilFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // En los rios templados el suelo solo aparece cerca de biomas frios o de
-        // abedulares. En frozen_river y en los demas biomas no se aplica el filtro.
+        // En los ríos templados el suelo solo aparece cerca de biomas fríos o de
+        // abedulares. En frozen_river y en los demás biomas no se aplica el filtro.
         Holder<Biome> biomaOrigen = mundo.getUncachedNoiseBiome(
                 QuartPos.fromBlock(posicionOrigen.getX()),
                 QuartPos.fromBlock(posicionOrigen.getY()),

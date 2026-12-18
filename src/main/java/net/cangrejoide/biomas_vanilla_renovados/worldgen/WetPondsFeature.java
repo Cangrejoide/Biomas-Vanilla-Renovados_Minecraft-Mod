@@ -21,11 +21,11 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Estanque humedo procedural (sin NBT).
+ * Estanque húmedo procedural (sin NBT).
  *
  * Mismas reglas que el templado (solo reemplaza tierra, musgo, roca o grava; arriba aire
- * o pasto/helecho; semilla y celdas contenidas por los 4 lados), pero puede ser mas
- * grande, pone mas barro en el fondo (2/3) y reparte el borde mitad barro y mitad musgo.
+ * o pasto/helecho; semilla y celdas contenidas por los 4 lados), pero puede ser más
+ * grande, pone más barro en el fondo (2/3) y reparte el borde mitad barro y mitad musgo.
  */
 public class WetPondsFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -131,7 +131,7 @@ public class WetPondsFeature extends Feature<NoneFeatureConfiguration> {
                     continue;
                 }
 
-                // Contencion: los 4 vecinos no pueden ser aire ni planta.
+                // Contención: los 4 vecinos no pueden ser aire ni planta.
                 boolean contenido = true;
                 for (int vecino = 0; vecino < 4; vecino++) {
                     BlockState estadoVecino = mundo.getBlockState(candidato.offset(direccionesX[vecino], 0, direccionesZ[vecino]));
@@ -161,7 +161,7 @@ public class WetPondsFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // Profundidad 2: solo si el bloque de abajo tambien es reemplazable.
+        // Profundidad 2: solo si el bloque de abajo también es reemplazable.
         for (BlockPos posicionAgua : agua) {
             boolean interior = true;
             for (int ejeX = -1; ejeX <= 1; ejeX++) {
@@ -187,7 +187,7 @@ public class WetPondsFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // Fondo: siempre despues de colocar toda el agua.
+        // Fondo: siempre después de colocar toda el agua.
         for (BlockPos posicionAgua : agua) {
             int profundidad = 1;
             if (mundo.getBlockState(posicionAgua.below()).is(Blocks.WATER)) {

@@ -14,10 +14,10 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 /**
- * Adoquin de la costa, sobre rocas expuestas.
+ * Adoquín de la costa, sobre rocas expuestas.
  *
- * Parche: reemplaza stone por adoquin (cobblestone / mossy_cobblestone) solo si el
- * bloque esta expuesto: tiene aire arriba y aire en al menos uno de sus 4 lados
+ * Parche: reemplaza stone por adoquín (cobblestone / mossy_cobblestone) solo si el
+ * bloque está expuesto: tiene aire arriba y aire en al menos uno de sus 4 lados
  * horizontales.
  */
 public class  CobblestoneExposedSoilFeature extends Feature<NoneFeatureConfiguration> {

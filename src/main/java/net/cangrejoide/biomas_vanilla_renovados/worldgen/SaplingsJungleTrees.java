@@ -19,10 +19,10 @@ import java.util.Optional;
 
 /**
  * Crecimiento de brotes de jungla.
- * Un brote da A o B; un patron 2x2 da la categoria grande C o D.
+ * Un brote da A o B; un patrón 2x2 da la categoría grande C o D.
  *
- * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
- * C y D tienen lianas que cuelgan por debajo de la copa -> chequeo de lianas aparte.
+ * Parámetros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
+ * C y D tienen lianas que cuelgan por debajo de la copa -> comprobación de lianas aparte.
  */
 public class SaplingsJungleTrees {
 
@@ -36,7 +36,7 @@ public class SaplingsJungleTrees {
                 new CeldaSuelo(1, 0)
         };
 
-        // --- Patron 2x2 (categoria grande C o D) ---
+        // --- Patrón 2x2 (categoría grande C o D) ---
         boolean esGrande =
                 (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.JUNGLE_SAPLING)
                         && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.JUNGLE_SAPLING)
@@ -136,7 +136,7 @@ public class SaplingsJungleTrees {
             }
         }
 
-        // --- 2. Base / raices ---
+        // --- 2. Base / raíces ---
         if (baseYFin >= baseYIni) {
             for (int baseY = baseYIni; baseY <= baseYFin; baseY++) {
                 if (baseCruz) {
@@ -196,7 +196,7 @@ public class SaplingsJungleTrees {
             }
         }
 
-        // --- Remocion de brotes ---
+        // --- Remoción de brotes ---
         mundo.removeBlock(posicionOrigen, false);
         if (esGrande) {
             if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.JUNGLE_SAPLING)
@@ -221,7 +221,7 @@ public class SaplingsJungleTrees {
             }
         }
 
-        // --- Colocacion del NBT ---
+        // --- Colocación del NBT ---
         String[] rotacion = {baseNbt + "1", baseNbt + "1_r1", baseNbt + "1_r2", baseNbt + "1_r3"};
         int variante = randomizador.nextInt(3);
         if (variante == 1) {

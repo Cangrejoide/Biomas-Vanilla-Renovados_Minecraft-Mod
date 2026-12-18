@@ -19,17 +19,17 @@ import java.util.Optional;
 /**
  * Crecimiento de brotes de mangle (mangrove_propagule).
  *
- * Categorias A, B y C, en sus dos formas (comun y sumergida).
- * El brote esta en el origen (y=0).
+ * Categorías A, B y C, en sus dos formas (común y sumergida).
+ * El brote está en el origen (y=0).
  *
- * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
+ * Parámetros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
  * enterrado: A = 1 | B y C = 2 (define el offset Y y la capa del suelo).
  */
 public class SaplingsMangroveTrees {
 
     public static boolean placeMangroveTree(ServerLevel mundo, BlockPos posicionOrigen, RandomSource randomizador) {
 
-        // --- Variante y categoria ---
+        // --- Variante y categoría ---
         boolean aguaArriba1 = mundo.getBlockState(posicionOrigen.above()).is(Blocks.WATER);
         boolean aireArriba1 = mundo.getBlockState(posicionOrigen.above()).isAir();
 
@@ -49,7 +49,7 @@ public class SaplingsMangroveTrees {
                 return false;
             }
         } else if (aireArriba1) {
-            // Comun: aire arriba (el brote puede estar o no waterlogged).
+            // Común: aire arriba (el brote puede estar o no waterlogged).
             sumergido = false;
             int sorteo = randomizador.nextInt(3);
             categoria = sorteo == 0 ? 'a' : (sorteo == 1 ? 'b' : 'c');
@@ -57,7 +57,7 @@ public class SaplingsMangroveTrees {
             return false;
         }
 
-        // --- Parametros por categoria (verificados en el NBT) ---
+        // --- Parámetros por categoría (verificados en el NBT) ---
         int enterrado;
         int radio;
         int colocacion;
@@ -98,7 +98,7 @@ public class SaplingsMangroveTrees {
             }
         }
 
-        // --- 1. Suelo: huella de raices (ancho - 2) en y = -enterrado ---
+        // --- 1. Suelo: huella de raíces (ancho - 2) en y = -enterrado ---
         for (int sueloX = -radio; sueloX <= radio; sueloX++) {
             for (int sueloZ = -radio; sueloZ <= radio; sueloZ++) {
                 BlockState estadoSuelo = mundo.getBlockState(posicionOrigen.offset(sueloX, -enterrado, sueloZ));
@@ -109,7 +109,7 @@ public class SaplingsMangroveTrees {
             }
         }
 
-        // --- 2. Base / raices (mismo cuadrado) ---
+        // --- 2. Base / raíces (mismo cuadrado) ---
         for (int baseY = 0; baseY <= baseYFin; baseY++) {
             for (int baseX = -radio; baseX <= radio; baseX++) {
                 for (int baseZ = -radio; baseZ <= radio; baseZ++) {
@@ -129,7 +129,7 @@ public class SaplingsMangroveTrees {
         }
 
         // --- 3. Tallo: sin tramo suelto (la copa arranca enseguida) ---
-        // --- 4. Lianas: todas caen dentro de la copa, sin chequeo aparte ---
+        // --- 4. Lianas: todas caen dentro de la copa, sin comprobación aparte ---
 
         // --- 5. Copa ---
         for (int copaAltura = copaY; copaAltura <= alturaY; copaAltura++) {
@@ -143,10 +143,10 @@ public class SaplingsMangroveTrees {
             }
         }
 
-        // --- Remocion del brote ---
+        // --- Remoción del brote ---
         mundo.removeBlock(posicionOrigen, false);
 
-        // --- Colocacion del NBT ---
+        // --- Colocación del NBT ---
         String base = (sumergido ? "mangle_sumergido_" : "mangle_") + categoria;
         String[] rotacion = {base + "1", base + "1_r1", base + "1_r2", base + "1_r3"};
         int variante = randomizador.nextInt(3);

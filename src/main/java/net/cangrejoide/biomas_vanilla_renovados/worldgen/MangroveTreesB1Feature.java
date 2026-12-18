@@ -34,7 +34,7 @@ public class MangroveTreesB1Feature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // Comun: hasta 1 bloque de agua.
+        // Común: exige aire arriba.
         boolean agua1 = mundo.getBlockState(posicionOrigen.offset(0, 1, 0)).isAir();
         if (!agua1) {
             return false;
@@ -43,7 +43,7 @@ public class MangroveTreesB1Feature extends Feature<NoneFeatureConfiguration> {
         if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
             return false;
         }
-        // Suelo: cuadrado de ancho - 4 (permite que el fondo este 1 bloque mas abajo).
+        // Suelo: cuadrado de ancho - 4 (permite que el fondo esté 1 bloque más abajo).
         for (int sueloX = -2; sueloX <= 2; sueloX+=2) {
             for (int sueloZ = -2; sueloZ <= 2; sueloZ+=2) {
                 if (mundo.getBlockState(posicionOrigen.offset(sueloX, -2, sueloZ)).isAir()) {

@@ -17,8 +17,8 @@ import java.util.Set;
 /**
  * Charcos de la costa rocosa.
  *
- * Parche: reemplaza una roca, adoquin o grava por agua. Solo si tiene aire arriba,
- * un piso solido abajo y los 4 lados horizontales son roca/adoquin/grava o agua.
+ * Parche: reemplaza una roca, adoquín o grava por agua. Solo si tiene aire arriba,
+ * un piso sólido abajo y los 4 lados horizontales son roca/adoquín/grava o agua.
  */
 public class StonyShorePuddleSoilFeature extends Feature<NoneFeatureConfiguration> {
 

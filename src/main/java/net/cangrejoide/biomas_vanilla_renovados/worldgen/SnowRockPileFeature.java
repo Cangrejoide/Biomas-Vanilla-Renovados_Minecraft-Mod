@@ -13,10 +13,10 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Parche que reemplaza columnas de bloques de nieve por stone.
+ * Parche que reemplaza columnas de bloques de nieve por el mismo tipo de roca que tienen debajo.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
+ * 1. Gate de configuración.
  * 2. Intentos alrededor del origen: se busca un bloque de nieve.
  * 3. Se baja hasta el bloque de nieve que apoya sobre roca base del overworld.
  * 4. Se reemplaza esa columna de nieve por el mismo bloque de roca que hay debajo,
@@ -31,7 +31,7 @@ public class SnowRockPileFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationRockPiles.get()) {
             return false;
         }

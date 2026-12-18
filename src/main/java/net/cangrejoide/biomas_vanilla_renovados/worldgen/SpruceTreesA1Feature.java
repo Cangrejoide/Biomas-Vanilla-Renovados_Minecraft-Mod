@@ -34,7 +34,7 @@ public class SpruceTreesA1Feature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // En biomas nevados (grove) el arbol se entierra un bloque mas si hay nieve sobre tierra.
+        // En biomas nevados (grove) el árbol se entierra un bloque más si hay nieve sobre tierra.
         int desplazamientoY = -1;
         boolean sueloNevado = (mundo.getBlockState(posicionOrigen.below()).is(Blocks.SNOW)
                 || mundo.getBlockState(posicionOrigen.below()).is(Blocks.SNOW_BLOCK))
@@ -42,7 +42,7 @@ public class SpruceTreesA1Feature extends Feature<NoneFeatureConfiguration> {
         if (sueloNevado) {
             desplazamientoY = -2;
         }
-        int capaBase = desplazamientoY + 1; // primer Y (relativo) a chequear encima del origen
+        int capaBase = desplazamientoY + 1; // primer Y (relativo) a comprobar encima del origen
 
         if (sueloNevado) {
             if (!mundo.getBlockState(posicionOrigen.offset(0, -2, 0)).is(BlockTags.DIRT)) {

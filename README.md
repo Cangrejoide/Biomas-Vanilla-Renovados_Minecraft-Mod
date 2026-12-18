@@ -21,8 +21,9 @@ Biomas Vanilla Renovados es un mod que cambia las formas de los árboles y agreg
 
 ---
 
-## Documentación
-- [Cascada](../Documentación-Biomas_Vanilla_Renovados/cascada.md)
+## Desarrollo con IA
+
+Usé inteligencia artificial únicamente como asistencia en la generación de código para agilizar el desarrollo. El diseño del mod y los recursos son míos, las pruebas en juego las hice yo, y todos los archivos NBT son 100 % míos.
 
 ---
 

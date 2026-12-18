@@ -23,14 +23,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Farallon de la categoria A: roca grande en aguas poco profundas.
+ * Farallón de la categoría A: roca grande en aguas poco profundas.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
- * 2. Base central de 7x7 sobre suelo oceanico.
- * 3. Agua arriba o a tres bloques en alguna direccion.
- * 4. Espacio libre arriba y solido abajo, en el mismo cuadrado de 7x7.
- * 5. Elegir variante (a1..a4) y rotacion.
+ * 1. Gate de configuración.
+ * 2. Base central de 7x7 sobre suelo oceánico.
+ * 3. Agua arriba o a tres bloques en alguna dirección.
+ * 4. Espacio libre arriba y sólido abajo, en el mismo cuadrado de 7x7.
+ * 5. Elegir variante (a1..a4) y rotación.
  * 6. Colocar la plantilla centrada y enterrada seis bloques.
  */
 public class SeaStackAFeature extends Feature<NoneFeatureConfiguration> {
@@ -41,7 +41,7 @@ public class SeaStackAFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationStackRocks.get()) {
             return false;
         }
@@ -85,7 +85,7 @@ public class SeaStackAFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // 4. Espacio: aire a y=+4 y solido a y=-4 en el cuadrado de 7x7.
+        // 4. Espacio: aire a y=+4 y sólido a y=-4 en el cuadrado de 7x7.
         for (int desplazamientoX = -radioBase; desplazamientoX <= radioBase; desplazamientoX++) {
             for (int desplazamientoZ = -radioBase; desplazamientoZ <= radioBase; desplazamientoZ++) {
                 BlockPos posicionArriba = posicionOrigen.offset(desplazamientoX, 4, desplazamientoZ);
@@ -102,7 +102,7 @@ public class SeaStackAFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // 5. Variante y rotacion.
+        // 5. Variante y rotación.
         String[] variantes = {
                 "farallon_a1",
                 "farallon_a2",
@@ -118,7 +118,7 @@ public class SeaStackAFeature extends Feature<NoneFeatureConfiguration> {
         };
         String nbtElegido = rotaciones[randomizador.nextInt(rotaciones.length)];
 
-        // 6. Colocar la plantilla centrada. Los NBT de la categoria A miden 9x9
+        // 6. Colocar la plantilla centrada. Los NBT de la categoría A miden 9x9
         //    y se entierran seis bloques bajo el origen.
         int entierro = 6;
         StructureTemplateManager administradorPlantillas = mundo.getLevel().getStructureManager();

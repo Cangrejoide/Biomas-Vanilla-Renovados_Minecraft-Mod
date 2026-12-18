@@ -34,13 +34,13 @@ public class YoungMangroveTreesA1Feature extends Feature<NoneFeatureConfiguratio
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // Comun: hasta 1 bloque de agua.
+        // Común: rechaza agua arriba.
         boolean agua1 = mundo.getBlockState(posicionOrigen.offset(0, 1, 0)).is(Blocks.WATER);
         if (agua1) {
             return false;
         }
 
-        // Suelo: cuadrado de ancho - 4 (permite que el fondo este 1 bloque mas abajo).
+        // Suelo: cuadrado de ancho - 4 (permite que el fondo esté 1 bloque más abajo).
         if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
             return false;
         }

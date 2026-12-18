@@ -34,7 +34,7 @@ public class SubmergedMangroveTreesB1Feature extends Feature<NoneFeatureConfigur
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // Sumergido: 2 bloques de agua.
+        // Sumergido: 1 bloque de agua y aire arriba.
         boolean agua1 = mundo.getBlockState(posicionOrigen.offset(0, 1, 0)).is(Blocks.WATER);
         boolean agua2 = mundo.getBlockState(posicionOrigen.offset(0, 2, 0)).isAir();
         if (!agua1 || !agua2) {
@@ -44,7 +44,7 @@ public class SubmergedMangroveTreesB1Feature extends Feature<NoneFeatureConfigur
         if (!mundo.getBlockState(posicionOrigen.below()).is(BlockTags.DIRT)) {
             return false;
         }
-        // Suelo: cuadrado de ancho - 4 (permite que el fondo este 1 bloque mas abajo).
+        // Suelo: cuadrado de ancho - 4 (permite que el fondo esté 1 bloque más abajo).
         for (int sueloX = -2; sueloX <= 2; sueloX+=2) {
             for (int sueloZ = -2; sueloZ <= 2; sueloZ+=2) {
                 if (!mundo.getBlockState(posicionOrigen.offset(sueloX, -2, sueloZ)).is(BlockTags.DIRT)

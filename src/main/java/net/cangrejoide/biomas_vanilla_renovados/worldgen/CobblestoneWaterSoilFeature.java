@@ -14,10 +14,10 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 /**
- * Adoquin de la costa, cerca del agua.
+ * Adoquín de la costa, cerca del agua.
  *
- * Parche: reemplaza stone por adoquin (cobblestone / mossy_cobblestone). El agua se
- * chequea una sola vez en el origen (radio 2 horizontal + margen vertical, como el
+ * Parche: reemplaza stone por adoquín (cobblestone / mossy_cobblestone). El agua se
+ * comprueba una sola vez en el origen (radio 2 horizontal + margen vertical, como el
  * musgo). El bloque de arriba debe ser aire o agua.
  */
 public class CobblestoneWaterSoilFeature extends Feature<NoneFeatureConfiguration> {
@@ -48,7 +48,7 @@ public class CobblestoneWaterSoilFeature extends Feature<NoneFeatureConfiguratio
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // Agua cerca del origen: se chequea una sola vez para todo el parche.
+        // Agua cerca del origen: se comprueba una sola vez para todo el parche.
         boolean aguaCercaDelOrigen = false;
         for (int desplazamientoX = -2; desplazamientoX <= 2 && !aguaCercaDelOrigen; desplazamientoX++) {
             for (int desplazamientoZ = -2; desplazamientoZ <= 2 && !aguaCercaDelOrigen; desplazamientoZ++) {

@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
  * Suelo rocoso (costa rocosa y picos rocosos).
  *
  * Parche con una sola pasada: reemplaza stone por rocas variadas y agrupa las
- * colocaciones (despues de los primeros 16 intentosPorParche solo coloca si hay una roca
+ * colocaciones (después de los primeros 16 intentosPorParche solo coloca si hay una roca
  * igual cerca). La grava solo se coloca con aire arriba.
  */
 public class RockySoilFeature extends Feature<NoneFeatureConfiguration> {
@@ -45,7 +45,7 @@ public class RockySoilFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // La instancia de la costa rocosa respeta ademas su flag propio.
+        // La instancia de la costa rocosa respeta además su flag propio.
         if (this.costaRocosa && !BiomasVanillaRenovadosConfig.CONFIG.generationStonyShoreStonySoils.get()) {
             return false;
         }

@@ -19,18 +19,18 @@ import java.util.Optional;
 
 /**
  * Crecimiento de brotes de abedul.
- * Un brote da A o B; un patron 2x2 da la categoria grande C.
+ * Un brote da A o B; un patrón 2x2 da la categoría grande C.
  *
- * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py:
- *   A -> suelo 1x1 y=-1 | tallo 0..3 | copa 4..16 r3 | colocacion 3
- *   B -> suelo 1x1 y=-1 | tallo 0..0 | base 1..2 r2 | copa 3..19 r4 | colocacion 4
- *   C -> suelo 1x1 y=-1 | tallo 0..0 | base 1..2 r1 | copa 3..21 r5 | colocacion 5
+ * Parámetros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py:
+ *   A -> suelo 1x1 y=-1 | tallo 0..3 | copa 4..16 r3 | colocación 3
+ *   B -> suelo 1x1 y=-1 | tallo 0..0 | base 1..2 r2 | copa 3..19 r4 | colocación 4
+ *   C -> suelo 1x1 y=-1 | tallo 0..0 | base 1..2 r1 | copa 3..21 r5 | colocación 5
  */
 public class SaplingsBirchTrees {
 
     public static boolean placeBirchTree(ServerLevel mundo, BlockPos posicionOrigen, RandomSource randomizador) {
 
-        // --- Patron 2x2 (categoria grande C) ---
+        // --- Patrón 2x2 (categoría grande C) ---
         boolean esGrande =
                 (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.BIRCH_SAPLING)
                         && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.BIRCH_SAPLING)
@@ -74,7 +74,7 @@ public class SaplingsBirchTrees {
             return false;
         }
 
-        // --- 2. Base / raices (solo B y C) ---
+        // --- 2. Base / raíces (solo B y C) ---
         if (baseYFin >= baseYIni) {
             for (int baseY = baseYIni; baseY <= baseYFin; baseY++) {
                 for (int baseX = -baseRadio; baseX <= baseRadio; baseX++) {
@@ -116,7 +116,7 @@ public class SaplingsBirchTrees {
             }
         }
 
-        // --- Remocion de brotes ---
+        // --- Remoción de brotes ---
         mundo.removeBlock(posicionOrigen, false);
         if (esGrande) {
             if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.BIRCH_SAPLING)
@@ -141,7 +141,7 @@ public class SaplingsBirchTrees {
             }
         }
 
-        // --- Colocacion del NBT ---
+        // --- Colocación del NBT ---
         String[] rotacion = {baseNbt + "1", baseNbt + "1_r1", baseNbt + "1_r2", baseNbt + "1_r3"};
         int variante = randomizador.nextInt(3);
         if (variante == 1) {

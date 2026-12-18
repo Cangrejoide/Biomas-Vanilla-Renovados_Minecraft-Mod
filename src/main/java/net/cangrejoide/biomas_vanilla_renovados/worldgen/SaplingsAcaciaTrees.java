@@ -18,9 +18,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Crecimiento de brotes de acacia. Solo tiene categorias A y B (no hay 2x2).
+ * Crecimiento de brotes de acacia. Solo tiene categorías A y B (no hay 2x2).
  *
- * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
+ * Parámetros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
  */
 public class SaplingsAcaciaTrees {
 
@@ -98,7 +98,7 @@ public class SaplingsAcaciaTrees {
             }
         }
 
-        // --- 2. Base / raices ---
+        // --- 2. Base / raíces ---
         for (int baseY = baseYIni; baseY <= baseYFin; baseY++) {
             if (baseCruz) {
                 for (CeldaSuelo celda : celdasCruz) {
@@ -144,10 +144,10 @@ public class SaplingsAcaciaTrees {
             }
         }
 
-        // --- Remocion del brote ---
+        // --- Remoción del brote ---
         mundo.removeBlock(posicionOrigen, false);
 
-        // --- Colocacion del NBT ---
+        // --- Colocación del NBT ---
         String[] rotacion = {baseNbt + "1", baseNbt + "1_r1", baseNbt + "1_r2", baseNbt + "1_r3"};
         int variante = randomizador.nextInt(3);
         if (variante == 1) {

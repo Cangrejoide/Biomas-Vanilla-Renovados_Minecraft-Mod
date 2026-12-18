@@ -24,14 +24,14 @@ import java.util.Optional;
 
 /**
  * Butte (meseta rocosa) enterrado en una ladera. Tiene dos variantes visuales:
- * la enraizada, con pasto arriba, y la montanosa, sin pasto.
+ * la enraizada, con pasto arriba, y la montañosa, sin pasto.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
+ * 1. Gate de configuración.
  * 2. Base apta en el centro.
- * 3. Al menos un lado con el terreno en caida.
- * 4. Suelo solido debajo de la base.
- * 5. Elegir variante (a1..a4) y rotacion.
+ * 3. Al menos un lado con el terreno en caída.
+ * 4. Suelo sólido debajo de la base.
+ * 5. Elegir variante (a1..a4) y rotación.
  * 6. Colocar la plantilla centrada y enterrada catorce bloques.
  */
 public class RockButteFeature extends Feature<NoneFeatureConfiguration> {
@@ -45,7 +45,7 @@ public class RockButteFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationButteRocks.get()) {
             return false;
         }
@@ -72,9 +72,9 @@ public class RockButteFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // 3. Pendiente: una linea de tres bloques por lado, una al nivel de la
-        //    base y otra cuatro bloques mas abajo. Basta con que un lado este
-        //    libre para que el butte quede apoyado en una caida y no en llano.
+        // 3. Pendiente: una línea de tres bloques por lado, una al nivel de la
+        //    base y otra cuatro bloques más abajo. Basta con que un lado esté
+        //    libre para que el butte quede apoyado en una caída y no en llano.
         boolean hayCaidaAlNorte = true;
         for (int desplazamientoX = -1; desplazamientoX <= 1; desplazamientoX++) {
             BlockPos posicionNivelBase = posicionOrigen.offset(desplazamientoX, -1, -5);
@@ -123,7 +123,7 @@ public class RockButteFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // 4. Suelo solido: la base no puede quedar colgada sobre aire o agua.
+        // 4. Suelo sólido: la base no puede quedar colgada sobre aire o agua.
         for (int desplazamientoX = -3; desplazamientoX <= 3; desplazamientoX++) {
             for (int desplazamientoZ = -3; desplazamientoZ <= 3; desplazamientoZ++) {
                 BlockPos posicionAbajo = posicionOrigen.offset(desplazamientoX, -11, desplazamientoZ);
@@ -135,7 +135,7 @@ public class RockButteFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // 5. Variante y rotacion.
+        // 5. Variante y rotación.
         String prefijo = "roca_butte_a";
         if (this.enraizada) {
             prefijo = "roca_butte_enraizada_a";
@@ -158,7 +158,7 @@ public class RockButteFeature extends Feature<NoneFeatureConfiguration> {
 
         // 6. Colocar la plantilla centrada. Los NBT miden 9x15x9 y se entierran
         //    catorce bloques bajo el origen: solo asoma la parte alta y el
-        //    flanco que da a la caida.
+        //    flanco que da a la caída.
         int colocacion = 4;
         int entierro = 14;
 

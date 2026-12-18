@@ -19,18 +19,18 @@ import java.util.Optional;
 
 /**
  * Crecimiento de brotes de roble.
- * Un brote da A o B; un patron 2x2 da la categoria grande C.
+ * Un brote da A o B; un patrón 2x2 da la categoría grande C.
  *
- * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py:
- *   A -> suelo 1x1 y=-1 | tallo 0..2 | copa 3..12 r4 | colocacion 4
- *   B -> suelo 1x1 y=-1 | tallo 0..2 | copa 3..15 r5 | colocacion 5
- *   C -> suelo cruz y=-1 | base cruz 0..2 | tallo 3..4 | copa 5..18 r6 | colocacion 6
+ * Parámetros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py:
+ *   A -> suelo 1x1 y=-1 | tallo 0..2 | copa 3..12 r4 | colocación 4
+ *   B -> suelo 1x1 y=-1 | tallo 0..2 | copa 3..15 r5 | colocación 5
+ *   C -> suelo cruz y=-1 | base cruz 0..2 | tallo 3..4 | copa 5..18 r6 | colocación 6
  */
 public class SaplingsOakTrees {
 
     public static boolean placeOakTree(ServerLevel mundo, BlockPos posicionOrigen, RandomSource randomizador) {
 
-        // --- Patron 2x2 (categoria grande C) ---
+        // --- Patrón 2x2 (categoría grande C) ---
         boolean esGrande =
                 (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.OAK_SAPLING)
                         && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.OAK_SAPLING)
@@ -49,7 +49,7 @@ public class SaplingsOakTrees {
         int colocacion;
 
         if (esGrande) {
-            // --- Categoria C ---
+            // --- Categoría C ---
             baseNbt = "roble_c";
             colocacion = 6;
 
@@ -100,7 +100,7 @@ public class SaplingsOakTrees {
                 }
             }
         } else if (randomizador.nextBoolean()) {
-            // --- Categoria A ---
+            // --- Categoría A ---
             baseNbt = "roble_a";
             colocacion = 4;
 
@@ -126,7 +126,7 @@ public class SaplingsOakTrees {
                 }
             }
         } else {
-            // --- Categoria B ---
+            // --- Categoría B ---
             baseNbt = "roble_b";
             colocacion = 5;
 
@@ -153,7 +153,7 @@ public class SaplingsOakTrees {
             }
         }
 
-        // --- Remocion de brotes ---
+        // --- Remoción de brotes ---
         mundo.removeBlock(posicionOrigen, false);
         if (esGrande) {
             if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.OAK_SAPLING)
@@ -178,7 +178,7 @@ public class SaplingsOakTrees {
             }
         }
 
-        // --- Colocacion del NBT ---
+        // --- Colocación del NBT ---
         String[] rotacion = {baseNbt + "1", baseNbt + "1_r1", baseNbt + "1_r2", baseNbt + "1_r3"};
         int variante = randomizador.nextInt(3);
         if (variante == 1) {

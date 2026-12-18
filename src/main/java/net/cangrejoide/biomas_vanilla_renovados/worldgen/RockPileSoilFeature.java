@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  *
  * Parche: sobre una roca natural (stone/andesite/granite/diorite/tuff), coloca la
  * misma especie en el aire de arriba si al menos 2 de los 4 vecinos horizontales de
- * la base son tambien de esa especie. No apila sobre adoquin ni grava.
+ * la base son también de esa especie. No apila sobre adoquín ni grava.
  */
 public class RockPileSoilFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -33,7 +33,7 @@ public class RockPileSoilFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // La instancia de la costa rocosa respeta ademas su flag propio.
+        // La instancia de la costa rocosa respeta además su flag propio.
         if (this.costaRocosa && !BiomasVanillaRenovadosConfig.CONFIG.generationStonyShoreRockPiles.get()) {
             return false;
         }

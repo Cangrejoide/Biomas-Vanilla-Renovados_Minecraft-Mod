@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
 import java.util.Optional;
 
 /**
- * Modificador de bioma data-driven para sobrescribir colores (jerarquia igual que los JSON
+ * Modificador de bioma data-driven para sobrescribir colores (jerarquía igual que los JSON
  * de biome vanilla, pero sin reemplazar el bioma completo).
  */
 public record BiomeColorModifier(

@@ -12,8 +12,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Tierra esteril de los montes ventosos. Mancha (radio 5) + parche.
- * Reemplaza grass_block por tierra esteril (coarse_dirt).
+ * Tierra estéril de los montes ventosos. Mancha (radio 5) + parche.
+ * Reemplaza grass_block por tierra estéril (coarse_dirt).
  */
 public class BarrenHillsSoilFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -61,7 +61,7 @@ public class BarrenHillsSoilFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // --- Parche disperso en circulo ---
+        // --- Parche disperso en círculo ---
         for (int intento = 0; intento < 16; intento++) {
             double angulo = randomizador.nextDouble() * Math.PI * 2.0;
             double distanciaDelIntento = Math.sqrt(randomizador.nextDouble()) * 6.0;

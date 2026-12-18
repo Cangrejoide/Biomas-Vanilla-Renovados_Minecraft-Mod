@@ -9,16 +9,16 @@ import net.minecraft.world.level.block.Blocks;
  * Mancha de podzol que aparece en la base de los abetos que crecen desde cuatro
  * brotes (2x2).
  *
- * NO es una Feature ni se registra ni se gatilla por config: se llama desde el
- * sapling. Imita el aspecto de las dos features que usa MCreator: una mancha
- * (blob) de radio 2..4 con borde difuminado mas un parche disperso en circulo.
+ * No es una Feature, no se registra y no depende de la config: se llama desde el
+ * sapling. Imita el aspecto de las dos features de MCreator: una mancha
+ * (blob) de radio 2..4 con borde difuminado más un parche disperso en círculo.
  * Solo reemplaza grass_block.
  */
 public class SprucePodzolPatch {
 
     public static void colocar(ServerLevel mundo, BlockPos posicionOrigen, RandomSource randomizador) {
 
-        // --- Mancha (blob): radio 2..4 con borde difuminado (mas circular) ---
+        // --- Mancha (blob): radio 2..4 con borde difuminado (más circular) ---
         int radioMancha = randomizador.nextInt(3) + 2;
         for (int desplazamientoX = -radioMancha; desplazamientoX <= radioMancha; desplazamientoX++) {
             for (int desplazamientoY = -radioMancha; desplazamientoY <= radioMancha; desplazamientoY++) {
@@ -45,7 +45,7 @@ public class SprucePodzolPatch {
             }
         }
 
-        // --- Parche disperso en circulo (no en cuadrado) ---
+        // --- Parche disperso en círculo (no en cuadrado) ---
         for (int intento = 0; intento < 16; intento++) {
             double angulo = randomizador.nextDouble() * Math.PI * 2.0;
             double distanciaDelIntento = Math.sqrt(randomizador.nextDouble()) * 6.0;

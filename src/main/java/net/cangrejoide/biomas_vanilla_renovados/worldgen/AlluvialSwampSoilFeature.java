@@ -14,11 +14,11 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 /**
- * Suelo aluvial del pantano. Parche que reemplaza tierra (dirt) y cesped (grass_block)
+ * Suelo aluvial del pantano. Parche que reemplaza tierra (dirt) y césped (grass_block)
  * por barro (mud) o musgo (moss_block), elegidos al azar con peso.
  *
- * El musgo solo se coloca si hay aire arriba; el barro no tiene condicion (por eso el
- * musgo queda en la superficie y el barro rellena tambien el subsuelo).
+ * El musgo solo se coloca si hay aire arriba; el barro no tiene condición (por eso el
+ * musgo queda en la superficie y el barro rellena también el subsuelo).
  */
 public class AlluvialSwampSoilFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -43,7 +43,7 @@ public class AlluvialSwampSoilFeature extends Feature<NoneFeatureConfiguration> 
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // Agua cerca del origen: se chequea una sola vez para todo el parche. Se mira
+        // Agua cerca del origen: se comprueba una sola vez para todo el parche. Se mira
         // una caja con margen vertical (el piso es irregular), no solo el Y del origen.
         boolean aguaCercaDelOrigen = false;
         for (int desplazamientoX = -2; desplazamientoX <= 2 && !aguaCercaDelOrigen; desplazamientoX++) {

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
 /**
  * Intercepta el crecimiento de brotes cuando generationVanillaSaplings = false
- * y coloca los arboles del mod en su lugar.
+ * y coloca los árboles del mod en su lugar.
  */
 @EventBusSubscriber(modid = BiomasVanillaRenovadosMod.MODID)
 public class SaplingGrowthHandler {

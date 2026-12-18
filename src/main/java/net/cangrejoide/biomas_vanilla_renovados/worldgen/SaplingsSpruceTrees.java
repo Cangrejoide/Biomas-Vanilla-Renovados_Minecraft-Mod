@@ -19,9 +19,9 @@ import java.util.Optional;
 
 /**
  * Crecimiento de brotes de abeto.
- * Un brote da A, B o C; un patron 2x2 da la categoria grande D o E.
+ * Un brote da A, B o C; un patrón 2x2 da la categoría grande D o E.
  *
- * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
+ * Parámetros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
  */
 public class SaplingsSpruceTrees {
 
@@ -35,7 +35,7 @@ public class SaplingsSpruceTrees {
                 new CeldaSuelo(1, 0)
         };
 
-        // --- Patron 2x2 (categoria grande D o E) ---
+        // --- Patrón 2x2 (categoría grande D o E) ---
         boolean esGrande =
                 (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.SPRUCE_SAPLING)
                         && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.SPRUCE_SAPLING)
@@ -142,7 +142,7 @@ public class SaplingsSpruceTrees {
             }
         }
 
-        // --- 2. Base / raices ---
+        // --- 2. Base / raíces ---
         if (baseYFin >= baseYIni) {
             for (int baseY = baseYIni; baseY <= baseYFin; baseY++) {
                 if (baseCruz) {
@@ -190,7 +190,7 @@ public class SaplingsSpruceTrees {
             }
         }
 
-        // --- Remocion de brotes ---
+        // --- Remoción de brotes ---
         mundo.removeBlock(posicionOrigen, false);
         if (esGrande) {
             if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.SPRUCE_SAPLING)
@@ -220,7 +220,7 @@ public class SaplingsSpruceTrees {
             SprucePodzolPatch.colocar(mundo, posicionOrigen.offset(0, -1, 0), randomizador);
         }
 
-        // --- Colocacion del NBT ---
+        // --- Colocación del NBT ---
         String[] rotacion = {baseNbt + "1", baseNbt + "1_r1", baseNbt + "1_r2", baseNbt + "1_r3"};
         int variante = randomizador.nextInt(3);
         if (variante == 1) {

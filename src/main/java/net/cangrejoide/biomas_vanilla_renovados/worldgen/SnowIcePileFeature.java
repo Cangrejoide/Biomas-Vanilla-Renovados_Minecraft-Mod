@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * Parche que reemplaza columnas de bloques de nieve por hielo comprimido.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
+ * 1. Gate de configuración.
  * 2. Intentos alrededor del origen: se busca un bloque de nieve.
  * 3. Se baja hasta el bloque de nieve que apoya sobre hielo comprimido.
  * 4. Se reemplaza esa columna de nieve por packed_ice, hacia arriba, hasta el primer
@@ -31,7 +31,7 @@ public class SnowIcePileFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationIcePiles.get()) {
             return false;
         }

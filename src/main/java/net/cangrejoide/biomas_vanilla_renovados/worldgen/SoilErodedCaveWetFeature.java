@@ -53,8 +53,8 @@ public class SoilErodedCaveWetFeature extends Feature<NoneFeatureConfiguration> 
 
             BlockPos posicionIntento = posicionOrigen.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
 
-            // No escribir en un vecino que ya tiene sus features aplicadas: ahi ya
-            // existen los tors y la erosion los picaria.
+            // No escribir en un vecino que ya tiene sus features aplicadas: ahí ya
+            // existen los tors y la erosión los picaría.
             int chunkIntentoX = SectionPos.blockToSectionCoord(posicionIntento.getX());
             int chunkIntentoZ = SectionPos.blockToSectionCoord(posicionIntento.getZ());
 
@@ -77,7 +77,7 @@ public class SoilErodedCaveWetFeature extends Feature<NoneFeatureConfiguration> 
                         || bloqueIntento.is(Blocks.GRANITE)) {
 
                     // Se conservan los offsets originales del port: piedra/andesita a +3
-                    // y diorita/granita a +1. No cambiar sin probar la generacion.
+                    // y diorita/granito a +1.
                     BlockPos posicionSur = posicionOrigen.offset(
                             desplazamientoX, desplazamientoY - 2, desplazamientoZ + 3);
                     BlockPos posicionSurCercana = posicionOrigen.offset(

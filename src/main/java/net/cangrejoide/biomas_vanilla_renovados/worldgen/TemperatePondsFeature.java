@@ -24,9 +24,9 @@ import java.util.Set;
  * Estanque templado procedural (sin NBT).
  *
  * El agua solo reemplaza tierra, musgo, rocas o grava, y cada celda necesita aire o
- * pasto/helecho arriba (el pasto/helecho se rompe). La semilla y cada candidato ademas
+ * pasto/helecho arriba (el pasto/helecho se rompe). La semilla y cada candidato además
  * tienen que estar contenidos por los 4 lados. El agua se coloca a medida que se acepta
- * cada celda; despues se hace la profundidad 2 y por ultimo se decora fondo y borde.
+ * cada celda; después se hace la profundidad 2 y por último se decora fondo y borde.
  */
 public class TemperatePondsFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -132,7 +132,7 @@ public class TemperatePondsFeature extends Feature<NoneFeatureConfiguration> {
                     continue;
                 }
 
-                // Contencion: los 4 vecinos no pueden ser aire ni planta.
+                // Contención: los 4 vecinos no pueden ser aire ni planta.
                 boolean contenido = true;
                 for (int vecino = 0; vecino < 4; vecino++) {
                     BlockState estadoVecino = mundo.getBlockState(candidato.offset(direccionesX[vecino], 0, direccionesZ[vecino]));
@@ -162,7 +162,7 @@ public class TemperatePondsFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // Profundidad 2: solo si el bloque de abajo tambien es reemplazable.
+        // Profundidad 2: solo si el bloque de abajo también es reemplazable.
         for (BlockPos posicionAgua : agua) {
             boolean interior = true;
             for (int ejeX = -1; ejeX <= 1; ejeX++) {
@@ -188,7 +188,7 @@ public class TemperatePondsFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // Fondo: siempre despues de colocar toda el agua.
+        // Fondo: siempre después de colocar toda el agua.
         for (BlockPos posicionAgua : agua) {
             int profundidad = 1;
             if (mundo.getBlockState(posicionAgua.below()).is(Blocks.WATER)) {

@@ -23,13 +23,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Roca costera de la categoria B.
+ * Roca costera de la categoría B.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
+ * 1. Gate de configuración.
  * 2. Toda la base (el ancho del NBT) tiene que ser roca.
  * 3. A dos bloques arriba del origen tiene que haber aire o agua.
- * 4. Elegir variante (b1..b4) y rotacion.
+ * 4. Elegir variante (b1..b4) y rotación.
  * 5. Colocar la plantilla centrada y enterrada tres bloques.
  */
 public class CoastalRockBFeature extends Feature<NoneFeatureConfiguration> {
@@ -40,7 +40,7 @@ public class CoastalRockBFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationStonyShoreCoastalRocks.get()) {
             return false;
         }
@@ -78,7 +78,7 @@ public class CoastalRockBFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // 4. Variante y rotacion.
+        // 4. Variante y rotación.
         String[] variantes = {
                 "roca_costera_b1",
                 "roca_costera_b2",
@@ -94,7 +94,7 @@ public class CoastalRockBFeature extends Feature<NoneFeatureConfiguration> {
         };
         String nbtElegido = rotaciones[randomizador.nextInt(rotaciones.length)];
 
-        // 5. Colocar la plantilla centrada. Los NBT de la categoria B miden 5x5
+        // 5. Colocar la plantilla centrada. Los NBT de la categoría B miden 5x5
         //    y se entierran tres bloques bajo el origen.
         StructureTemplateManager administradorPlantillas = mundo.getLevel().getStructureManager();
         ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);

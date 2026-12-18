@@ -23,15 +23,16 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Roca costera de la categoria A en biomas de oceano.
+ * Roca costera de la categoría A en biomas de océano.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
+ * 1. Gate de configuración.
  * 2. Base en el bloque debajo del origen.
- * 3. Agua arriba del centro y cuatro vecinos solidos.
- * 4. Espacio libre alrededor de la parte alta.
- * 5. Elegir variante (a1..a4) y rotacion.
- * 6. Colocar la plantilla centrada y enterrada tres bloques.
+ * 3. Agua arriba del centro.
+ * 4. Los cuatro vecinos de la base tienen que ser sólidos (no aire, no agua).
+ * 5. Espacio libre alrededor de la parte alta: 3x3 a y=+1.
+ * 6. Elegir variante (a1..a4) y rotación.
+ * 7. Colocar la plantilla centrada y enterrada tres bloques.
  */
 public class CoastalRockOceanAFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -41,7 +42,7 @@ public class CoastalRockOceanAFeature extends Feature<NoneFeatureConfiguration> 
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationCoastalRocks.get()) {
             return false;
         }
@@ -73,7 +74,7 @@ public class CoastalRockOceanAFeature extends Feature<NoneFeatureConfiguration> 
             return false;
         }
 
-        // 4. Los cuatro vecinos de la base tienen que ser solidos (no aire, no agua).
+        // 4. Los cuatro vecinos de la base tienen que ser sólidos (no aire, no agua).
         BlockPos posicionNorte = posicionBase.offset(0, 0, -1);
         BlockPos posicionSur = posicionBase.offset(0, 0, 1);
         BlockPos posicionEste = posicionBase.offset(1, 0, 0);
@@ -124,7 +125,7 @@ public class CoastalRockOceanAFeature extends Feature<NoneFeatureConfiguration> 
             }
         }
 
-        // 6. Variante y rotacion.
+        // 6. Variante y rotación.
         String[] variantes = {
                 "roca_costera_a1",
                 "roca_costera_a2",
@@ -140,7 +141,7 @@ public class CoastalRockOceanAFeature extends Feature<NoneFeatureConfiguration> 
         };
         String nbtElegido = rotaciones[randomizador.nextInt(rotaciones.length)];
 
-        // 7. Colocar la plantilla centrada. Los NBT de la categoria A miden 3x3
+        // 7. Colocar la plantilla centrada. Los NBT de la categoría A miden 3x3
         //    y se entierran tres bloques bajo el origen.
         StructureTemplateManager administradorPlantillas = mundo.getLevel().getStructureManager();
         ResourceLocation ubicacionNbt = ResourceLocation.fromNamespaceAndPath(BiomasVanillaRenovadosMod.MODID, nbtElegido);

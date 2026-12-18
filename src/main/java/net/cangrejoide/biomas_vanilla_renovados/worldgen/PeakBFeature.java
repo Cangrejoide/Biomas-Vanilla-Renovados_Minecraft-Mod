@@ -22,14 +22,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Pico de la categoria B (5 de ancho, entierro 8).
+ * Pico de la categoría B (5 de ancho, entierro 8).
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
+ * 1. Gate de configuración.
  * 2. Roca debajo del origen (o dos bloques abajo si hay nieve en el medio).
  * 3. Aire a dos bloques del origen en la huella de 3x3.
- * 4. Solido a tres bloques del origen y en el fondo del NBT.
- * 5. Elegir variante (b1..b4) y rotacion.
+ * 4. Sólido a tres bloques del origen y en el fondo del NBT.
+ * 5. Elegir variante (b1..b4) y rotación.
  * 6. Colocar centrado y enterrado.
  */
 public class PeakBFeature extends Feature<NoneFeatureConfiguration> {
@@ -40,7 +40,7 @@ public class PeakBFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationPeaks.get()) {
             return false;
         }
@@ -49,7 +49,7 @@ public class PeakBFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // 2. Roca debajo: directa, o un bloque mas abajo si hay nieve en el medio.
+        // 2. Roca debajo: directa, o un bloque más abajo si hay nieve en el medio.
         int entierro = 8;
         BlockState estadoRoca = mundo.getBlockState(posicionOrigen.offset(0, -1, 0));
 
@@ -72,7 +72,7 @@ public class PeakBFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // 4. Solido a tres bloques del origen y en el fondo del NBT.
+        // 4. Sólido a tres bloques del origen y en el fondo del NBT.
         for (int desplazamientoX = -1; desplazamientoX <= 1; desplazamientoX++) {
             for (int desplazamientoZ = -1; desplazamientoZ <= 1; desplazamientoZ++) {
                 if (mundo.getBlockState(posicionOrigen.offset(desplazamientoX, -3, desplazamientoZ)).isAir()) {
@@ -84,7 +84,7 @@ public class PeakBFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // 5. Variante y rotacion.
+        // 5. Variante y rotación.
         String[] variantes = {
                 "pico_b1",
                 "pico_b2",

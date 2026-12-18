@@ -28,12 +28,11 @@ import java.util.List;
  *
  * Solo existe la variante de cueva. El agua se coloca al fondo de un hueco
  * encerrado y desde cada columna de agua arranca una escalera propia de cuatro
- * escalones. La erosion es un paso aparte: se aplica al piso del hueco y a los
- * escalones, reemplazando solo una parte de los bloques y mezclando grava con
- * adoquin. El agua se coloca al final.
+ * escalones. La erosión es un paso aparte: un parche alrededor del hueco que
+ * reemplaza parte de los bloques por grava y adoquín. El agua se coloca al final.
  *
- * El trabajo esta separado en metodos: eleccion de la direccion, comprobaciones,
- * hueco, escalera, parche de piedra, erosion y agua.
+ * El trabajo está separado en métodos: elección de la dirección, comprobaciones,
+ * hueco, escalera, parche de piedra, erosión y agua.
  */
 public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -43,14 +42,14 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
     private static final int PROFUNDIDAD_MINIMA = 0;
     private static final int PROFUNDIDAD_MAXIMA = 2;
 
-    // Distancia a la que se mide la caida.
+    // Distancia a la que se mide la caída.
     private static final int DISTANCIA_CAIDA = 3;
 
-    // Escalera: cantidad maxima, largo, bajada y tope de avance por tramo.
+    // Escalera: cantidad máxima, largo, bajada y tope de avance por tramo.
     private static final int CANTIDAD_ESCALONES = 4;
     private static final int LARGO_ESCALON_MINIMO = 1;
     private static final int LARGO_ESCALON_MAXIMO = 2;
-    private static final int PROBABILIDAD_LARGO_MAYOR = 10; // 1 de cada 3 escalones
+    private static final int PROBABILIDAD_LARGO_MAYOR = 10; // 1 de cada 10 escalones
     private static final int BAJADA_ESCALON_MINIMA = 1;
     private static final int BAJADA_ESCALON_MAXIMA = 2;
     private static final int PROBABILIDAD_BAJADA_MAYOR = 10; // 1 de cada 10 escalones
@@ -61,7 +60,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
     private static final int ENTERRO_MINIMO = 2;
     private static final int ENTERRO_MAXIMO = 10;
 
-    // Desnivel minimo entre el hueco y el terreno de adelante.
+    // Desnivel mínimo entre el hueco y el terreno de adelante.
     private static final int CAIDA_MINIMA = 5;
 
     // Direcciones horizontales: +X, -X, +Z, -Z.
@@ -73,7 +72,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationWaterfalls.get()) {
             return false;
         }
@@ -82,8 +81,8 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // 2. El placed_feature deja el origen en la primera celda de aire, asi
-        //    que un bloque abajo esta la superficie solida.
+        // 2. El placed_feature deja el origen en la primera celda de aire, así
+        //    que un bloque abajo está la superficie sólida.
         BlockPos posicionSuperficie = posicionOrigen.offset(0, -1, 0);
         int alturaSuperficie = posicionSuperficie.getY();
 
@@ -94,12 +93,12 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // 4. Tiene que haber agua de rio u oceano cerca.
+        // 4. Tiene que haber agua de río u océano cerca.
         if (!hayAguaCerca(mundo, posicionOrigen)) {
             return false;
         }
 
-        // 5. Direccion: la de mayor caida desde la superficie.
+        // 5. Dirección: la de mayor caída desde la superficie.
         int mejorDireccion = elegirDireccion(mundo, posicionOrigen, alturaSuperficie);
 
         if (mejorDireccion < 0) {
@@ -112,7 +111,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
         int ejeAnchoZ = direccionX;
 
         // 6. Forma del hueco: ancho en columnas y profundidad horizontal de cada
-        //    una (cuantos bloques entra hacia adentro del acantilado).
+        //    una (cuántos bloques entra hacia adentro del acantilado).
         int anchoHueco = ANCHO_MINIMO + randomizador.nextInt(ANCHO_MAXIMO - ANCHO_MINIMO + 1);
         List<Integer> profundidades = new ArrayList<>();
 
@@ -130,18 +129,18 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                 direccionZ
         );
 
-        // 7. Altura: la primera que tenga caida, frente abierto y hueco encerrado.
+        // 7. Altura: la primera que tenga caída, frente abierto y hueco encerrado.
         int alturaHueco = elegirAlturaHueco(mundo, alturaSuperficie, datosHueco);
 
         if (alturaHueco < 0) {
             return false;
         }
 
-        // 8. Construccion, en orden: hueco, escalera, parche de piedra, erosion y agua.
+        // 8. Construcción, en orden: hueco, escalera, parche de piedra, erosión y agua.
         tallarHueco(mundo, alturaHueco, datosHueco);
         construirEscalera(mundo, randomizador, alturaHueco, datosHueco);
 
-        // El parche de piedra va antes de la erosion.
+        // El parche de piedra va antes de la erosión.
         colocarParcheDePiedra(mundo, randomizador, alturaHueco, datosHueco);
         erosionarCascada(mundo, randomizador, alturaHueco, datosHueco);
         colocarAgua(mundo, alturaHueco, datosHueco);
@@ -150,7 +149,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     /**
-     * Busca agua de rio u oceano en un grid de radio 16 con paso 4.
+     * Busca agua de río u océano en un grid de radio 16 con paso 4.
      */
     private boolean hayAguaCerca(WorldGenLevel mundo, BlockPos posicionOrigen) {
         // Grid cuadrado de radio 16, muestreado cada 4 bloques.
@@ -175,7 +174,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                         QuartPos.fromBlock(posicionMuestra.getZ())
                 );
 
-                // ... y el bioma tiene que ser de rio u oceano.
+                // ... y el bioma tiene que ser de río u océano.
                 if (bioma.is(BiomeTags.IS_RIVER) || bioma.is(BiomeTags.IS_OCEAN)) {
                     return true;
                 }
@@ -186,10 +185,10 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     /**
-     * Elige la direccion con mayor caida desde la superficie a DISTANCIA_CAIDA
+     * Elige la dirección con mayor caída desde la superficie a DISTANCIA_CAIDA
      * bloques.
      *
-     * @return el indice en DIRECCIONES, o -1 si no hay ninguna con desnivel.
+     * @return el índice en DIRECCIONES, o -1 si no hay ninguna con desnivel.
      */
     private int elegirDireccion(WorldGenLevel mundo, BlockPos posicionOrigen, int alturaSuperficie) {
         int mejorCaida = 0;
@@ -199,7 +198,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
             int direccionX = DIRECCIONES[indiceDireccion][0];
             int direccionZ = DIRECCIONES[indiceDireccion][1];
 
-            // Superficie a 3 bloques en esta direccion (primer aire - 1 = bloque solido).
+            // Superficie a 3 bloques en esta dirección (primer aire - 1 = bloque sólido).
             BlockPos posicionFrente = posicionOrigen.offset(
                     direccionX * DISTANCIA_CAIDA, 0, direccionZ * DISTANCIA_CAIDA);
             int alturaFrente = mundo.getHeight(
@@ -209,7 +208,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
             ) - 1;
             int caida = alturaSuperficie - alturaFrente;
 
-            // Cuanto mas baja esta la superficie del frente, mas caida hay.
+            // Cuanto más baja está la superficie del frente, más caída hay.
             if (caida > mejorCaida) {
                 mejorCaida = caida;
                 mejorDireccion = indiceDireccion;
@@ -221,7 +220,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
 
     /**
      * Busca la primera altura de hueco, de ENTERRO_MINIMO a ENTERRO_MAXIMO, que
-     * tenga caida suficiente, el frente abierto y el hueco encerrado.
+     * tenga caída suficiente, el frente abierto y el hueco encerrado.
      *
      * @return la altura del hueco, o -1 si ninguna sirve.
      */
@@ -230,7 +229,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
         int direccionX = datosHueco.direccionX();
         int direccionZ = datosHueco.direccionZ();
 
-        // La direccion ya esta fija, asi que la altura del frente no cambia con el
+        // La dirección ya está fija, así que la altura del frente no cambia con el
         // enterrado: se calcula una sola vez.
         BlockPos posicionFrente = posicionOrigen.offset(
                 direccionX * DISTANCIA_CAIDA, 0, direccionZ * DISTANCIA_CAIDA);
@@ -241,7 +240,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
         ) - 1;
 
         for (int enterrado = ENTERRO_MINIMO; enterrado <= ENTERRO_MAXIMO; enterrado++) {
-            // Cuanto mas se entierra, menos caida queda respecto del frente.
+            // Cuanto más se entierra, menos caída queda respecto del frente.
             int alturaHueco = alturaSuperficie - enterrado;
             int caida = alturaHueco - alturaFrente;
 
@@ -294,7 +293,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
 
     /**
      * El hueco tiene que quedar encerrado: techo, piso, fondo y paredes laterales
-     * solidos. Solo queda abierta la salida hacia el rio/oceano.
+     * sólidos. Solo queda abierta la salida hacia el río/océano.
      */
     private boolean comprobarEncierro(WorldGenLevel mundo, int alturaHueco, DatosHueco datosHueco) {
         BlockPos posicionOrigen = datosHueco.posicionOrigen();
@@ -305,8 +304,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
         int direccionX = datosHueco.direccionX();
         int direccionZ = datosHueco.direccionZ();
 
-        // Cuantos bloques solidos se exigen arriba del agua. Si se genera poco,
-        // bajarlo a 1.
+        // Cantidad de bloques sólidos exigidos arriba del agua.
         int bloquesDeTecho = 2;
 
         // Techo, piso, fondo y paredes laterales de cada columna del hueco.
@@ -320,7 +318,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                     -direccionX * desplazamientoFondo, 0, -direccionZ * desplazamientoFondo);
 
             // El agua se coloca en la celda de profundidad: su techo y su piso
-            // tambien tienen que estar cerrados.
+            // también tienen que estar cerrados.
             BlockPos posicionAgua = posicionColumna.offset(
                     -direccionX * profundidad, 0, -direccionZ * profundidad);
 
@@ -382,7 +380,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
         int direccionX = datosHueco.direccionX();
         int direccionZ = datosHueco.direccionZ();
 
-        // Se talla desde la boca (paso 0) hacia atras; cada columna con su profundidad.
+        // Se talla desde la boca (paso 0) hacia atrás; cada columna con su profundidad.
         for (int columna = 0; columna < anchoHueco; columna++) {
             int desplazamiento = columna - anchoHueco / 2;
             int profundidad = profundidades.get(columna);
@@ -423,15 +421,15 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                     -direccionX * profundidad, 0, -direccionZ * profundidad);
 
             // El agua queda en el fondo del hueco. La escalera arranca dos bloques
-            // adelante del agua y el primer escalon se forma abajo.
+            // adelante del agua y el primer escalón se forma abajo.
             BlockPos posicionEscalon = posicionAgua.offset(
                     direccionX * DISTANCIA_INICIO_ESCALON, 0, direccionZ * DISTANCIA_INICIO_ESCALON);
 
-            // Como maximo CANTIDAD_ESCALONES escalones. La bajada la controlan
+            // Como máximo CANTIDAD_ESCALONES escalones. La bajada la controlan
             // BAJADA_ESCALON_MINIMA y BAJADA_ESCALON_MAXIMA.
             for (int numeroEscalon = 0; numeroEscalon < CANTIDAD_ESCALONES; numeroEscalon++) {
-                // Largo normal = minimo. Con la probabilidad indicada es mas largo,
-                // eligiendo entre los valores mayores al minimo.
+                // Largo normal = mínimo. Con la probabilidad indicada es más largo,
+                // eligiendo entre los valores mayores al mínimo.
                 int largoEscalon = LARGO_ESCALON_MINIMO;
                 int opcionesExtraLargo = LARGO_ESCALON_MAXIMO - LARGO_ESCALON_MINIMO;
 
@@ -439,8 +437,8 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                     largoEscalon = LARGO_ESCALON_MINIMO + 1 + randomizador.nextInt(opcionesExtraLargo);
                 }
 
-                // Bajada normal = minima. Con la probabilidad indicada baja mas,
-                // eligiendo entre los valores mayores al minimo.
+                // Bajada normal = mínima. Con la probabilidad indicada baja más,
+                // eligiendo entre los valores mayores al mínimo.
                 int bajadaEscalon = BAJADA_ESCALON_MINIMA;
                 int opcionesExtra = BAJADA_ESCALON_MAXIMA - BAJADA_ESCALON_MINIMA;
 
@@ -448,7 +446,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                     bajadaEscalon = BAJADA_ESCALON_MINIMA + 1 + randomizador.nextInt(opcionesExtra);
                 }
 
-                // Antes de bajar se revisa la columna donde caeria el escalon: si
+                // Antes de bajar se revisa la columna donde caería el escalón: si
                 // hay agua en alguno de los niveles de la bajada, no se baja.
                 int desplazamientoBajada = largoEscalon - 1;
                 BlockPos posicionBajada = posicionEscalon.offset(
@@ -476,7 +474,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                 boolean encontroAgua = false;
 
                 // Se excava al mismo nivel hasta encontrar aire o llegar al tope.
-                // Si la bajada supera el minimo, tambien se quitan los bloques
+                // Si la bajada supera el mínimo, también se quitan los bloques
                 // intermedios de todo el tramo para que el paso quede bien.
                 while (true) {
                     BlockState estadoEscalon = mundo.getBlockState(posicionEscalon);
@@ -500,7 +498,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
 
                     mundo.setBlock(posicionEscalon, Blocks.AIR.defaultBlockState(), 3);
 
-                    // Los bloques intermedios de la bajada tambien se quitan.
+                    // Los bloques intermedios de la bajada también se quitan.
                     for (int alturaIntermedia = 1; alturaIntermedia < bajadaEscalon; alturaIntermedia++) {
                         BlockPos posicionIntermedia = posicionEscalon.offset(0, alturaIntermedia, 0);
                         BlockState estadoIntermedio = mundo.getBlockState(posicionIntermedia);
@@ -523,23 +521,23 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                     posicionEscalon = posicionEscalon.offset(direccionX, 0, direccionZ);
                 }
 
-                // Si encontro agua, termina la escalera de esta columna.
+                // Si encontró agua, termina la escalera de esta columna.
                 if (encontroAgua) {
                     break;
                 }
 
-                // Si no encontro aire dentro del tope, termina la escalera.
+                // Si no encontró aire dentro del tope, termina la escalera.
                 if (!encontroAire) {
                     break;
                 }
 
-                // Si el tramo se corto antes del largo del escalon, no hay lugar
+                // Si el tramo se corto antes del largo del escalón, no hay lugar
                 // para la bajada y termina la escalera de esta columna.
                 if (columnasExcavadas < largoEscalon) {
                     break;
                 }
 
-                // El escalon siguiente arranca en la columna donde toca la bajada.
+                // El escalón siguiente arranca en la columna donde toca la bajada.
                 int retroceso = columnasExcavadas - largoEscalon + 1;
                 posicionEscalon = posicionEscalon.offset(
                         -direccionX * retroceso, 0, -direccionZ * retroceso);
@@ -550,8 +548,9 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
     /**
      * Parche de piedra alrededor de la cascada: reemplaza dirt por stone cuando
      * alguna de las seis caras del bloque es roca. Usa un XZ aleatorio desde la
-     * altura del hueco, como cualquier otro parche. La altura del intento no puede
-     * pasar de alturaHueco + 4; si pasa, se vuelve a sortear sin gastar un intento.
+     * altura del hueco, como cualquier otro parche. La altura máxima del intento
+     * se sortea entre alturaHueco + 2 y alturaHueco + 5; si el intento la supera,
+     * se vuelve a sortear sin gastar un intento.
      */
     private void colocarParcheDePiedra(WorldGenLevel mundo, RandomSource randomizador, int alturaHueco, DatosHueco datosHueco) {
         BlockPos posicionOrigen = datosHueco.posicionOrigen();
@@ -570,8 +569,8 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
 
             BlockPos posicionIntento = posicionBase.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
 
-            // La altura no puede pasar de alturaHueco + 4: si pasa, se vuelve a
-            // sortear sin gastar un intento.
+            // La altura no puede superar la altura máxima sorteada (alturaHueco + 2..5):
+            // si pasa, se vuelve a sortear sin gastar un intento.
             while (posicionIntento.getY() > alturaMaximaIntento) {
                 desplazamientoY = randomizador.nextInt(alcanceVertical) - randomizador.nextInt(alcanceVertical);
                 posicionIntento = posicionBase.offset(desplazamientoX, desplazamientoY, desplazamientoZ);
@@ -599,8 +598,9 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     /**
-     * Erosion de la cascada: un parche universal que reemplaza dirt por grava y
-     * roca por grava/adoquin, solo si el bloque de arriba es aire.
+     * Erosión de la cascada: un parche universal que reemplaza tierra con roca
+     * debajo, o roca expuesta (con tierra o aire arriba), por adoquín musgoso,
+     * grava o adoquín.
      */
     private void erosionarCascada(WorldGenLevel mundo, RandomSource randomizador, int alturaHueco, DatosHueco datosHueco) {
         BlockPos posicionOrigen = datosHueco.posicionOrigen();
@@ -639,7 +639,7 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
                     && (estadoArribaIntento.is(BlockTags.DIRT) || estadoArribaIntento.isAir());
 
             if (dirtConRocaAbajo || rocaExpuesta) {
-                // 1 de cada 5 veces sale adoquin musgoso.
+                // 1 de cada 5 veces sale adoquín musgoso.
                 int tirada = randomizador.nextInt(5);
                 BlockState bloqueErosion;
 
@@ -704,15 +704,15 @@ public class CascadeFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     /**
-     * Bloques de mineral (tag comun c:ores).
+     * Bloques de mineral (tag común c:ores).
      */
     private boolean esMineral(BlockState estado) {
         return estado.is(Tags.Blocks.ORES);
     }
 
     /**
-     * Geometria del hueco: origen, ancho, profundidad de cada columna y ejes.
-     * La altura se elige despues y se pasa aparte.
+     * Geometría del hueco: origen, ancho, profundidad de cada columna y ejes.
+     * La altura se elige después y se pasa aparte.
      */
     private record DatosHueco(
             BlockPos posicionOrigen,

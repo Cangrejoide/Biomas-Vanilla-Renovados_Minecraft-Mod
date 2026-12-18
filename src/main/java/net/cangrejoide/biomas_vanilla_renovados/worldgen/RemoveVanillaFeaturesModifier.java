@@ -45,7 +45,7 @@ public record RemoveVanillaFeaturesModifier(
         }
 
         if (phase == Phase.REMOVE && this.biomes.contains(biome)) {
-            // Cero lag: Va directo a la capa que le indica el JSON (this.step)
+            // Va directo a la capa que le indica el JSON (this.step)
             builder.getGenerationSettings().getFeatures(this.step).removeIf(this.features::contains);
         }
     }

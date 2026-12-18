@@ -23,13 +23,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Afloramiento rocoso que, segun la probabilidad, tambien genera una roca tor
- * encima. En MCreator eran dos features separadas; aca la tor se apoya sobre el
+ * Afloramiento rocoso que, según la probabilidad, también genera una roca tor
+ * encima. En MCreator eran dos features separadas; aquí la tor se apoya sobre el
  * afloramiento que acabamos de colocar.
  *
  * Mapa del flujo:
  * 1. Gate de afloramientos.
- * 2. Base en cruz y suelo solido debajo.
+ * 2. Base en cruz y suelo sólido debajo.
  * 3. Colocar el afloramiento.
  * 4. Si corresponde, revisar espacio y colocar una tor normal o musgosa.
  */
@@ -78,7 +78,7 @@ public class RockOutcropTorFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // Suelo solido debajo: 5x5 a y=-4.
+        // Suelo sólido debajo: 5x5 a y=-4.
         for (int desplazamientoX = -2; desplazamientoX <= 2; desplazamientoX++) {
             for (int desplazamientoZ = -2; desplazamientoZ <= 2; desplazamientoZ++) {
                 BlockPos posicionAbajo = posicionOrigen.offset(desplazamientoX, -4, desplazamientoZ);

@@ -14,8 +14,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 /**
- * Tierra esteril de la sabana ventosa. Mancha (radio 7) + parche.
- * Reemplaza grass_block por tierra esteril (coarse_dirt / packed_mud).
+ * Tierra estéril de la sabana ventosa. Mancha (radio 7) + parche.
+ * Reemplaza grass_block por tierra estéril (coarse_dirt / packed_mud).
  */
 public class BarrenWindsweptSavannaSoilFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -71,7 +71,7 @@ public class BarrenWindsweptSavannaSoilFeature extends Feature<NoneFeatureConfig
             }
         }
 
-        // --- Parche disperso en circulo ---
+        // --- Parche disperso en círculo ---
         for (int intento = 0; intento < 16; intento++) {
             double angulo = randomizador.nextDouble() * Math.PI * 2.0;
             double distanciaDelIntento = Math.sqrt(randomizador.nextDouble()) * 6.0;

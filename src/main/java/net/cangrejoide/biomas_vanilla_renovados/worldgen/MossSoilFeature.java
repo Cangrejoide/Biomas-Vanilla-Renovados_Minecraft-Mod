@@ -16,13 +16,13 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * Musgo y alfombras de musgo en suelos cerca del agua.
  *
  * Primero coloca bloques de musgo (reemplazando rocas, adoquines y grass_block)
- * y despues alfombras sobre cualquier bloque que las sostenga, incluido el musgo
- * recien colocado. Las dos pasadas son independientes: la alfombra no necesita
+ * y después alfombras sobre cualquier bloque que las sostenga, incluido el musgo
+ * recién colocado. Las dos pasadas son independientes: la alfombra no necesita
  * que la primera haya colocado algo.
  *
  * Mapa del flujo:
- * 1. Gate de configuracion.
- * 2. Agua cerca del origen (se chequea una sola vez).
+ * 1. Gate de configuración.
+ * 2. Agua cerca del origen (se comprueba una sola vez).
  * 3. Pasada de bloques de musgo.
  * 4. Pasada de alfombras de musgo.
  */
@@ -37,12 +37,12 @@ public class MossSoilFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        // 1. Gate de configuracion.
+        // 1. Gate de configuración.
         if (!BiomasVanillaRenovadosConfig.CONFIG.generationDirtSoils.get()) {
             return false;
         }
 
-        // La instancia de la costa rocosa respeta ademas su flag propio.
+        // La instancia de la costa rocosa respeta además su flag propio.
         if (this.costaRocosa && !BiomasVanillaRenovadosConfig.CONFIG.generationStonyShoreDirtSoils.get()) {
             return false;
         }
@@ -51,7 +51,7 @@ public class MossSoilFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos posicionOrigen = context.origin();
         RandomSource randomizador = context.random();
 
-        // 2. Agua cerca del origen: se chequea una sola vez para todo el parche.
+        // 2. Agua cerca del origen: se comprueba una sola vez para todo el parche.
         boolean aguaCercaDelOrigen = false;
         for (int desplazamientoX = -2; desplazamientoX <= 2 && !aguaCercaDelOrigen; desplazamientoX++) {
             for (int desplazamientoZ = -2; desplazamientoZ <= 2 && !aguaCercaDelOrigen; desplazamientoZ++) {

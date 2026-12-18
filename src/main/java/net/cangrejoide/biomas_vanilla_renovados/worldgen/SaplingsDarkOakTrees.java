@@ -18,10 +18,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 /**
- * Crecimiento de brotes de roble oscuro. Un brote da la categoria A; un patron
- * 2x2 (cuatro brotes) da la categoria B.
+ * Crecimiento de brotes de roble oscuro. Un brote da la categoría A; un patrón
+ * 2x2 (cuatro brotes) da la categoría B.
  *
- * Parametros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
+ * Parámetros verificados en el NBT con nbt_tools/generar_chequeos_saplings.py.
  */
 public class SaplingsDarkOakTrees {
 
@@ -35,7 +35,7 @@ public class SaplingsDarkOakTrees {
                 new CeldaSuelo(1, 0)
         };
 
-        // --- Patron 2x2 (cuatro brotes) ---
+        // --- Patrón 2x2 (cuatro brotes) ---
         boolean esGrande =
                 (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.DARK_OAK_SAPLING)
                         && mundo.getBlockState(posicionOrigen.offset(1, 0, 0)).is(Blocks.DARK_OAK_SAPLING)
@@ -98,7 +98,7 @@ public class SaplingsDarkOakTrees {
             }
         }
 
-        // --- 2. Base / raices (cuadrado r2) ---
+        // --- 2. Base / raíces (cuadrado r2) ---
         for (int baseY = 0; baseY <= baseYFin; baseY++) {
             for (int baseX = -2; baseX <= 2; baseX++) {
                 for (int baseZ = -2; baseZ <= 2; baseZ++) {
@@ -128,7 +128,7 @@ public class SaplingsDarkOakTrees {
 
 
 
-        // --- Remocion de brotes ---
+        // --- Remoción de brotes ---
         mundo.removeBlock(posicionOrigen, false);
         if (esGrande) {
             if (mundo.getBlockState(posicionOrigen.offset(0, 0, 1)).is(Blocks.DARK_OAK_SAPLING)
@@ -153,7 +153,7 @@ public class SaplingsDarkOakTrees {
             }
         }
 
-        // --- Colocacion del NBT ---
+        // --- Colocación del NBT ---
         String[] rotacion = {baseNbt + "1", baseNbt + "1_r1", baseNbt + "1_r2", baseNbt + "1_r3"};
         int variante = randomizador.nextInt(3);
         if (variante == 1) {
