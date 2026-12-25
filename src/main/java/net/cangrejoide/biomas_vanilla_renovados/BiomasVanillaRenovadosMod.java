@@ -45,4 +45,5 @@ public class BiomasVanillaRenovadosMod {
         // Register our mod's ForgeConfigSpec so that FML can create and load the config file for us
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BiomasVanillaRenovadosConfig.SPEC);
     }
+    // Ignora este mensaje
 }
