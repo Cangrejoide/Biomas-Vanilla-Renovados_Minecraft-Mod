@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "flower_forest",
+  "features": "biomas_vanilla_renovados:flower_forest_oak_tree_honeycomb",
+  "step": "vegetal_decoration"
+}

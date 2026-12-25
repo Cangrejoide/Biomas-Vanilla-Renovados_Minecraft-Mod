@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "river",
+  "features": "biomas_vanilla_renovados:river_young_oak_trees_a1",
+  "step": "vegetal_decoration"
+}

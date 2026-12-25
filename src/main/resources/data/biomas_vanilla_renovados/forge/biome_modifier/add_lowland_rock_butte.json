@@ -1,0 +1,26 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "birch_forest",
+    "dark_forest",
+    "flower_forest",
+    "forest",
+    "frozen_river",
+    "jungle",
+    "old_growth_birch_forest",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "plains",
+    "river",
+    "savanna",
+    "snowy_plains",
+    "snowy_taiga",
+    "sparse_jungle",
+    "sunflower_plains",
+    "swamp",
+    "taiga"
+  ],
+  "features": "biomas_vanilla_renovados:lowland_rock_butte",
+  "step": "underground_decoration"
+}

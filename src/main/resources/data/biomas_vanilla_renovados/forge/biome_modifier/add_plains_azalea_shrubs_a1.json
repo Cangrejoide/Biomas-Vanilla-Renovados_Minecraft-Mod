@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "sunflower_plains",
+    "flower_forest"
+  ],
+  "features": "biomas_vanilla_renovados:plains_azalea_shrubs_a1",
+  "step": "vegetal_decoration"
+}

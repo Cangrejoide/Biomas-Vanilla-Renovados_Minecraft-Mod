@@ -1,0 +1,22 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "beach",
+    "birch_forest",
+    "dark_forest",
+    "deep_ocean",
+    "flower_forest",
+    "forest",
+    "meadow",
+    "ocean",
+    "old_growth_birch_forest",
+    "plains",
+    "river",
+    "savanna",
+    "savanna_plateau",
+    "sunflower_plains",
+    "windswept_savanna"
+  ],
+  "features": "biomas_vanilla_renovados:water_eroded_temperate_soil",
+  "step": "fluid_springs"
+}

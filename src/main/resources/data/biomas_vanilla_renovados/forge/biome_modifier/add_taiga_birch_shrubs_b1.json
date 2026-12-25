@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "snowy_taiga",
+    "taiga",
+    "frozen_river"
+  ],
+  "features": "biomas_vanilla_renovados:taiga_birch_shrubs_b1",
+  "step": "vegetal_decoration"
+}

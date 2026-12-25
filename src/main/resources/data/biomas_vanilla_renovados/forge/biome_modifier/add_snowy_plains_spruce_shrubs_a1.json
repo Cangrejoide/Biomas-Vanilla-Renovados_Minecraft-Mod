@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "snowy_plains",
+  "features": "biomas_vanilla_renovados:snowy_plains_spruce_shrubs_a1",
+  "step": "vegetal_decoration"
+}

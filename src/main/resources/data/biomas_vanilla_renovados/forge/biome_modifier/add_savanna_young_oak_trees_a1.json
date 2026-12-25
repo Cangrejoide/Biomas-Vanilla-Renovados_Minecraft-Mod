@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "savanna",
+    "savanna_plateau"
+  ],
+  "features": "biomas_vanilla_renovados:savanna_young_oak_trees_a1",
+  "step": "vegetal_decoration"
+}

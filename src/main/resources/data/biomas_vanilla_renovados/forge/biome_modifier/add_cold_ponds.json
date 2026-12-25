@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "taiga",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "snowy_taiga",
+    "snowy_plains"
+  ],
+  "features": "biomas_vanilla_renovados:cold_ponds",
+  "step": "fluid_springs"
+}

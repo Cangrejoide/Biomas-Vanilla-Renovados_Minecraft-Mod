@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "stony_shore",
+  "features": "biomas_vanilla_renovados:stony_shore_moss_soil",
+  "step": "vegetal_decoration"
+}

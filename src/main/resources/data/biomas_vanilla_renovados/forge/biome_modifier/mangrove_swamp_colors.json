@@ -1,0 +1,7 @@
+{
+  "type": "biomas_vanilla_renovados:biome_color",
+  "biomes": "minecraft:mangrove_swamp",
+  "grass_color": 10340415,
+  "foliage_color": 10340415,
+  "grass_color_modifier": "none"
+}

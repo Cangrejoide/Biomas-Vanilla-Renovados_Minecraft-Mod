@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "lukewarm_ocean",
+    "warm_ocean",
+    "deep_lukewarm_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:warm_ocean_young_oak_trees_a1",
+  "step": "vegetal_decoration"
+}

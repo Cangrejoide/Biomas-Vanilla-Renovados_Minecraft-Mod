@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "meadow",
+  "features": "biomas_vanilla_renovados:meadow_young_birch_trees_a1",
+  "step": "vegetal_decoration"
+}

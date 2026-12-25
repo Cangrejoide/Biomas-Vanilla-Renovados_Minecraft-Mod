@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "snowy_plains",
+    "sunflower_plains"
+  ],
+  "features": "biomas_vanilla_renovados:lowland_rock_outcrop",
+  "step": "fluid_springs"
+}

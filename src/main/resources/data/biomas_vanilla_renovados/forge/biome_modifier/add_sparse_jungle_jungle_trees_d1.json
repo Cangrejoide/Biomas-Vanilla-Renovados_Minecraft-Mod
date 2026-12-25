@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "sparse_jungle",
+  "features": "biomas_vanilla_renovados:sparse_jungle_jungle_trees_d1",
+  "step": "vegetal_decoration"
+}

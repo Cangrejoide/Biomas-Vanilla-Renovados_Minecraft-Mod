@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "jagged_peaks",
+  "features": "biomas_vanilla_renovados:jagged_peaks_peak_b",
+  "step": "fluid_springs"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "forest",
+    "flower_forest",
+    "birch_forest",
+    "old_growth_birch_forest",
+    "dark_forest",
+    "cherry_grove"
+  ],
+  "features": "biomas_vanilla_renovados:temperate_ponds_forests",
+  "step": "fluid_springs"
+}

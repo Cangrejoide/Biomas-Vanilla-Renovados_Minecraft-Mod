@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "stony_shore",
+  "features": "biomas_vanilla_renovados:stony_shore_soil",
+  "step": "underground_decoration"
+}

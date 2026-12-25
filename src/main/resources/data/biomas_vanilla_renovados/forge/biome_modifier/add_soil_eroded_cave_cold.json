@@ -1,0 +1,18 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "frozen_river",
+    "grove",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "snowy_beach",
+    "snowy_plains",
+    "snowy_taiga",
+    "taiga",
+    "windswept_forest",
+    "windswept_gravelly_hills",
+    "windswept_hills"
+  ],
+  "features": "biomas_vanilla_renovados:soil_eroded_cave_cold",
+  "step": "underground_decoration"
+}

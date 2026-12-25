@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "bamboo_jungle",
+    "deep_lukewarm_ocean",
+    "jungle",
+    "sparse_jungle",
+    "warm_ocean"
+  ],
+  "features": "biomas_vanilla_renovados:water_eroded_warm_soil",
+  "step": "fluid_springs"
+}

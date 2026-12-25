@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "jungle",
+    "old_growth_birch_forest",
+    "old_growth_pine_taiga",
+    "old_growth_spruce_taiga",
+    "taiga",
+    "snowy_taiga"
+  ],
+  "features": "biomas_vanilla_renovados:podzol_forests",
+  "step": "fluid_springs"
+}

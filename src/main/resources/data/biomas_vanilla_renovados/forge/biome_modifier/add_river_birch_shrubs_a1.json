@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "river",
+  "features": "biomas_vanilla_renovados:river_birch_shrubs_a1",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "stony_peaks",
+  "features": "biomas_vanilla_renovados:stony_peaks_peak_a",
+  "step": "fluid_springs"
+}

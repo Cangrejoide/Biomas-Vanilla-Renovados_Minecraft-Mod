@@ -1,0 +1,7 @@
+{
+  "type": "biomas_vanilla_renovados:biome_color",
+  "biomes": "minecraft:swamp",
+  "grass_color": 9410108,
+  "foliage_color": 9673284,
+  "grass_color_modifier": "none"
+}

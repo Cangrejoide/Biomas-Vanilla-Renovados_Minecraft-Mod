@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "plains",
+    "sunflower_plains",
+    "flower_forest",
+    "windswept_forest",
+    "wooded_badlands"
+  ],
+  "features": "biomas_vanilla_renovados:plains_young_oak_trees_a1",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "birch_forest",
+    "old_growth_birch_forest"
+  ],
+  "features": "biomas_vanilla_renovados:birch_forest_young_spruce_trees_b1",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "swamp",
+    "mangrove_swamp",
+    "jungle",
+    "sparse_jungle",
+    "bamboo_jungle"
+  ],
+  "features": "biomas_vanilla_renovados:wet_ponds",
+  "step": "fluid_springs"
+}

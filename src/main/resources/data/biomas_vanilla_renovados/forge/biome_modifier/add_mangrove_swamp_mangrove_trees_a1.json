@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "mangrove_swamp",
+  "features": "biomas_vanilla_renovados:mangrove_swamp_mangrove_trees_a1",
+  "step": "vegetal_decoration"
+}

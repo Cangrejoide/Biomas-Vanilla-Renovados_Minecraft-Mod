@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "jungle",
+  "features": "biomas_vanilla_renovados:jungle_azalea_shrubs_b1",
+  "step": "vegetal_decoration"
+}

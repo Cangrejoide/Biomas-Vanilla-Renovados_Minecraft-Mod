@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "cherry_grove",
+  "features": "biomas_vanilla_renovados:cherry_grove_spruce_shrubs_a1",
+  "step": "vegetal_decoration"
+}
